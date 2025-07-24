@@ -8,7 +8,7 @@ const Input = ({ placeholder, name, label }: Props) => {
   return (
     <div>
       <label
-        className="text-xs font-bold text-MEDIUM_GREY dark:text-WHITE mb-2"
+        className="text-sm font-bold text-MEDIUM_GREY dark:text-WHITE mb-2"
         htmlFor={name}
       >
         {label}
