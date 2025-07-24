@@ -1,0 +1,23 @@
+type Props = {
+  placeholder: string;
+  name: string;
+  label: string;
+};
+
+const Input = ({ placeholder, name, label }: Props) => {
+  return (
+    <div>
+      <label className="text-xs font-bold text-MEDIUM_GREY mb-2" htmlFor={name}>
+        {label}
+      </label>
+      <input
+        id={name}
+        name={name}
+        placeholder={placeholder}
+        className="w-full text-sm font-medium border border-MEDIUM_GREY border-opacity-25 pt-2 pb-[9px] indent-4 focus:outline-none focus:border-MAIN_PURPLE  rounded-[4px] placeholder:text-BLACK placeholder:text-opacity-25 placeholder:text-xs placeholder:font-medium"
+      />
+    </div>
+  );
+};
+
+export default Input;

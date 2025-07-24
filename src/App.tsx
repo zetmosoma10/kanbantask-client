@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Board from "./components/Board";
+import Input from "./components/Input";
 
 function App() {
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -18,10 +19,7 @@ function App() {
 
   return (
     <main className="bg-BG_LIGHT dark:bg-BG_DARK p-10  min-h-screen space-y-3">
-      <Board type="button" onClick={() => console.log("Clicked")}>
-        + Create New Board
-      </Board>
-      <Board type="link">React Road Map </Board>
+      <Input label="First Name" name="name" placeholder="Enter task name" />
     </main>
   );
 }
