@@ -2,7 +2,22 @@
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        RED: "#EA5555",
+        BLACK: "#000112",
+        WHITE: "#FFFFFF",
+        BG_LIGHT: "#F4F7FD",
+        RED_HOVER: "#FF9898",
+        DARK_GREY: "#2B2C37",
+        LINE_GREY: "#3E3F4E",
+        LINE_LIGHT: "#E4EBFA",
+        MEDIUM_GREY: "#828FA3",
+        MAIN_PURPLE: "#635FC7",
+        VERY_DARK_GREY: "#20212C",
+        MAIN_PURPLE_HOVER: "#A8A4FF",
+      },
+    },
   },
   plugins: [],
 };
