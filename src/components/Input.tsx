@@ -6,9 +6,9 @@ type Props = {
 
 const Input = ({ placeholder, name, label }: Props) => {
   return (
-    <div>
+    <div className="w-full">
       <label
-        className="text-sm font-bold text-MEDIUM_GREY dark:text-WHITE mb-2"
+        className="mb-2 text-sm font-bold text-MEDIUM_GREY dark:text-WHITE"
         htmlFor={name}
       >
         {label}

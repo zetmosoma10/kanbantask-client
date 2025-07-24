@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 function App() {
-  const [isDarkMode, setIsDarkMode] = useState(true);
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);
@@ -17,8 +18,8 @@ function App() {
   }, [isDarkMode]);
 
   return (
-    <main className="bg-BG_LIGHT dark:bg-BG_DARK   min-h-screen space-y-3">
-      <Login />
+    <main className="min-h-screen space-y-3 bg-BG_LIGHT dark:bg-BG_DARK">
+      <Register />
     </main>
   );
 }
