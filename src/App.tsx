@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import Board from "./components/Board";
 import Input from "./components/Input";
+import EmptyBoard from "./components/EmptyBoard";
 
 function App() {
   const [isDarkMode, setIsDarkMode] = useState(true);
@@ -19,7 +19,7 @@ function App() {
 
   return (
     <main className="bg-BG_LIGHT dark:bg-BG_DARK p-10  min-h-screen space-y-3">
-      <Input label="First Name" name="name" placeholder="Enter task name" />
+      <EmptyBoard />
     </main>
   );
 }
