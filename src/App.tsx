@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
-import Task from "./components/Task";
-import Button from "./components/Button";
+import Board from "./components/Board";
 
 function App() {
-  const [isDarkMode, setIsDarkMode] = useState(true);
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  const toggleTheme = () => {
+    setIsDarkMode(!isDarkMode);
+  };
 
   useEffect(() => {
     if (isDarkMode) {
@@ -15,34 +18,10 @@ function App() {
 
   return (
     <main className="bg-BG_LIGHT dark:bg-BG_DARK p-10  min-h-screen space-y-3">
-      <Button
-        onClick={() => console.log("btn click")}
-        variant="primary"
-        size="small"
-      >
-        Primary
-      </Button>
-      <Button
-        onClick={() => console.log("btn click")}
-        variant="secondary"
-        size="small"
-      >
-        Secondary
-      </Button>
-      <Button
-        onClick={() => console.log("btn click")}
-        variant="danger"
-        size="small"
-      >
-        Danger
-      </Button>
-      <Button
-        onClick={() => console.log("btn click")}
-        variant="danger"
-        size="large"
-      >
-        Large
-      </Button>
+      <Board type="button" onClick={() => console.log("Clicked")}>
+        + Create New Board
+      </Board>
+      <Board type="link">React Road Map </Board>
     </main>
   );
 }
