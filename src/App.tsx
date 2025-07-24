@@ -1,7 +1,9 @@
+import Task from "./components/Task";
+
 function App() {
   return (
-    <main>
-      <h1>Hello World</h1>
+    <main className="bg-BG_LIGHT p-10 min-h-screen">
+      <Task />
     </main>
   );
 }
