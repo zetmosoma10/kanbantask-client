@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Column from "./components/Column";
+import ColumnGrid from "./components/ColumnGrid";
 
 function App() {
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -19,7 +20,7 @@ function App() {
 
   return (
     <main className="min-h-screen space-y-3 bg-BG_LIGHT dark:bg-BG_DARK">
-      <Column />
+      <ColumnGrid />
     </main>
   );
 }
