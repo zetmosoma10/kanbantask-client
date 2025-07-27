@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import ToggleTheme from "./components/ToggleTheme";
+import Sidebar from "./components/Sidebar";
 
 function App() {
-  const [isDarkMode, setIsDarkMode] = useState(true);
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);
@@ -17,8 +17,8 @@ function App() {
   }, [isDarkMode]);
 
   return (
-    <main className="min-h-screen p-10 space-y-3 bg-BG_LIGHT dark:bg-BG_DARK">
-      <ToggleTheme />
+    <main className="min-h-screen space-y-3 bg-BG_LIGHT dark:bg-BG_DARK">
+      <Sidebar />
     </main>
   );
 }
