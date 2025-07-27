@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
+import Column from "./components/Column";
 
 function App() {
-  const [isDarkMode, setIsDarkMode] = useState(true);
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);
@@ -18,7 +19,7 @@ function App() {
 
   return (
     <main className="min-h-screen space-y-3 bg-BG_LIGHT dark:bg-BG_DARK">
-      <Navbar />
+      <Column />
     </main>
   );
 }
