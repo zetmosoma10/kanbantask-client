@@ -5,9 +5,18 @@ import ToggleTheme from "./ToggleTheme";
 import logoDarkIcon from "../assets/logo-dark.svg";
 // import logoLightIcon from "../assets/logo-light.svg";
 
-const Sidebar = () => {
+type Props = {
+  isSidebarOpen: boolean;
+  toggleSidebar: () => void;
+};
+
+const Sidebar = ({ isSidebarOpen, toggleSidebar }: Props) => {
   return (
-    <aside className="flex flex-col pr-6 justify-between h-screen bg-WHITE dark:bg-DARK_GREY  w-[300px] pt-8">
+    <aside
+      className={`hidden md:flex md:flex-col pr-6 justify-between transition-all duration-300 min-h-screen bg-WHITE dark:bg-DARK_GREY  w-[300px] pt-8 ${
+        isSidebarOpen ? "md:min-w-[280px] lg:min-w-[300px]" : "w-0 pr-0 pt-0"
+      }`}
+    >
       <div>
         <div className="ml-6">
           <img src={logoDarkIcon} />
@@ -30,7 +39,7 @@ const Sidebar = () => {
       <div className="ml-6">
         <ToggleTheme />
         <div>
-          <Board type="button">
+          <Board onClick={toggleSidebar} type="button">
             <BiSolidHide className="text-2xl text-MEDIUM_GREY" />
             <span className="text-base font-bold text-MEDIUM_GREY">
               Hide Sidebar
