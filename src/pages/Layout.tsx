@@ -4,8 +4,10 @@ import Navbar from "../components/Navbar";
 import ColumnGrid from "../components/ColumnGrid";
 
 const Layout = () => {
-  const [isDarkMode, setIsDarkMode] = useState(true);
+  const [isDarkMode, setIsDarkMode] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+
+  console.log(isDarkMode);
 
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);
@@ -27,7 +29,12 @@ const Layout = () => {
     <div className="flex min-h-screen ">
       {/* Sidebar only shown on lg+ screens */}
       <div className="hidden md:block min-h-screen bg-WHITE dark:bg-DARK_GREY">
-        <Sidebar toggleSidebar={toggleSidebar} isSidebarOpen={isSidebarOpen} />
+        <Sidebar
+          isDarkMode={isDarkMode}
+          toggleTheme={toggleTheme}
+          toggleSidebar={toggleSidebar}
+          isSidebarOpen={isSidebarOpen}
+        />
       </div>
 
       <div className="grid w-full">

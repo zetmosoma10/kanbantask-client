@@ -9,7 +9,7 @@ const ColumnGrid = () => {
     <Swiper modules={[Navigation]} spaceBetween={12} slidesPerView="auto">
       {items.map((column) => (
         <SwiperSlide className="!w-auto" key={column}>
-          {/* <Column /> */}
+          <Column />
         </SwiperSlide>
       ))}
     </Swiper>
