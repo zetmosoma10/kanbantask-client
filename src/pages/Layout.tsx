@@ -24,22 +24,22 @@ const Layout = () => {
   }, [isDarkMode]);
 
   return (
-    <div className="grid min-h-screen grid-rows-[auto,1fr] lg:grid-cols-[auto,1fr]`">
+    <div className="flex min-h-screen ">
       {/* Sidebar only shown on lg+ screens */}
-      <div className="hidden md:block row-span-2 min-h-screen">
+      <div className="hidden md:block min-h-screen bg-WHITE dark:bg-DARK_GREY">
         <Sidebar toggleSidebar={toggleSidebar} isSidebarOpen={isSidebarOpen} />
       </div>
 
-      <div className="col-start-2">
+      <div className="grid w-full">
         <Navbar />
+        <main
+          className={`min-h-screen overflow-hidden bg-BG_LIGHT dark:bg-BG_DARK scrollbar-thin scrollbar-thumb-gray-300`}
+        >
+          <div className="h-full w-full overflow-x-auto overflow-y-hidden px-4 py-6  scrollbar-thin scrollbar-thumb-gray-300">
+            <ColumnGrid />
+          </div>
+        </main>
       </div>
-      <main
-        className={`col-start-2 overflow-hidden bg-BG_LIGHT dark:bg-BG_DARK scrollbar-thin scrollbar-thumb-gray-300`}
-      >
-        <div className="h-full w-full overflow-x-auto overflow-y-hidden px-4 py-6  scrollbar-thin scrollbar-thumb-gray-300">
-          <ColumnGrid />
-        </div>
-      </main>
     </div>
   );
 };

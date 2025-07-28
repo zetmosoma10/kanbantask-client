@@ -13,7 +13,7 @@ type Props = {
 const Sidebar = ({ isSidebarOpen, toggleSidebar }: Props) => {
   return (
     <aside
-      className={`hidden md:flex md:flex-col pr-6 justify-between transition-all duration-300 min-h-screen bg-WHITE dark:bg-DARK_GREY  w-[300px] pt-8 ${
+      className={`hidden md:flex md:flex-col pr-6 justify-between transition-all duration-300 h-full bg-WHITE dark:bg-DARK_GREY  pt-8 ${
         isSidebarOpen ? "md:min-w-[280px] lg:min-w-[300px]" : "w-0 pr-0 pt-0"
       }`}
     >
@@ -25,8 +25,6 @@ const Sidebar = ({ isSidebarOpen, toggleSidebar }: Props) => {
           All Boards (4)
         </h4>
         <div className="mt-5">
-          <Board type="link">Design</Board>
-          <Board type="link">Development</Board>
           <Board type="link">Testing</Board>
           <Board type="button">
             <MdOutlineSpaceDashboard className="text-2xl text-MAIN_PURPLE" />{" "}
@@ -36,7 +34,7 @@ const Sidebar = ({ isSidebarOpen, toggleSidebar }: Props) => {
           </Board>
         </div>
       </div>
-      <div className="ml-6">
+      <div className="ml-6 mt-5">
         <ToggleTheme />
         <div>
           <Board onClick={toggleSidebar} type="button">
