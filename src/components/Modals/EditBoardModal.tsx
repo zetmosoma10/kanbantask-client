@@ -13,7 +13,11 @@ const EditBoardModal = ({ isOpen, onClose }: Props) => {
       <h2 className="font-bold text-lg text-BLACK dark:text-WHITE mb-5">
         Edit Board
       </h2>
-      <Input label="Board Name" placeholder="e.g Web Design" name="boardName" />
+      <Input
+        label="Board Name"
+        placeholder="e.g Web Design"
+        name="boardName"
+      />
       <Button
         size="large"
         variant="primary"

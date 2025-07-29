@@ -54,10 +54,7 @@ const Layout = () => {
     //     </main>
     //   </div>
     // </div>
-    <div>
-      <button onClick={() => setIsOpen(true)}>open</button>
-      <DeleteTaskModal isOpen={isOpen} onClose={onClose} />
-    </div>
+    <EditBoardModal isOpen={isOpen} onClose={onClose} />
   );
 };
 
