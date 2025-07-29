@@ -6,6 +6,7 @@ import AddBoardModal from "../components/Modals/AddBoardModal";
 import EditBoardModal from "../components/Modals/EditBoardModal";
 import DeleteTaskModal from "../components/Modals/DeleteTaskModal";
 import AddTaskModal from "../components/Modals/AddTaskModal";
+import EditTaskModal from "../components/Modals/EditTaskModal";
 
 const Layout = () => {
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -55,7 +56,7 @@ const Layout = () => {
     //     </main>
     //   </div>
     // </div>
-    <AddTaskModal isOpen={isOpen} onClose={onClose} />
+    <EditTaskModal isOpen={isOpen} onClose={onClose} />
   );
 };
 
