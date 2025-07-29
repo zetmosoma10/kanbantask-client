@@ -2,14 +2,16 @@ import { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
 import ColumnGrid from "../components/ColumnGrid";
-import Popups from "../components/popups/Popups";
-import PopupBtn from "../components/popups/PopupBtn";
+import AddBoardModal from "../components/Modals/AddBoardModal";
 
 const Layout = () => {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(true);
 
-  console.log(isDarkMode);
+  const onClose = () => {
+    setIsOpen(false);
+  };
 
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);
@@ -28,27 +30,31 @@ const Layout = () => {
   }, [isDarkMode]);
 
   return (
-    <div className="flex min-h-screen">
-      {/* Sidebar only shown on lg+ screens */}
-      <div className="hidden md:block min-h-screen bg-WHITE dark:bg-DARK_GREY">
-        <Sidebar
-          isDarkMode={isDarkMode}
-          toggleTheme={toggleTheme}
-          toggleSidebar={toggleSidebar}
-          isSidebarOpen={isSidebarOpen}
-        />
-      </div>
+    // <div className="flex min-h-screen">
+    //   {/* Sidebar only shown on lg+ screens */}
+    //   <div className="hidden md:block min-h-screen bg-WHITE dark:bg-DARK_GREY">
+    //     <Sidebar
+    //       isDarkMode={isDarkMode}
+    //       toggleTheme={toggleTheme}
+    //       toggleSidebar={toggleSidebar}
+    //       isSidebarOpen={isSidebarOpen}
+    //     />
+    //   </div>
 
-      <div className="grid w-full">
-        <Navbar />
-        <main
-          className={`min-h-screen overflow-hidden bg-BG_LIGHT dark:bg-BG_DARK scrollbar-thin scrollbar-thumb-gray-300`}
-        >
-          <div className="h-full w-full overflow-x-auto overflow-y-hidden px-4 py-6  scrollbar-thin scrollbar-thumb-gray-300">
-            <ColumnGrid />
-          </div>
-        </main>
-      </div>
+    //   <div className="grid w-full">
+    //     <Navbar />
+    //     <main
+    //       className={`min-h-screen overflow-hidden bg-BG_LIGHT dark:bg-BG_DARK scrollbar-thin scrollbar-thumb-gray-300`}
+    //     >
+    //       <div className="h-full w-full overflow-x-auto overflow-y-hidden px-4 py-6  scrollbar-thin scrollbar-thumb-gray-300">
+    //         <ColumnGrid />
+    //       </div>
+    //     </main>
+    //   </div>
+    // </div>
+    <div>
+      <button onClick={() => setIsOpen(true)}>open</button>
+      <AddBoardModal isOpen={isOpen} onClose={onClose} />
     </div>
   );
 };
