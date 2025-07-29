@@ -1,8 +1,9 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import Column from "./Column";
 import { Navigation } from "swiper/modules";
+import AddColumn from "./AddColumn";
 
-const items = [1, 2, 3, 4, 5];
+const items = [1, 2, 3];
 
 const ColumnGrid = () => {
   return (
@@ -12,6 +13,9 @@ const ColumnGrid = () => {
           <Column />
         </SwiperSlide>
       ))}
+      <SwiperSlide className="!w-auto">
+        <AddColumn />
+      </SwiperSlide>
     </Swiper>
   );
 };
