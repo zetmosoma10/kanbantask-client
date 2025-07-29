@@ -1,6 +1,6 @@
 import { MdOutlineSpaceDashboard } from "react-icons/md";
 import { BiSolidHide } from "react-icons/bi";
-import Board from "./Board";
+import Board from "./Boards/Board";
 import ToggleTheme from "./ToggleTheme";
 import logoDarkIcon from "../assets/logo-dark.svg";
 import logoLightIcon from "../assets/logo-light.svg";

@@ -1,5 +1,5 @@
 import { MdOutlineSpaceDashboard } from "react-icons/md";
-import Board from "../Board";
+import Board from "../Boards/Board";
 import ToggleTheme from "../ToggleTheme";
 import Modal from "./Modal";
 import { IoClose } from "react-icons/io5";

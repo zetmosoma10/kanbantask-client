@@ -1,17 +1,17 @@
 import Button from "../Button";
 import Input from "../Input";
-import Modal from "./Modal";
+import Modal from "../Modals/Modal";
 
 type Props = {
   isOpen: boolean;
   onClose: () => void;
 };
 
-const AddBoardModal = ({ isOpen, onClose }: Props) => {
+const EditBoardModal = ({ isOpen, onClose }: Props) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
       <h2 className="font-bold text-lg text-BLACK dark:text-WHITE mb-5">
-        Add New Board
+        Edit Board
       </h2>
       <Input label="Board Name" placeholder="e.g Web Design" name="boardName" />
       <Button
@@ -20,10 +20,10 @@ const AddBoardModal = ({ isOpen, onClose }: Props) => {
         className="mt-4"
         onClick={() => console.log("sending http ")}
       >
-        Create New Board
+        Save Changes
       </Button>
     </Modal>
   );
 };
 
-export default AddBoardModal;
+export default EditBoardModal;

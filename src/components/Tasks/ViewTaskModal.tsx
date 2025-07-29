@@ -1,4 +1,4 @@
-import Modal from "./Modal";
+import Modal from "../Modals/Modal";
 import { SlOptionsVertical } from "react-icons/sl";
 import { IoIosCheckbox } from "react-icons/io";
 import { ImCheckboxUnchecked } from "react-icons/im";

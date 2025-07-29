@@ -1,5 +1,5 @@
 import { SlOptionsVertical } from "react-icons/sl";
-import Task from "./Task";
+import Task from "../Tasks/Task";
 
 const Column = () => {
   return (

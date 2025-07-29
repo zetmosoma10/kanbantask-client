@@ -1,5 +1,5 @@
 import Button from "../Button";
-import Modal from "./Modal";
+import Modal from "../Modals/Modal";
 
 type Props = {
   isOpen: boolean;
