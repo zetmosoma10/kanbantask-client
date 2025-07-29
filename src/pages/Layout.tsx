@@ -5,6 +5,7 @@ import ColumnGrid from "../components/ColumnGrid";
 import AddBoardModal from "../components/Modals/AddBoardModal";
 import EditBoardModal from "../components/Modals/EditBoardModal";
 import DeleteTaskModal from "../components/Modals/DeleteTaskModal";
+import AddTaskModal from "../components/Modals/AddTaskModal";
 
 const Layout = () => {
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -54,7 +55,7 @@ const Layout = () => {
     //     </main>
     //   </div>
     // </div>
-    <EditBoardModal isOpen={isOpen} onClose={onClose} />
+    <AddTaskModal isOpen={isOpen} onClose={onClose} />
   );
 };
 
