@@ -4,6 +4,7 @@ import Navbar from "../components/Navbar";
 import ColumnGrid from "../components/ColumnGrid";
 import AddBoardModal from "../components/Modals/AddBoardModal";
 import EditBoardModal from "../components/Modals/EditBoardModal";
+import DeleteTaskModal from "../components/Modals/DeleteTaskModal";
 
 const Layout = () => {
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -55,7 +56,7 @@ const Layout = () => {
     // </div>
     <div>
       <button onClick={() => setIsOpen(true)}>open</button>
-      <EditBoardModal isOpen={isOpen} onClose={onClose} />
+      <DeleteTaskModal isOpen={isOpen} onClose={onClose} />
     </div>
   );
 };
