@@ -8,6 +8,7 @@ import DeleteTaskModal from "../components/Modals/DeleteTaskModal";
 import AddTaskModal from "../components/Modals/AddTaskModal";
 import EditTaskModal from "../components/Modals/EditTaskModal";
 import MobileNav from "../components/Modals/MobileNav";
+import ViewTaskModal from "../components/Modals/ViewTaskModal";
 
 const Layout = () => {
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -57,12 +58,7 @@ const Layout = () => {
     //     </main>
     //   </div>
     // </div>
-    <MobileNav
-      isOpen={isOpen}
-      onClose={onClose}
-      isDarkMode={isDarkMode}
-      toggleTheme={toggleTheme}
-    />
+    <ViewTaskModal isOpen={isOpen} onClose={onClose} />
   );
 };
 
