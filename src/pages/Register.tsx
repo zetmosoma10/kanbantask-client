@@ -1,9 +1,20 @@
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type FieldValues } from "react-hook-form";
 import Button from "../components/Button";
 import Input from "../components/Input";
+import registerSchema from "../schemas/registerSchema";
+
+type FormData = z.infer<typeof registerSchema>;
 
 const Register = () => {
-  const { register, handleSubmit } = useForm();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormData>({
+    resolver: zodResolver(registerSchema),
+  });
 
   const onSubmit = (data: FieldValues) => {
     console.log(data);
@@ -27,15 +38,17 @@ const Register = () => {
           </p>
         </div>
         <form onSubmit={handleSubmit(onSubmit)}>
-          <div className="flex flex-col items-start w-full mb-3 space-y-3 sm:space-y-0 sm:space-x-2 sm:items-center sm:flex-row">
+          <div className="flex flex-col items-start w-full mb-3 space-y-3 sm:space-y-0 sm:space-x-2 sm:flex-row">
             <Input
               register={register("firstName")}
+              error={errors.firstName?.message}
               id="firstName"
               label="First Name"
               placeholder="Enter First Name"
             />
             <Input
               register={register("lastName")}
+              error={errors.lastName?.message}
               id="lastName"
               label="Last Name"
               placeholder="Enter Last Name"
@@ -44,6 +57,7 @@ const Register = () => {
           <div className="mb-5 space-y-3">
             <Input
               register={register("email")}
+              error={errors.email?.message}
               id="email"
               label="Email"
               type="email"
@@ -51,6 +65,7 @@ const Register = () => {
             />
             <Input
               register={register("password")}
+              error={errors.password?.message}
               id="password"
               label="Password"
               type="password"
@@ -58,6 +73,7 @@ const Register = () => {
             />
             <Input
               register={register("confirmPassword")}
+              error={errors.confirmPassword?.message}
               id="confirmPassword"
               label="Confirm Password"
               type="password"
