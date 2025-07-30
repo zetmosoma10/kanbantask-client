@@ -7,6 +7,8 @@ import Button from "./../components/Button";
 import loginSchema from "../schemas/loginSchema";
 import useLogin from "../hooks/useLogin";
 import LoadingSpinner from "../components/LoadingSpinner";
+import ErrorMessage from "../components/ErrorMessage";
+import axios from "axios";
 
 type FormData = z.infer<typeof loginSchema>;
 
@@ -17,16 +19,22 @@ const Login = () => {
     formState: { errors },
   } = useForm<FormData>({ resolver: zodResolver(loginSchema) });
 
-  const { mutate, isPending } = useLogin();
+  const { mutate, isPending, error } = useLogin();
 
   const onSubmit = (data: LoginPayload) => {
-    mutate(data);
+    mutate(data, {
+      onError: (error) => {
+        if (!axios.isAxiosError(error)) {
+          console.log(error);
+        }
+      },
+    });
   };
 
   return (
     <div className="h-screen pt-20 bg-BG_LIGHT dark:bg-BG_DARK">
       <div className="w-11/12 p-8 mx-auto rounded-md shadow-lg bg-WHITE dark:bg-DARK_GREY sm:w-3/4 md:w-1/2 lg:w-1/3">
-        <div className="mb-5 space-y-2 text-center">
+        <div className="mb-4 space-y-2 text-center">
           <h2 className="text-xl font-bold md:text-2xl text-BLACK dark:text-WHITE">
             Sign in
           </h2>
@@ -40,6 +48,12 @@ const Login = () => {
             </a>
           </p>
         </div>
+
+        {/* Error Message */}
+        {axios.isAxiosError(error) && (
+          <ErrorMessage message={error.response?.data?.message} />
+        )}
+
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="space-y-4">
             <Input
@@ -77,15 +91,3 @@ const Login = () => {
 };
 
 export default Login;
-
-// {isPending ? (
-//   <div
-//     className="animate-spin inline-block size-6 border-[3px] border-current border-t-transparent text-gray-50 rounded-full "
-//     role="status"
-//     aria-label="loading"
-//   >
-//     <span className="sr-only">Loading...</span>
-//   </div>
-// ) : (
-//   "Sign in"
-// )}
