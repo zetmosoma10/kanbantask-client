@@ -1,9 +1,20 @@
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type FieldValues } from "react-hook-form";
 import Button from "../components/Button";
 import Input from "../components/Input";
+import resetPasswordSchema from "../schemas/resetPasswordSchema";
+
+type FormData = z.infer<typeof resetPasswordSchema>;
 
 const ResetPassword = () => {
-  const { register, handleSubmit } = useForm();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormData>({
+    resolver: zodResolver(resetPasswordSchema),
+  });
 
   const onSubmit = (data: FieldValues) => {
     console.log(data);
@@ -24,6 +35,7 @@ const ResetPassword = () => {
           <div className="mb-5 space-y-4">
             <Input
               register={register("password")}
+              error={errors.password?.message}
               id="password"
               label="Password"
               type="password"
@@ -31,6 +43,7 @@ const ResetPassword = () => {
             />
             <Input
               register={register("confirmPassword")}
+              error={errors.confirmPassword?.message}
               id="confirmPassword"
               label="Confirm Password"
               type="password"
