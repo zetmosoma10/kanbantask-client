@@ -1,5 +1,7 @@
+import type { ReactNode } from "react";
+
 type Props = {
-  children: string;
+  children: ReactNode;
   disabled?: boolean;
   className?: string;
   onClick?: () => void;
@@ -18,11 +20,11 @@ const Button = ({
   variant = "primary",
   ...props
 }: Props) => {
-  // Base classes that all buttons will have
+  // * Base classes that all buttons will have
   const baseClasses =
     "block font-bold rounded-3xl transition-colors focus:outline-none active:scale-105";
 
-  // Variant classes
+  // * Variant classes
   const variantClasses = {
     primary:
       "bg-MAIN_PURPLE text-WHITE hover:bg-MAIN_PURPLE_HOVER focus:ring-MAIN_PURPLE_HOVER",
@@ -31,14 +33,14 @@ const Button = ({
     danger: "bg-RED text-WHITE hover:bg-RED_HOVER focus:ring-RED_HOVER",
   };
 
-  // Size classes
+  // * Size classes
   const sizeClasses = {
     small: "px-[70px] pt-[8px] pb-[9px] text-sm",
     large: "w-full pt-[9px] pb-[10px] text-base",
   };
 
-  // Disabled state
-  const disabledClasses = "opacity-50 cursor-not-allowed";
+  // * Disabled state
+  const disabledClasses = "opacity-60 cursor-not-allowed";
 
   return (
     <button

@@ -6,6 +6,7 @@ import Input from "../components/Input";
 import Button from "./../components/Button";
 import loginSchema from "../schemas/loginSchema";
 import useLogin from "../hooks/useLogin";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 type FormData = z.infer<typeof loginSchema>;
 
@@ -16,11 +17,10 @@ const Login = () => {
     formState: { errors },
   } = useForm<FormData>({ resolver: zodResolver(loginSchema) });
 
-  const { mutate } = useLogin();
+  const { mutate, isPending } = useLogin();
 
   const onSubmit = (data: LoginPayload) => {
     mutate(data);
-    console.log(data);
   };
 
   return (
@@ -67,8 +67,8 @@ const Login = () => {
               Forgot password?
             </a>
           </div>
-          <Button variant="primary" size="large">
-            Sign in
+          <Button disabled={isPending} variant="primary" size="large">
+            {isPending ? <LoadingSpinner /> : "Sign in"}
           </Button>
         </form>
       </div>
@@ -77,3 +77,15 @@ const Login = () => {
 };
 
 export default Login;
+
+// {isPending ? (
+//   <div
+//     className="animate-spin inline-block size-6 border-[3px] border-current border-t-transparent text-gray-50 rounded-full "
+//     role="status"
+//     aria-label="loading"
+//   >
+//     <span className="sr-only">Loading...</span>
+//   </div>
+// ) : (
+//   "Sign in"
+// )}
