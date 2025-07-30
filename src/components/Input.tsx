@@ -1,34 +1,46 @@
+import type { UseFormRegisterReturn } from "react-hook-form";
+
 type Props = {
-  placeholder: string;
-  name: string;
+  id: string;
+  type?: string;
   label?: string;
-  type?: "input" | "textarea";
+  placeholder: string;
+  inputType?: "input" | "textarea";
+  register: UseFormRegisterReturn;
 };
 
-const Input = ({ placeholder, name, label, type = "input" }: Props) => {
+const Input = ({
+  id,
+  type,
+  label,
+  register,
+  placeholder,
+  inputType = "input",
+}: Props) => {
   return (
     <div className="w-full">
       {label && (
         <label
           className="mb-2 text-sm font-bold text-MEDIUM_GREY dark:text-WHITE"
-          htmlFor={name}
+          htmlFor={id}
         >
           {label}
         </label>
       )}
-      {type === "input" ? (
+      {inputType === "input" ? (
         <input
-          id={name}
-          name={name}
+          id={id}
+          type={type}
+          {...register}
           placeholder={placeholder}
           className="input"
         />
       ) : (
         <textarea
-          id={name}
-          name={name}
+          id={id}
+          {...register}
           placeholder={placeholder}
-          className="input resize-none h-32"
+          className="h-32 resize-none input"
         />
       )}
     </div>

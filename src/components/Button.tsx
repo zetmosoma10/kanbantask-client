@@ -1,19 +1,21 @@
 type Props = {
   children: string;
-  onClick: () => void;
-  variant: "primary" | "secondary" | "danger";
   disabled?: boolean;
-  size: "small" | "large";
   className?: string;
+  onClick?: () => void;
+  size: "small" | "large";
+  type?: "button" | "submit";
+  variant: "primary" | "secondary" | "danger";
 };
 
 const Button = ({
   children,
   onClick,
-  variant = "primary",
-  size = "small",
   disabled = false,
   className = "",
+  size = "small",
+  type = "submit",
+  variant = "primary",
   ...props
 }: Props) => {
   // Base classes that all buttons will have
@@ -40,6 +42,7 @@ const Button = ({
 
   return (
     <button
+      type={type}
       onClick={onClick}
       disabled={disabled}
       className={`

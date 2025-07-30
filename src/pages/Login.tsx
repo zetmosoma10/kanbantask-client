@@ -1,7 +1,14 @@
+import { useForm, type FieldValues } from "react-hook-form";
 import Input from "../components/Input";
 import Button from "./../components/Button";
 
 const Login = () => {
+  const { register, handleSubmit } = useForm();
+
+  const onSubmit = (data: FieldValues) => {
+    console.log(data);
+  };
+
   return (
     <div className="h-screen pt-20 bg-BG_LIGHT dark:bg-BG_DARK">
       <div className="w-11/12 p-8 mx-auto rounded-md shadow-lg bg-WHITE dark:bg-DARK_GREY sm:w-3/4 md:w-1/2 lg:w-1/3">
@@ -19,12 +26,20 @@ const Login = () => {
             </a>
           </p>
         </div>
-        <form>
+        <form onSubmit={handleSubmit(onSubmit)}>
           <div className="space-y-4">
-            <Input label="Email" name="email" placeholder="Enter email" />
             <Input
+              register={register("email")}
+              id="email"
+              type="email"
+              label="Email"
+              placeholder="Enter email"
+            />
+            <Input
+              register={register("password")}
+              id="password"
+              type="password"
               label="Password"
-              name="password"
               placeholder="Enter password"
             />
           </div>
@@ -36,11 +51,7 @@ const Login = () => {
               Forgot password?
             </a>
           </div>
-          <Button
-            variant="primary"
-            size="large"
-            onClick={() => console.log("Loggin in")}
-          >
+          <Button variant="primary" size="large">
             Sign in
           </Button>
         </form>

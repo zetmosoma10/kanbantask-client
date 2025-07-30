@@ -20,7 +20,7 @@ const EditTaskModal = ({ isOpen, onClose }: Props) => {
       <form className="space-y-3">
         <Input name="title" label="Title" placeholder="e.g Take coffee break" />
         <Input
-          type="textarea"
+          inputType="textarea"
           name="description"
           label="Description"
           placeholder="e.g. It’s always good to take a break. This 15 minute break will 
