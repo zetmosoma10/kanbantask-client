@@ -1,9 +1,18 @@
 import { useForm, type FieldValues } from "react-hook-form";
 import Input from "../components/Input";
 import Button from "./../components/Button";
+import loginSchema from "../schemas/loginSchema";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+type FormData = z.infer<typeof loginSchema>;
 
 const Login = () => {
-  const { register, handleSubmit } = useForm();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormData>({ resolver: zodResolver(loginSchema) });
 
   const onSubmit = (data: FieldValues) => {
     console.log(data);
@@ -30,6 +39,7 @@ const Login = () => {
           <div className="space-y-4">
             <Input
               register={register("email")}
+              error={errors.email?.message}
               id="email"
               type="email"
               label="Email"
@@ -37,6 +47,7 @@ const Login = () => {
             />
             <Input
               register={register("password")}
+              error={errors.password?.message}
               id="password"
               type="password"
               label="Password"
