@@ -1,12 +1,5 @@
-import { z } from "zod";
+import registerSchema from "./registerSchema";
 
-const loginSchema = z.object({
-  email: z.string().nonempty("Email required").email(),
-  password: z
-    .string()
-    .nonempty("Password required")
-    .min(4, "Password too short")
-    .max(100, "Password require 100+ characters"),
-});
+const loginSchema = registerSchema.pick({ email: true, password: true });
 
 export default loginSchema;
