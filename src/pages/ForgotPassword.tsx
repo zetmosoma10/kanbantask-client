@@ -4,6 +4,7 @@ import Button from "../components/Button";
 import Input from "../components/Input";
 import forgotPasswordSchema from "../schemas/forgotPasswordSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Link } from "react-router-dom";
 
 type FormData = z.infer<typeof forgotPasswordSchema>;
 
@@ -27,12 +28,12 @@ const ForgotPassword = () => {
           </h2>
           <p className="text-base text-BLACK dark:text-WHITE">
             Remember your password?{" "}
-            <a
+            <Link
               className="text-MEDIUM_GREY dark:text-MAIN_PURPLE hover:underline"
-              href="#"
+              to="/login"
             >
               Sign in here
-            </a>
+            </Link>
           </p>
         </div>
         <form onSubmit={handleSubmit(onSubmit)}>

@@ -1,6 +1,7 @@
 import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Link, useNavigate } from "react-router-dom";
 import type { LoginPayload } from "../types/authTypes";
 import Input from "../components/Input";
 import Button from "./../components/Button";
@@ -13,6 +14,7 @@ import axios from "axios";
 type FormData = z.infer<typeof loginSchema>;
 
 const Login = () => {
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -23,6 +25,10 @@ const Login = () => {
 
   const onSubmit = (data: LoginPayload) => {
     mutate(data, {
+      onSuccess: (_data) => {
+        // Save user to global state
+        navigate("/", { replace: true });
+      },
       onError: (error) => {
         if (!axios.isAxiosError(error)) {
           console.log(error);
@@ -40,12 +46,12 @@ const Login = () => {
           </h2>
           <p className="text-base text-BLACK dark:text-WHITE">
             Don't have account yet?{" "}
-            <a
+            <Link
               className="text-MEDIUM_GREY dark:text-MAIN_PURPLE hover:underline"
-              href="#"
+              to="/register"
             >
               Sign up here
-            </a>
+            </Link>
           </p>
         </div>
 
@@ -74,12 +80,12 @@ const Login = () => {
             />
           </div>
           <div className="mt-2 mb-4 text-end">
-            <a
+            <Link
               className="text-sm text-MEDIUM_GREY dark:text-MAIN_PURPLE hover:underline"
-              href="#"
+              to="/forgot-password"
             >
               Forgot password?
-            </a>
+            </Link>
           </div>
           <Button disabled={isPending} variant="primary" size="large">
             {isPending ? <LoadingSpinner /> : "Sign in"}

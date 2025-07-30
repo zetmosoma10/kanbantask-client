@@ -9,10 +9,12 @@ import axios from "axios";
 import ErrorMessage from "../components/ErrorMessage";
 import type { RegisterPayload } from "../types/authTypes";
 import LoadingSpinner from "../components/LoadingSpinner";
+import { Link, useNavigate } from "react-router-dom";
 
 type FormData = z.infer<typeof registerSchema>;
 
 const Register = () => {
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -25,6 +27,10 @@ const Register = () => {
 
   const onSubmit = (data: RegisterPayload) => {
     mutate(data, {
+      onSuccess: (_data) => {
+        // Save user to global state
+        navigate("/", { replace: true });
+      },
       onError: (error) => {
         if (!axios.isAxiosError(error)) {
           console.log(error);
@@ -42,12 +48,12 @@ const Register = () => {
           </h2>
           <p className="text-base text-BLACK dark:text-WHITE">
             Already have an account?{" "}
-            <a
+            <Link
               className="text-MEDIUM_GREY dark:text-MAIN_PURPLE hover:underline"
-              href="#"
+              to="/login"
             >
               Sign in here
-            </a>
+            </Link>
           </p>
         </div>
 
