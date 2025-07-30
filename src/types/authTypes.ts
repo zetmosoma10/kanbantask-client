@@ -4,7 +4,7 @@ export type LoginPayload = {
 };
 
 export type LoginResponse = {
-  success:boolean;
+  success: boolean;
   token: string;
   results: {
     _id: string;
@@ -15,4 +15,11 @@ export type LoginResponse = {
     isAdmin: boolean;
     imageUrl: string;
   };
+};
+
+export type RegisterPayload = {
+  firstName: string;
+  lastName: string;
+  password: string;
+  email: string;
 };

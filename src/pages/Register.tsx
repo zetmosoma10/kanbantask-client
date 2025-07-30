@@ -1,9 +1,14 @@
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm, type FieldValues } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import Button from "../components/Button";
 import Input from "../components/Input";
 import registerSchema from "../schemas/registerSchema";
+import useRegister from "../hooks/useRegister";
+import axios from "axios";
+import ErrorMessage from "../components/ErrorMessage";
+import type { RegisterPayload } from "../types/authTypes";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 type FormData = z.infer<typeof registerSchema>;
 
@@ -16,14 +21,22 @@ const Register = () => {
     resolver: zodResolver(registerSchema),
   });
 
-  const onSubmit = (data: FieldValues) => {
-    console.log(data);
+  const { mutate, isPending, error } = useRegister();
+
+  const onSubmit = (data: RegisterPayload) => {
+    mutate(data, {
+      onError: (error) => {
+        if (!axios.isAxiosError(error)) {
+          console.log(error);
+        }
+      },
+    });
   };
 
   return (
     <div className="min-h-screen py-20 bg-BG_LIGHT dark:bg-BG_DARK">
       <div className="w-11/12 p-8 mx-auto rounded-md shadow-lg bg-WHITE dark:bg-DARK_GREY sm:w-3/4 md:w-1/2 ">
-        <div className="mb-5 space-y-2 text-center">
+        <div className="mb-4 space-y-2 text-center">
           <h2 className="text-xl font-bold md:text-2xl text-BLACK dark:text-WHITE">
             Sign up
           </h2>
@@ -37,6 +50,12 @@ const Register = () => {
             </a>
           </p>
         </div>
+
+        {/* Error Message */}
+        {axios.isAxiosError(error) && (
+          <ErrorMessage message={error.response?.data.message} />
+        )}
+
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="flex flex-col items-start w-full mb-3 space-y-3 sm:space-y-0 sm:space-x-2 sm:flex-row">
             <Input
@@ -81,8 +100,8 @@ const Register = () => {
             />
           </div>
 
-          <Button variant="primary" size="large">
-            Sign up
+          <Button disabled={isPending} variant="primary" size="large">
+            {isPending ? <LoadingSpinner /> : "Sign up"}
           </Button>
         </form>
       </div>
