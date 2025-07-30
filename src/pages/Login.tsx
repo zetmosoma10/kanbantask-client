@@ -1,9 +1,11 @@
-import { useForm, type FieldValues } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import type { LoginPayload } from "../types/authTypes";
 import Input from "../components/Input";
 import Button from "./../components/Button";
 import loginSchema from "../schemas/loginSchema";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
+import useLogin from "../hooks/useLogin";
 
 type FormData = z.infer<typeof loginSchema>;
 
@@ -14,7 +16,10 @@ const Login = () => {
     formState: { errors },
   } = useForm<FormData>({ resolver: zodResolver(loginSchema) });
 
-  const onSubmit = (data: FieldValues) => {
+  const { mutate } = useLogin();
+
+  const onSubmit = (data: LoginPayload) => {
+    mutate(data);
     console.log(data);
   };
 
