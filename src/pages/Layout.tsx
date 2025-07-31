@@ -2,10 +2,17 @@ import { Outlet } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
+import useGetCurrentUser from "../hooks/useGetCurrentUser";
+import useStore from "../store/store";
 
 const Layout = () => {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+
+  // * FETCH CURRENT USER -> SAVE TO GLOBAL STATE
+  const { data } = useGetCurrentUser();
+  const setUser = useStore((s) => s.setUser);
+  setUser(data?.results);
 
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);

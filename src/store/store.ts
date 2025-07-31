@@ -3,12 +3,12 @@ import { create } from "zustand";
 import type { UserType } from "../types/userType";
 
 type Store = {
-  user: UserType | null;
-  setUser: (user: UserType) => void;
+  user?: UserType;
+  setUser: (user?: UserType) => void;
 };
 
 const useStore = create<Store>((set) => ({
-  user: null,
+  user: undefined,
   setUser: (user) => set((state) => ({ user })),
 }));
 

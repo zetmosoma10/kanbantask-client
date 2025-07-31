@@ -7,3 +7,8 @@ export type UserType = {
   isAdmin: boolean;
   imageUrl: string;
 };
+
+export type UserResponseType = {
+  success: boolean;
+  results: UserType;
+};
