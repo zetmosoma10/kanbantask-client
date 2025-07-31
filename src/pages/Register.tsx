@@ -10,6 +10,7 @@ import ErrorMessage from "../components/ErrorMessage";
 import type { RegisterPayload } from "../types/authTypes";
 import LoadingSpinner from "../components/LoadingSpinner";
 import { Link, useNavigate } from "react-router-dom";
+import useStore from "../store/store";
 
 type FormData = z.infer<typeof registerSchema>;
 
@@ -23,12 +24,16 @@ const Register = () => {
     resolver: zodResolver(registerSchema),
   });
 
+  const setUser = useStore((s) => s.setUser);
   const { mutate, isPending, error } = useRegister();
 
   const onSubmit = (data: RegisterPayload) => {
     mutate(data, {
-      onSuccess: (_data) => {
-        // Save user to global state
+      onSuccess: (data) => {
+        // * SAVE USER TO GLOBAL STATE
+        setUser(data.results);
+
+        // * REDIRECT USER TO HOME
         navigate("/", { replace: true });
       },
       onError: (error) => {

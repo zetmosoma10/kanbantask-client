@@ -1,8 +1,11 @@
 import { SlOptionsVertical } from "react-icons/sl";
 import { FaUserCircle } from "react-icons/fa";
 import logo from "../assets/logo-mobile.svg";
+import useStore from "../store/store";
 
 const Navbar = () => {
+  const user = useStore((s) => s.user);
+
   return (
     <header className="bg-WHITE dark:bg-DARK_GREY">
       <nav className="flex items-center justify-between px-4 py-5 lg:pt-8 lg:pb-9">
@@ -16,7 +19,7 @@ const Navbar = () => {
           <div className="flex items-center cursor-pointer md:space-x-2">
             <FaUserCircle className="w-7 h-7 text-MEDIUM_GREY" />
             <p className="hidden text-sm font-semibold md:block text-BLACK dark:text-WHITE">
-              Zet Mosoma
+              {user?.firstName} {user?.lastName}
             </p>
           </div>
           <SlOptionsVertical className="cursor-pointer text-MEDIUM_GREY" />

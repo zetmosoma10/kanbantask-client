@@ -10,6 +10,7 @@ import useLogin from "../hooks/useLogin";
 import LoadingSpinner from "../components/LoadingSpinner";
 import ErrorMessage from "../components/ErrorMessage";
 import axios from "axios";
+import useStore from "../store/store";
 
 type FormData = z.infer<typeof loginSchema>;
 
@@ -21,12 +22,16 @@ const Login = () => {
     formState: { errors },
   } = useForm<FormData>({ resolver: zodResolver(loginSchema) });
 
+  const setUser = useStore((s) => s.setUser);
   const { mutate, isPending, error } = useLogin();
 
   const onSubmit = (data: LoginPayload) => {
     mutate(data, {
-      onSuccess: (_data) => {
-        // Save user to global state
+      onSuccess: (data) => {
+        //* SAVE USER TO GLOBAL STATE
+        setUser(data.results);
+
+        // * REDIRECT TO HOME
         navigate("/", { replace: true });
       },
       onError: (error) => {
