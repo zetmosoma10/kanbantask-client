@@ -10,3 +10,8 @@ export const createBoard = async (payload: { name: string }) => {
   const { data } = await api.post<BoardResponse>("/boards", payload);
   return data;
 };
+
+export const deleteBoard = async (id?: string) => {
+  const { data } = await api.delete<BoardResponse>(`/boards/${id}`);
+  return data;
+};

@@ -10,7 +10,6 @@ const Popups = ({ children, onClose }: Props) => {
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      console.log(event.target);
       if (
         modalRef.current &&
         !modalRef.current.contains(event.target as Node)
