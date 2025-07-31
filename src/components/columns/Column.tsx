@@ -1,12 +1,25 @@
 import { SlOptionsVertical } from "react-icons/sl";
 import Task from "../Tasks/Task";
 import type { ColumnType } from "../../types/TaskType";
+import Popups from "../popups/Popups";
+import PopupBtn from "../popups/PopupBtn";
+import { useState } from "react";
 
 type Props = {
   column: ColumnType;
 };
 
 const Column = ({ column }: Props) => {
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+
+  const openPopup = () => {
+    setIsPopupOpen(true);
+  };
+
+  const closePopup = () => {
+    setIsPopupOpen(false);
+  };
+
   return (
     <div className="w-72">
       <header className="flex items-center justify-between">
@@ -16,7 +29,30 @@ const Column = ({ column }: Props) => {
             {column.status} ({column.count})
           </p>
         </div>
-        <SlOptionsVertical className="h-4 cursor-pointer text-MEDIUM_GREY hover:text-MAIN_PURPLE" />
+        <div className="relative">
+          <SlOptionsVertical
+            onClick={openPopup}
+            className="h-4 cursor-pointer text-MEDIUM_GREY hover:text-MAIN_PURPLE"
+          />
+          {isPopupOpen && (
+            <div className="absolute z-10 right-0 top-[30px]">
+              <Popups onClose={closePopup}>
+                <PopupBtn
+                  className="text-MEDIUM_GREY"
+                  onClick={() => console.log("clicked")}
+                >
+                  Edit Column
+                </PopupBtn>
+                <PopupBtn
+                  className="text-RED"
+                  onClick={() => console.log("clicked")}
+                >
+                  Delete Column
+                </PopupBtn>
+              </Popups>
+            </div>
+          )}
+        </div>
       </header>
       <div className="mt-6 space-y-4 ">
         {column.tasks?.map((task) => (

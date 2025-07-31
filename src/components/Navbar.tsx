@@ -3,12 +3,24 @@ import { FaUserCircle } from "react-icons/fa";
 import logo from "../assets/logo-mobile.svg";
 import useStore from "../store/store";
 import useGetCurrentUser from "../hooks/useGetCurrentUser";
+import Popups from "./popups/Popups";
+import PopupBtn from "./popups/PopupBtn";
+import { useState } from "react";
 
 const Navbar = () => {
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
   // * FETCH CURRENT USER -> SAVE TO GLOBAL STATE
   const { data } = useGetCurrentUser();
   const setUser = useStore((s) => s.setUser);
   setUser(data?.results);
+
+  const openPopup = () => {
+    setIsPopupOpen(true);
+  };
+
+  const closePopup = () => {
+    setIsPopupOpen(false);
+  };
 
   return (
     <header className="bg-WHITE dark:bg-DARK_GREY">
@@ -26,7 +38,30 @@ const Navbar = () => {
               {data?.results?.firstName} {data?.results?.lastName}
             </p>
           </div>
-          <SlOptionsVertical className="cursor-pointer text-MEDIUM_GREY" />
+          <div className="relative">
+            <SlOptionsVertical
+              onClick={openPopup}
+              className="cursor-pointer text-MEDIUM_GREY hover:text-MAIN_PURPLE"
+            />
+            {isPopupOpen && (
+              <div className="absolute z-20 right-0 top-[30px]">
+                <Popups onClose={closePopup}>
+                  <PopupBtn
+                    className="text-MEDIUM_GREY"
+                    onClick={() => console.log("clicked")}
+                  >
+                    Edit Board
+                  </PopupBtn>
+                  <PopupBtn
+                    className="text-RED"
+                    onClick={() => console.log("clicked")}
+                  >
+                    Delete Board
+                  </PopupBtn>
+                </Popups>
+              </div>
+            )}
+          </div>
         </div>
       </nav>
     </header>
