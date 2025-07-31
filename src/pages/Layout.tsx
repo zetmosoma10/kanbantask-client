@@ -1,7 +1,7 @@
+import { Outlet } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
-import ColumnGrid from "../components/columns/ColumnGrid";
 
 const Layout = () => {
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -26,7 +26,7 @@ const Layout = () => {
   return (
     <div className="flex min-h-screen">
       {/* Sidebar only shown on lg+ screens */}
-      <div className="hidden md:block min-h-screen bg-WHITE dark:bg-DARK_GREY">
+      <div className="hidden min-h-screen md:block bg-WHITE dark:bg-DARK_GREY">
         <Sidebar
           isDarkMode={isDarkMode}
           toggleTheme={toggleTheme}
@@ -40,8 +40,8 @@ const Layout = () => {
         <main
           className={`min-h-screen overflow-hidden bg-BG_LIGHT dark:bg-BG_DARK scrollbar-thin scrollbar-thumb-gray-300`}
         >
-          <div className="h-full w-full overflow-x-auto overflow-y-hidden px-4 py-6  scrollbar-thin scrollbar-thumb-gray-300">
-            <ColumnGrid />
+          <div className="w-full h-full px-4 py-6 overflow-x-auto overflow-y-hidden scrollbar-thin scrollbar-thumb-gray-300">
+            <Outlet />
           </div>
         </main>
       </div>

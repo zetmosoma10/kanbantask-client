@@ -43,7 +43,7 @@ const Sidebar = ({
         </h4>
         <div className="mt-5">
           {data?.results.map((board) => (
-            <Board type="link" key={board._id}>
+            <Board type="link" id={board._id} name={board.name} key={board._id}>
               {board.name}
             </Board>
           ))}

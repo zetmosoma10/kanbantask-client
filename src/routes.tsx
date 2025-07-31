@@ -4,11 +4,18 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+import ColumnGrid from "./components/columns/ColumnGrid";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <Layout />,
+    children: [
+      {
+        path: ":id",
+        element: <ColumnGrid />,
+      },
+    ],
   },
   {
     path: "/login",
