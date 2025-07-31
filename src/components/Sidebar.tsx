@@ -4,6 +4,7 @@ import Board from "./Boards/Board";
 import ToggleTheme from "./ToggleTheme";
 import logoDarkIcon from "../assets/logo-dark.svg";
 import logoLightIcon from "../assets/logo-light.svg";
+import useGetAllBoards from "../hooks/useGetAllBoards";
 
 type Props = {
   isSidebarOpen: boolean;
@@ -18,6 +19,9 @@ const Sidebar = ({
   toggleTheme,
   isDarkMode,
 }: Props) => {
+  // ***************
+  const { data } = useGetAllBoards();
+
   return (
     <aside
       className={`hidden md:flex md:flex-col pr-6 justify-between transition-all duration-300 h-full bg-WHITE dark:bg-DARK_GREY border-r border-r-LINE_GREY  pt-8 ${
@@ -27,7 +31,7 @@ const Sidebar = ({
       `}
     >
       <div>
-        <div className="ml-6 mb-10">
+        <div className="mb-10 ml-6">
           {isDarkMode ? (
             <img src={logoLightIcon} />
           ) : (
@@ -35,10 +39,14 @@ const Sidebar = ({
           )}
         </div>
         <h4 className="text-xs text-MEDIUM_GREY font-bold uppercase tracking-[2.4px] ml-6">
-          All Boards (4)
+          All Boards ({data?.count})
         </h4>
         <div className="mt-5">
-          <Board type="link">Testing</Board>
+          {data?.results.map((board) => (
+            <Board type="link" key={board._id}>
+              {board.name}
+            </Board>
+          ))}
           <Board type="button">
             <MdOutlineSpaceDashboard className="text-2xl text-MAIN_PURPLE" />{" "}
             <span className="text-base font-bold text-MAIN_PURPLE">
@@ -47,7 +55,7 @@ const Sidebar = ({
           </Board>
         </div>
       </div>
-      <div className="ml-6 mt-5">
+      <div className="mt-5 ml-6">
         {isSidebarOpen && (
           <ToggleTheme isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
         )}
