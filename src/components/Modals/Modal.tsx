@@ -1,5 +1,4 @@
-// components/Modal.tsx
-import { useEffect } from "react";
+import { useEffect, type MouseEvent } from "react";
 
 interface Props {
   isOpen: boolean;
@@ -9,7 +8,7 @@ interface Props {
 }
 
 const Modal = ({ isOpen, onClose, children, className }: Props) => {
-  // Close on ESC key press
+  // * CLOSE ON ESC KEY PRESS
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -18,10 +17,19 @@ const Modal = ({ isOpen, onClose, children, className }: Props) => {
     return () => document.removeEventListener("keydown", handleEsc);
   }, [onClose]);
 
+  const handleOverlayClick = (e: MouseEvent) => {
+    if (e.target === e.currentTarget) {
+      onClose();
+    }
+  };
+
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
+    <div
+      onClick={handleOverlayClick}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4"
+    >
       <div
         className={`bg-white dark:bg-DARK_GREY rounded-lg shadow-lg max-w-md w-full p-6 relative animate-fadeIn ${className}`}
       >

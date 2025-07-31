@@ -1,8 +1,10 @@
+export type BoardResponse = {
+  _id: string;
+  name: string;
+};
+
 export type BoardType = {
   success: boolean;
   count: number;
-  results: {
-    _id: string;
-    name: string;
-  }[];
+  results: BoardResponse[];
 };

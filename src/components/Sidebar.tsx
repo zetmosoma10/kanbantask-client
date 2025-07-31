@@ -5,6 +5,8 @@ import ToggleTheme from "./ToggleTheme";
 import logoDarkIcon from "../assets/logo-dark.svg";
 import logoLightIcon from "../assets/logo-light.svg";
 import useGetAllBoards from "../hooks/useGetAllBoards";
+import { useState } from "react";
+import AddBoardModal from "./Boards/AddBoardModal";
 
 type Props = {
   isSidebarOpen: boolean;
@@ -20,7 +22,16 @@ const Sidebar = ({
   isDarkMode,
 }: Props) => {
   // ***************
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const { data } = useGetAllBoards();
+
+  const openModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+  };
 
   return (
     <aside
@@ -30,6 +41,10 @@ const Sidebar = ({
       ${isDarkMode ? "border-r-LINE_GREY" : "border-r-LINE_LIGHT"}
       `}
     >
+      {/* MODAL */}
+      {isModalOpen && (
+        <AddBoardModal isOpen={isModalOpen} onClose={closeModal} />
+      )}
       <div>
         <div className="mb-10 ml-6">
           {isDarkMode ? (
@@ -47,7 +62,7 @@ const Sidebar = ({
               {board.name}
             </Board>
           ))}
-          <Board type="button">
+          <Board onClick={openModal} type="button">
             <MdOutlineSpaceDashboard className="text-2xl text-MAIN_PURPLE" />{" "}
             <span className="text-base font-bold text-MAIN_PURPLE">
               + Create New Board
