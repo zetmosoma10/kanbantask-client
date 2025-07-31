@@ -1,16 +1,20 @@
+import { useParams } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
-import Column from "./Column";
 import { Navigation } from "swiper/modules";
+import Column from "./Column";
 import AddColumn from "./AddColumn";
-
-const items = [1, 2, 3];
+import useGetAllTasks from "../../hooks/useGetAllTasks";
 
 const ColumnGrid = () => {
+  const { id } = useParams();
+  const { data } = useGetAllTasks(id);
+  console.log(data);
+
   return (
     <Swiper modules={[Navigation]} spaceBetween={12} slidesPerView="auto">
-      {items.map((column) => (
-        <SwiperSlide className="!w-auto" key={column}>
-          <Column />
+      {data?.results.map((column) => (
+        <SwiperSlide className="!w-auto" key={column.tasks[0].columnId}>
+          <Column column={column} />
         </SwiperSlide>
       ))}
       <SwiperSlide className="!w-auto">
