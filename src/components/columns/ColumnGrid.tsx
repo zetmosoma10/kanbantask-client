@@ -8,7 +8,6 @@ import useGetAllTasks from "../../hooks/useGetAllTasks";
 const ColumnGrid = () => {
   const { id } = useParams();
   const { data } = useGetAllTasks(id);
-  console.log(data);
 
   return (
     <Swiper modules={[Navigation]} spaceBetween={12} slidesPerView="auto">
