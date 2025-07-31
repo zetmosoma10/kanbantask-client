@@ -2,9 +2,13 @@ import { SlOptionsVertical } from "react-icons/sl";
 import { FaUserCircle } from "react-icons/fa";
 import logo from "../assets/logo-mobile.svg";
 import useStore from "../store/store";
+import useGetCurrentUser from "../hooks/useGetCurrentUser";
 
 const Navbar = () => {
-  const user = useStore((s) => s.user);
+  // * FETCH CURRENT USER -> SAVE TO GLOBAL STATE
+  const { data } = useGetCurrentUser();
+  const setUser = useStore((s) => s.setUser);
+  setUser(data?.results);
 
   return (
     <header className="bg-WHITE dark:bg-DARK_GREY">
@@ -19,7 +23,7 @@ const Navbar = () => {
           <div className="flex items-center cursor-pointer md:space-x-2">
             <FaUserCircle className="w-7 h-7 text-MEDIUM_GREY" />
             <p className="hidden text-sm font-semibold md:block text-BLACK dark:text-WHITE">
-              {user?.firstName} {user?.lastName}
+              {data?.results?.firstName} {data?.results?.lastName}
             </p>
           </div>
           <SlOptionsVertical className="cursor-pointer text-MEDIUM_GREY" />
