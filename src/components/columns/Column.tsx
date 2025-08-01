@@ -1,12 +1,12 @@
+import { useState } from "react";
+import type { ColumnResponseType } from "../../types/ColumnTypes";
 import { SlOptionsVertical } from "react-icons/sl";
 import Task from "../Tasks/Task";
-import type { ColumnType } from "../../types/TaskType";
 import Popups from "../popups/Popups";
 import PopupBtn from "../popups/PopupBtn";
-import { useState } from "react";
 
 type Props = {
-  column: ColumnType;
+  column: ColumnResponseType;
 };
 
 const Column = ({ column }: Props) => {
@@ -26,7 +26,7 @@ const Column = ({ column }: Props) => {
         <div className="flex items-center space-x-3">
           <span className="w-4 h-4 bg-pink-600 rounded-full"></span>
           <p className="text-xs text-MEDIUM_GREY tracking-[2.4px] uppercase font-bold">
-            {column.status} ({column.count})
+            {column.name} ({column.count})
           </p>
         </div>
         <div className="relative">
@@ -41,7 +41,7 @@ const Column = ({ column }: Props) => {
                   className="text-MEDIUM_GREY"
                   onClick={() => console.log("clicked")}
                 >
-                  Edit Column
+                  Add Task
                 </PopupBtn>
                 <PopupBtn
                   className="text-RED"

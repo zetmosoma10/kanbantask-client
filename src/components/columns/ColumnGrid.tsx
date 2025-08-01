@@ -1,15 +1,15 @@
+import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import Column from "./Column";
 import AddColumn from "./AddColumn";
-import useGetAllTasks from "../../hooks/useGetAllTasks";
 import AddColumnModal from "./AddColumnModal";
-import { useState } from "react";
+import useGetAllColumns from "../../hooks/useGetAllColumns";
 
 const ColumnGrid = () => {
   const { id } = useParams();
-  const { data } = useGetAllTasks(id);
+  const { data } = useGetAllColumns(id);
   const [isModelOpen, setIsModelOpen] = useState(false);
 
   const onOpen = () => {
@@ -24,7 +24,7 @@ const ColumnGrid = () => {
     <>
       <Swiper modules={[Navigation]} spaceBetween={12} slidesPerView="auto">
         {data?.results.map((column) => (
-          <SwiperSlide className="!w-auto" key={column.tasks[0].columnId}>
+          <SwiperSlide className="!w-auto" key={column._id}>
             <Column column={column} />
           </SwiperSlide>
         ))}
