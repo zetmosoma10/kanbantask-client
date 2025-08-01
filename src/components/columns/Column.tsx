@@ -7,9 +7,15 @@ import PopupBtn from "../popups/PopupBtn";
 
 type Props = {
   column: ColumnResponseType;
+  onDeleteColumnModalOpen: () => void;
+  onSelectedColumn: (id: string) => void;
 };
 
-const Column = ({ column }: Props) => {
+const Column = ({
+  column,
+  onSelectedColumn,
+  onDeleteColumnModalOpen,
+}: Props) => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
 
   const openPopup = () => {
@@ -45,7 +51,10 @@ const Column = ({ column }: Props) => {
                 </PopupBtn>
                 <PopupBtn
                   className="text-RED"
-                  onClick={() => console.log("clicked")}
+                  onClick={() => {
+                    onSelectedColumn(column._id);
+                    onDeleteColumnModalOpen();
+                  }}
                 >
                   Delete Column
                 </PopupBtn>

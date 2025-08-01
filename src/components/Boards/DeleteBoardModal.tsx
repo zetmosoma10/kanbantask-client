@@ -1,7 +1,9 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { useQueryClient } from "@tanstack/react-query";
+import type { BoardResponseType } from "../../types/boardType";
+import type { Response } from "../../types/response";
 import Button from "../Button";
 import Modal from "../Modals/Modal";
-import type { BoardType } from "../../types/boardType";
 import useDeleteBoard from "../../hooks/useDeleteBoard";
 
 type Props = {
@@ -12,14 +14,16 @@ type Props = {
 
 const DeleteBoardModal = ({ closeModal, isOpen, boardId }: Props) => {
   const queryClient = useQueryClient();
-  const boards = queryClient.getQueryData<BoardType>(["boards"]);
+  const boards = queryClient.getQueryData<Response<BoardResponseType[]>>([
+    "boards",
+  ]);
   const board = boards?.results.find((b) => b._id === boardId);
 
   const { mutate, isPending } = useDeleteBoard();
 
   const onDelete = () => {
     mutate(board?._id, {
-      onSuccess: (data) => {
+      onSuccess: (_data) => {
         closeModal();
       },
     });

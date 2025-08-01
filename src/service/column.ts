@@ -22,3 +22,8 @@ export const getAllColumns = async (boardId?: string) => {
 
   return data;
 };
+
+export const deleteColumn = async (id?: string) => {
+  const { data } = await api.delete(`/columns/${id}`);
+  return data;
+};
