@@ -2,6 +2,7 @@ import { Outlet } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
+import AddTaskModal from "../components/Tasks/AddTaskModal";
 
 const Layout = () => {
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -25,6 +26,7 @@ const Layout = () => {
 
   return (
     <div className="flex min-h-screen">
+      <AddTaskModal isOpen={true} onClose={() => console.log("click")} />
       {/* Sidebar only shown on lg+ screens */}
       <div className="hidden min-h-screen md:block bg-WHITE dark:bg-DARK_GREY">
         <Sidebar

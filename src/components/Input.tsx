@@ -43,7 +43,9 @@ const Input = ({
             id={id}
             {...register}
             placeholder={placeholder}
-            className="h-32 resize-none input"
+            className={`h-32 resize-none input ${
+              error && "border-RED focus:border-RED"
+            }`}
           />
         )}
         {error && <small className="text-RED">{error}</small>}
