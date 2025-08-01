@@ -55,7 +55,6 @@ const AddBoardModal = ({ isOpen, onClose }: Props) => {
           disabled={isPending}
           variant="primary"
           className="mt-4"
-          onClick={() => console.log("sending http ")}
         >
           {isPending ? <LoadingSpinner /> : "Create New Board"}
         </Button>
