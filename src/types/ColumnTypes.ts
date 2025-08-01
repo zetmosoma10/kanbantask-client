@@ -1,4 +1,4 @@
-import type { Task } from "./TaskType";
+import type { TaskResponseType } from "./TaskType";
 
 export type ColumnRequestType = {
   name: string;
@@ -11,5 +11,5 @@ export type ColumnResponseType = {
   count: number;
   boardId: string;
   createdAt: Date;
-  tasks: Task[];
+  tasks: TaskResponseType[];
 };

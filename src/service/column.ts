@@ -16,7 +16,7 @@ export const createColumn = async (payload: ColumnRequestType) => {
 };
 
 export const getAllColumns = async (boardId?: string) => {
-  const { data } = await api.get<Response<ColumnResponseType>>("/columns", {
+  const { data } = await api.get<Response<ColumnResponseType[]>>("/columns", {
     params: { boardId },
   });
 

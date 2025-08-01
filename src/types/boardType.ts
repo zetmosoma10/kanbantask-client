@@ -1,10 +1,4 @@
-export type BoardResponse = {
+export type BoardResponseType = {
   _id: string;
   name: string;
-};
-
-export type BoardType = {
-  success: boolean;
-  count: number;
-  results: BoardResponse[];
 };

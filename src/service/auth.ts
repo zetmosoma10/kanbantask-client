@@ -1,16 +1,20 @@
-import type {
-  LoginPayload,
-  LoginResponse,
-  RegisterPayload,
-} from "../types/authTypes";
+import type { LoginRequestType, RegisterRequestType } from "../types/authTypes";
+import type { Response } from "../types/response";
+import type { UserResponseType } from "../types/userType";
 import api from "./axios";
 
-export const login = async (payload: LoginPayload) => {
-  const { data } = await api.post<LoginResponse>("/auth/login", payload);
+export const login = async (payload: LoginRequestType) => {
+  const { data } = await api.post<Response<UserResponseType>>(
+    "/auth/login",
+    payload
+  );
   return data;
 };
 
-export const register = async (payload: RegisterPayload) => {
-  const { data } = await api.post<LoginResponse>("/auth/register", payload);
+export const register = async (payload: RegisterRequestType) => {
+  const { data } = await api.post<Response<UserResponseType>>(
+    "/auth/register",
+    payload
+  );
   return data;
 };

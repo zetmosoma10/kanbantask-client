@@ -2,7 +2,7 @@ import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useNavigate } from "react-router-dom";
-import type { LoginPayload } from "../types/authTypes";
+import type { LoginRequestType } from "../types/authTypes";
 import Input from "../components/Input";
 import Button from "./../components/Button";
 import loginSchema from "../schemas/loginSchema";
@@ -25,7 +25,7 @@ const Login = () => {
   const setUser = useStore((s) => s.setUser);
   const { mutate, isPending, error } = useLogin();
 
-  const onSubmit = (data: LoginPayload) => {
+  const onSubmit = (data: LoginRequestType) => {
     mutate(data, {
       onSuccess: (data) => {
         //* SAVE USER TO GLOBAL STATE

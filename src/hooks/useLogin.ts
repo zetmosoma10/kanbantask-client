@@ -1,10 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
 import { login } from "../service/auth";
-import type { LoginPayload } from "../types/authTypes";
+import type { LoginRequestType } from "../types/authTypes";
 
 const useLogin = () => {
   return useMutation({
-    mutationFn: (data: LoginPayload) => login(data),
+    mutationFn: (data: LoginRequestType) => login(data),
     onSuccess: (data) => localStorage.setItem("kanban_token", data.token),
   });
 };

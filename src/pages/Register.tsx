@@ -7,7 +7,7 @@ import registerSchema from "../schemas/registerSchema";
 import useRegister from "../hooks/useRegister";
 import axios from "axios";
 import ErrorMessage from "../components/ErrorMessage";
-import type { RegisterPayload } from "../types/authTypes";
+import type { RegisterRequestType } from "../types/authTypes";
 import LoadingSpinner from "../components/LoadingSpinner";
 import { Link, useNavigate } from "react-router-dom";
 import useStore from "../store/store";
@@ -27,7 +27,7 @@ const Register = () => {
   const setUser = useStore((s) => s.setUser);
   const { mutate, isPending, error } = useRegister();
 
-  const onSubmit = (data: RegisterPayload) => {
+  const onSubmit = (data: RegisterRequestType) => {
     mutate(data, {
       onSuccess: (data) => {
         // * SAVE USER TO GLOBAL STATE

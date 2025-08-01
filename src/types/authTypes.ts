@@ -1,23 +1,9 @@
-export type LoginPayload = {
+export type LoginRequestType = {
   email: string;
   password: string;
 };
 
-export type LoginResponse = {
-  success: boolean;
-  token: string;
-  results: {
-    _id: string;
-    firstName: string;
-    lastName: string;
-    email: string;
-    createdAt: Date;
-    isAdmin: boolean;
-    imageUrl: string;
-  };
-};
-
-export type RegisterPayload = {
+export type RegisterRequestType = {
   firstName: string;
   lastName: string;
   password: string;
