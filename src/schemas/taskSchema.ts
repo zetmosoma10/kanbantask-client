@@ -5,19 +5,19 @@ const taskSchema = z.object({
     .string()
     .nonempty("Title is required")
     .min(3, "Title too short")
-    .max(50, "Title too long"),
+    .max(200, "Title too long"),
   description: z
     .string()
     .nonempty("Description is required")
-    .min(4, "Description too short")
-    .max(150, "Description too long"),
+    .min(5, "Description too short")
+    .max(300, "Description too long"),
   subtasks: z.array(
     z.object({
       title: z
         .string()
         .nonempty("Title is required")
-        .min(1, "Title too short")
-        .max(30, "Title too long"),
+        .min(3, "Title too short")
+        .max(50, "Title too long"),
     })
   ),
 });

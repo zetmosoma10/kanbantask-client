@@ -6,15 +6,19 @@ import Button from "../Button";
 import Input from "../Input";
 import Modal from "../Modals/Modal";
 import taskSchema from "../../schemas/taskSchema";
+import { useParams } from "react-router-dom";
+import useCreateTask from "../../hooks/useCreateTask";
+import LoadingSpinner from "../LoadingSpinner";
 
 type FormData = z.infer<typeof taskSchema>;
 
 type Props = {
   isOpen: boolean;
+  selectedColumn: string;
   onClose: () => void;
 };
 
-const AddTaskModal = ({ isOpen, onClose }: Props) => {
+const AddTaskModal = ({ isOpen, selectedColumn, onClose }: Props) => {
   const {
     register,
     control,
@@ -29,13 +33,27 @@ const AddTaskModal = ({ isOpen, onClose }: Props) => {
     },
   });
 
+  const { id } = useParams();
+  const { mutate, isPending } = useCreateTask(id);
   const { fields, append, remove } = useFieldArray({
     control,
     name: "subtasks",
   });
 
   const onSubmit = (data: FormData) => {
-    console.log(data);
+    mutate(
+      {
+        ...data,
+        column: selectedColumn,
+        board: id,
+      },
+      {
+        onSuccess: (_data) => {
+          onClose();
+        },
+        onError: (error) => console.log(error),
+      }
+    );
   };
 
   return (
@@ -101,11 +119,11 @@ const AddTaskModal = ({ isOpen, onClose }: Props) => {
         </div>
         <Button
           size="large"
-          className=""
+          disabled={isPending}
           variant="primary"
           onClick={() => console.log("create task")}
         >
-          Create Task
+          {isPending ? <LoadingSpinner /> : "Create Task"}
         </Button>
       </form>
     </Modal>

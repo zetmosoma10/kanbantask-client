@@ -7,14 +7,16 @@ import PopupBtn from "../popups/PopupBtn";
 
 type Props = {
   column: ColumnResponseType;
-  onDeleteColumnModalOpen: () => void;
+  onOpenDeleteColumnModal: () => void;
+  onOpenAddTaskModal: () => void;
   onSelectedColumn: (_id: string) => void;
 };
 
 const Column = ({
   column,
   onSelectedColumn,
-  onDeleteColumnModalOpen,
+  onOpenAddTaskModal,
+  onOpenDeleteColumnModal,
 }: Props) => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
 
@@ -45,7 +47,10 @@ const Column = ({
               <Popups onClose={closePopup}>
                 <PopupBtn
                   className="text-MEDIUM_GREY"
-                  onClick={() => console.log("clicked")}
+                  onClick={() => {
+                    onSelectedColumn(column._id);
+                    onOpenAddTaskModal();
+                  }}
                 >
                   Add Task
                 </PopupBtn>
@@ -53,7 +58,7 @@ const Column = ({
                   className="text-RED"
                   onClick={() => {
                     onSelectedColumn(column._id);
-                    onDeleteColumnModalOpen();
+                    onOpenDeleteColumnModal();
                   }}
                 >
                   Delete Column

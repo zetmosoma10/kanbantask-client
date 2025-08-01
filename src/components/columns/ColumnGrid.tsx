@@ -7,11 +7,13 @@ import AddColumn from "./AddColumn";
 import AddColumnModal from "./AddColumnModal";
 import useGetAllColumns from "../../hooks/useGetAllColumns";
 import DeleteColumnModal from "./DeleteColumnModal";
+import AddTaskModal from "../Tasks/AddTaskModal";
 
 const ColumnGrid = () => {
   const { id } = useParams();
   const { data } = useGetAllColumns(id);
   const [selectedColumn, setSelectedColumn] = useState("");
+  const [isAddTaskModalOpen, setIsAddTaskModalOpen] = useState(false);
   const [isAddColumnModelOpen, setIsAddColumnModelOpen] = useState(false);
   const [isDeleteColumnModalOpen, setIsDeleteColumnModalOpen] = useState(false);
 
@@ -20,19 +22,27 @@ const ColumnGrid = () => {
   };
 
   // * MODALS HANDLERS
-  const onAddColumnModalOpen = () => {
+  const onOpenAddTaskModal = () => {
+    setIsAddTaskModalOpen(true);
+  };
+
+  const onCloseAddTaskModal = () => {
+    setIsAddTaskModalOpen(false);
+  };
+
+  const onOpenAddColumnModal = () => {
     setIsAddColumnModelOpen(true);
   };
 
-  const onAddColumnModalClose = () => {
+  const onCloseAddColumnModal = () => {
     setIsAddColumnModelOpen(false);
   };
 
-  const onDeleteColumnModalOpen = () => {
+  const onOpenDeleteColumnModal = () => {
     setIsDeleteColumnModalOpen(true);
   };
 
-  const onDeleteColumnModalClose = () => {
+  const onCloseDeleteColumnModal = () => {
     setIsDeleteColumnModalOpen(false);
   };
   // * END OF MODALS HANDLERS
@@ -45,20 +55,30 @@ const ColumnGrid = () => {
             <Column
               column={column}
               onSelectedColumn={onSelectedColumn}
-              onDeleteColumnModalOpen={onDeleteColumnModalOpen}
+              onOpenDeleteColumnModal={onOpenDeleteColumnModal}
+              onOpenAddTaskModal={onOpenAddTaskModal}
             />
           </SwiperSlide>
         ))}
         <SwiperSlide className="!w-auto">
-          <AddColumn onOpenModal={onAddColumnModalOpen} />
+          <AddColumn onOpenModal={onOpenAddColumnModal} />
         </SwiperSlide>
       </Swiper>
+
+      {/* ADD TASK MODAL  */}
+      {isAddTaskModalOpen && (
+        <AddTaskModal
+          selectedColumn={selectedColumn}
+          isOpen={isAddTaskModalOpen}
+          onClose={onCloseAddTaskModal}
+        />
+      )}
 
       {/* ADD COLUMN MODAL  */}
       {isAddColumnModelOpen && (
         <AddColumnModal
           isOpen={isAddColumnModelOpen}
-          onClose={onAddColumnModalClose}
+          onClose={onCloseAddColumnModal}
         />
       )}
 
@@ -67,7 +87,7 @@ const ColumnGrid = () => {
         <DeleteColumnModal
           selectedColumn={selectedColumn}
           isOpen={isDeleteColumnModalOpen}
-          onClose={onDeleteColumnModalClose}
+          onClose={onCloseDeleteColumnModal}
         />
       )}
     </>
