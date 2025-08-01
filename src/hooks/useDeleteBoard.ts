@@ -5,7 +5,7 @@ const useDeleteBoard = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id?: string) => deleteBoard(id),
-    onSuccess: (data) => {
+    onSuccess: (_data) => {
       queryClient.invalidateQueries({ queryKey: ["boards"] });
     },
   });

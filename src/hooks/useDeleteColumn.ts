@@ -6,7 +6,7 @@ const useDeleteColumn = (boardId?: string) => {
 
   return useMutation({
     mutationFn: (id?: string) => deleteColumn(id),
-    onSuccess: (data) => {
+    onSuccess: (_data) => {
       queryClient.invalidateQueries({ queryKey: ["columns", boardId] });
     },
   });

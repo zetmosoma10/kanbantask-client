@@ -5,7 +5,7 @@ const useCreateBoard = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (payload: { name: string }) => createBoard(payload),
-    onSuccess: (data) => {
+    onSuccess: (_data) => {
       queryClient.invalidateQueries({ queryKey: ["boards"] });
     },
     onError: (error) => console.log(error),

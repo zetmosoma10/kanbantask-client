@@ -7,7 +7,7 @@ const useCreateColumn = (boardId?: string) => {
 
   return useMutation({
     mutationFn: (data: ColumnRequestType) => createColumn(data),
-    onSuccess: (data) => {
+    onSuccess: (_data) => {
       queryClient.invalidateQueries({ queryKey: ["columns", boardId] });
     },
     onError: (error) => console.log(error),

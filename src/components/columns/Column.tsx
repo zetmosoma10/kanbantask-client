@@ -8,7 +8,7 @@ import PopupBtn from "../popups/PopupBtn";
 type Props = {
   column: ColumnResponseType;
   onDeleteColumnModalOpen: () => void;
-  onSelectedColumn: (id: string) => void;
+  onSelectedColumn: (_id: string) => void;
 };
 
 const Column = ({
