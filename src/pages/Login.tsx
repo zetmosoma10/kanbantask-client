@@ -1,7 +1,8 @@
+import { useState } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import type { LoginRequestType } from "../types/authTypes";
 import Input from "../components/Input";
 import Button from "./../components/Button";
@@ -15,6 +16,8 @@ import useStore from "../store/store";
 type FormData = z.infer<typeof loginSchema>;
 
 const Login = () => {
+  const [searchParams] = useSearchParams();
+  const [errorMsg, setErrorMsg] = useState(() => searchParams.get("message"));
   const navigate = useNavigate();
   const {
     register,
@@ -26,6 +29,8 @@ const Login = () => {
   const { mutate, isPending, error } = useLogin();
 
   const onSubmit = (data: LoginRequestType) => {
+    setErrorMsg("");
+
     mutate(data, {
       onSuccess: (data) => {
         //* SAVE USER TO GLOBAL STATE
@@ -43,7 +48,7 @@ const Login = () => {
   };
 
   return (
-    <div className="h-screen pt-20 bg-BG_LIGHT dark:bg-BG_DARK">
+    <div className="h-screen pt-20 bg-BG_LIGHT  dark:bg-BG_DARK">
       <div className="w-11/12 p-8 mx-auto rounded-md shadow-lg bg-WHITE dark:bg-DARK_GREY sm:w-3/4 md:w-1/2 lg:w-1/3">
         <div className="mb-4 space-y-2 text-center">
           <h2 className="text-xl font-bold md:text-2xl text-BLACK dark:text-WHITE">
@@ -64,6 +69,9 @@ const Login = () => {
         {axios.isAxiosError(error) && (
           <ErrorMessage message={error.response?.data?.message} />
         )}
+
+        {/* REDIRECT ERROR MESSAGE */}
+        {errorMsg && <ErrorMessage message={errorMsg} />}
 
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="space-y-4">

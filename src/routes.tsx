@@ -5,15 +5,21 @@ import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import ColumnGrid from "./components/columns/ColumnGrid";
+import ProtectRoute from "./components/ProtectRoute";
 
 const router = createBrowserRouter([
   {
-    path: "/",
-    element: <Layout />,
+    element: <ProtectRoute />,
     children: [
       {
-        path: "board/:id",
-        element: <ColumnGrid />,
+        path: "/",
+        element: <Layout />,
+        children: [
+          {
+            path: "board/:id",
+            element: <ColumnGrid />,
+          },
+        ],
       },
     ],
   },
