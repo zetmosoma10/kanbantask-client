@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { SlOptionsVertical } from "react-icons/sl";
 import { FaUserCircle } from "react-icons/fa";
 import logo from "../assets/logo-mobile.svg";
@@ -9,11 +10,13 @@ import PopupBtn from "./popups/PopupBtn";
 import DeleteBoardModal from "./Boards/DeleteBoardModal";
 
 const Navbar = () => {
+  const navigate = useNavigate();
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   // * FETCH CURRENT USER -> SAVE TO GLOBAL STATE
   const { data } = useGetCurrentUser();
   const setUser = useStore((s) => s.setUser);
+  const setToken = useStore((s) => s.setToken);
   setUser(data?.results);
 
   // * MODAL HANDLERS
@@ -34,6 +37,13 @@ const Navbar = () => {
     setIsPopupOpen(false);
   };
 
+  // * LOGOUT USER
+  const logout = () => {
+    setToken(null);
+    localStorage.removeItem("kanban_token");
+    navigate("/login", { replace: true });
+  };
+
   return (
     <header className="bg-WHITE dark:bg-DARK_GREY">
       {isDeleteModalOpen && (
@@ -51,10 +61,10 @@ const Navbar = () => {
         </div>
         <div className="flex items-center space-x-4">
           <div className="flex items-center cursor-pointer md:space-x-2">
+            <FaUserCircle className="w-7 h-7 text-MEDIUM_GREY" />
             <p className="hidden text-sm font-semibold md:block text-BLACK dark:text-WHITE">
               {data?.results?.firstName} {data?.results?.lastName}
             </p>
-            <FaUserCircle className="w-7 h-7 text-MEDIUM_GREY" />
           </div>
           <div className="relative">
             <SlOptionsVertical
@@ -78,6 +88,14 @@ const Navbar = () => {
                 </Popups>
               </div>
             )}
+          </div>
+          <div>
+            <button
+              onClick={logout}
+              className="text-sm text-BLACK dark:text-WHITE hover:text-RED font-medium hover:underline focus:outline-none focus:underline focus:text-RED"
+            >
+              Logout
+            </button>
           </div>
         </div>
       </nav>

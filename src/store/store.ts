@@ -6,7 +6,7 @@ type Store = {
   user?: UserResponseType;
   token: string | null;
   setUser: (_user?: UserResponseType) => void;
-  setToken: (_token: string) => void;
+  setToken: (_token: string | null) => void;
 };
 
 const useStore = create<Store>((set) => ({

@@ -3,7 +3,6 @@ import useStore from "../store/store";
 
 const ProtectRoute = () => {
   const token = useStore((s) => s.token);
-  console.log(token);
 
   if (!token) {
     const message = encodeURIComponent("You should login first");
