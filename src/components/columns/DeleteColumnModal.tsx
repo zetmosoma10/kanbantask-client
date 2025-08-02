@@ -22,12 +22,11 @@ const DeleteColumnModal = ({ isOpen, onClose, selectedColumn }: Props) => {
   ]);
   const column = columns?.results.find((c) => c._id === selectedColumn);
 
-  const { mutate, isPending } = useDeleteColumn(id);
+  const { mutate } = useDeleteColumn(id);
 
   const onDelete = () => {
-    mutate(column?._id, {
-      onSuccess: (data) => onClose(),
-    });
+    mutate(column?._id);
+    onClose();
   };
 
   return (
@@ -40,13 +39,12 @@ const DeleteColumnModal = ({ isOpen, onClose, selectedColumn }: Props) => {
       <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-4 mt-6 ">
         <Button
           className="w-full"
-          disabled={isPending}
           type="button"
           variant="danger"
           size="small"
           onClick={onDelete}
         >
-          {isPending ? "Deleting..." : "Delete"}
+          Delete
         </Button>
         <Button
           className="w-full"

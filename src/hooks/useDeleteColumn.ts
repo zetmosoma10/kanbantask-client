@@ -1,12 +1,39 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteColumn } from "../service/column";
+import type { Response } from "../types/response";
+import type { ColumnResponseType } from "../types/ColumnTypes";
 
 const useDeleteColumn = (boardId?: string) => {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: (id?: string) => deleteColumn(id),
-    onSuccess: (_data) => {
+    // * UPDATE CACHED DATA
+    onMutate: async (id?: string) => {
+      await queryClient.cancelQueries({ queryKey: ["columns", boardId] });
+
+      const prevColumns = queryClient.getQueryData<
+        Response<ColumnResponseType[]>
+      >(["columns", boardId]);
+
+      if (prevColumns) {
+        queryClient.setQueryData(["columns", boardId], {
+          ...prevColumns,
+          count: prevColumns.count! - 1,
+          results: prevColumns.results.filter((c) => c._id !== id),
+        });
+      }
+
+      return { prevColumns };
+    },
+    // * HANDLE ERROR
+    onError: (_error, _id, context) => {
+      if (context?.prevColumns) {
+        queryClient.setQueryData(["columns", boardId], context.prevColumns);
+      }
+    },
+    // * SYNC SERVER AMD CLIENT STATE
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["columns", boardId] });
     },
   });
