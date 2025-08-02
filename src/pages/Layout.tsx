@@ -4,8 +4,11 @@ import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
 
 const Layout = () => {
-  const [isDarkMode, setIsDarkMode] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
+    const theme = localStorage.getItem("kanban_theme");
+    return theme ? JSON.parse(theme) : false;
+  });
 
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);
@@ -16,6 +19,8 @@ const Layout = () => {
   };
 
   useEffect(() => {
+    localStorage.setItem("kanban_theme", JSON.stringify(isDarkMode));
+
     if (isDarkMode) {
       document.body.classList.add("dark");
     } else {
