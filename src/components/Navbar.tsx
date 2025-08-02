@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useParams } from "react-router-dom";
 import { SlOptionsVertical } from "react-icons/sl";
 import { FaUserCircle } from "react-icons/fa";
 import logo from "../assets/logo-mobile.svg";
@@ -12,7 +11,6 @@ import DeleteBoardModal from "./Boards/DeleteBoardModal";
 const Navbar = () => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  const { id } = useParams();
   // * FETCH CURRENT USER -> SAVE TO GLOBAL STATE
   const { data } = useGetCurrentUser();
   const setUser = useStore((s) => s.setUser);
@@ -40,7 +38,6 @@ const Navbar = () => {
     <header className="bg-WHITE dark:bg-DARK_GREY">
       {isDeleteModalOpen && (
         <DeleteBoardModal
-          boardId={id}
           isOpen={isDeleteModalOpen}
           closeModal={closeDeleteModal}
         />

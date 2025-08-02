@@ -1,6 +1,6 @@
 export type Response<T> = {
   success: boolean;
-  count?: string;
+  count?: number;
   token?: string;
   results: T;
 };

@@ -27,12 +27,12 @@ const useCreateBoard = () => {
         });
       }
 
-      return { prevCachedData: prevBoards };
+      return { prevBoards };
     },
     // * ERROR HANDLING
     onError: (_error, _reqPayload, context) => {
-      if (context?.prevCachedData) {
-        queryClient.setQueryData(["boards"], context.prevCachedData);
+      if (context?.prevBoards) {
+        queryClient.setQueryData(["boards"], context.prevBoards);
       }
     },
 

@@ -5,28 +5,26 @@ import type { Response } from "../../types/response";
 import Button from "../Button";
 import Modal from "../Modals/Modal";
 import useDeleteBoard from "../../hooks/useDeleteBoard";
+import { useParams } from "react-router-dom";
 
 type Props = {
   isOpen: boolean;
-  boardId: string;
   closeModal: () => void;
 };
 
-const DeleteBoardModal = ({ closeModal, isOpen, boardId }: Props) => {
+const DeleteBoardModal = ({ closeModal, isOpen }: Props) => {
+  const { id: boardId } = useParams();
   const queryClient = useQueryClient();
   const boards = queryClient.getQueryData<Response<BoardResponseType[]>>([
     "boards",
   ]);
   const board = boards?.results.find((b) => b._id === boardId);
 
-  const { mutate, isPending } = useDeleteBoard();
+  const { mutate } = useDeleteBoard();
 
   const onDelete = () => {
-    mutate(board?._id, {
-      onSuccess: (_data) => {
-        closeModal();
-      },
-    });
+    mutate(board?._id);
+    closeModal();
   };
 
   return (
@@ -39,13 +37,12 @@ const DeleteBoardModal = ({ closeModal, isOpen, boardId }: Props) => {
       <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-4 mt-6 ">
         <Button
           className="w-full"
-          disabled={isPending}
           type="button"
           variant="danger"
           size="small"
           onClick={onDelete}
         >
-          {isPending ? "Deleting..." : "Delete"}
+          Delete
         </Button>
         <Button
           className="w-full"
