@@ -1,12 +1,11 @@
+import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import useCreateBoard from "../../hooks/useCreateBoard";
 import Button from "../Button";
 import Input from "../Input";
 import Modal from "../Modals/Modal";
-import LoadingSpinner from "../LoadingSpinner";
 import boardSchema from "../../schemas/boardSchema";
-import { z } from "zod";
 import axios from "axios";
 import ErrorMessage from "../ErrorMessage";
 
@@ -24,14 +23,11 @@ const AddBoardModal = ({ isOpen, onClose }: Props) => {
     formState: { errors },
   } = useForm<FormData>({ resolver: zodResolver(boardSchema) });
 
-  const { mutate, isPending, error } = useCreateBoard();
+  const { mutate, error } = useCreateBoard();
 
   const onSubmit = (data: FormData) => {
-    mutate(data, {
-      onSuccess: (data) => {
-        onClose();
-      },
-    });
+    mutate(data);
+    onClose();
   };
 
   return (
@@ -50,13 +46,8 @@ const AddBoardModal = ({ isOpen, onClose }: Props) => {
           label="Board Name"
           placeholder="e.g Web Design"
         />
-        <Button
-          size="large"
-          disabled={isPending}
-          variant="primary"
-          className="mt-4"
-        >
-          {isPending ? <LoadingSpinner /> : "Create New Board"}
+        <Button size="large" variant="primary" className="mt-4">
+          Create New Board
         </Button>
       </form>
     </Modal>
