@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { useParams } from "react-router-dom";
 import { useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { IoClose } from "react-icons/io5";
@@ -6,7 +7,6 @@ import Button from "../Button";
 import Input from "../Input";
 import Modal from "../Modals/Modal";
 import taskSchema from "../../schemas/taskSchema";
-import { useParams } from "react-router-dom";
 import useCreateTask from "../../hooks/useCreateTask";
 import LoadingSpinner from "../LoadingSpinner";
 
@@ -117,12 +117,7 @@ const AddTaskModal = ({ isOpen, selectedColumn, onClose }: Props) => {
             + Add New Subtask
           </Button>
         </div>
-        <Button
-          size="large"
-          disabled={isPending}
-          variant="primary"
-          onClick={() => console.log("create task")}
-        >
+        <Button size="large" disabled={isPending} variant="primary">
           {isPending ? <LoadingSpinner /> : "Create Task"}
         </Button>
       </form>

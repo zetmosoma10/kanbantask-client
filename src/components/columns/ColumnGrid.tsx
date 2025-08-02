@@ -8,11 +8,14 @@ import AddColumnModal from "./AddColumnModal";
 import useGetAllColumns from "../../hooks/useGetAllColumns";
 import DeleteColumnModal from "./DeleteColumnModal";
 import AddTaskModal from "../Tasks/AddTaskModal";
+import ViewTaskModal from "../Tasks/ViewTaskModal";
 
 const ColumnGrid = () => {
   const { id } = useParams();
   const { data } = useGetAllColumns(id);
   const [selectedColumn, setSelectedColumn] = useState("");
+  const [selectedTaskId, setSelectedTaskId] = useState("");
+  const [isViewTaskModalOpen, setIsViewTaskModalOpen] = useState(false);
   const [isAddTaskModalOpen, setIsAddTaskModalOpen] = useState(false);
   const [isAddColumnModelOpen, setIsAddColumnModelOpen] = useState(false);
   const [isDeleteColumnModalOpen, setIsDeleteColumnModalOpen] = useState(false);
@@ -21,7 +24,19 @@ const ColumnGrid = () => {
     setSelectedColumn(id);
   };
 
+  const onSelectedTask = (id: string) => {
+    setSelectedTaskId(id);
+  };
+
   // * MODALS HANDLERS
+  const onOpenViewTaskModal = () => {
+    setIsViewTaskModalOpen(true);
+  };
+
+  const onCloseViewTaskModal = () => {
+    setIsViewTaskModalOpen(false);
+  };
+
   const onOpenAddTaskModal = () => {
     setIsAddTaskModalOpen(true);
   };
@@ -55,6 +70,8 @@ const ColumnGrid = () => {
             <Column
               column={column}
               onSelectedColumn={onSelectedColumn}
+              onSelectedTask={onSelectedTask}
+              onOpenViewTaskModal={onOpenViewTaskModal}
               onOpenDeleteColumnModal={onOpenDeleteColumnModal}
               onOpenAddTaskModal={onOpenAddTaskModal}
             />
@@ -71,6 +88,16 @@ const ColumnGrid = () => {
           selectedColumn={selectedColumn}
           isOpen={isAddTaskModalOpen}
           onClose={onCloseAddTaskModal}
+        />
+      )}
+
+      {/* ADD VIEW TASK MODAL*/}
+      {isViewTaskModalOpen && (
+        <ViewTaskModal
+          isOpen={isViewTaskModalOpen}
+          onClose={onCloseViewTaskModal}
+          selectedColumn={selectedColumn}
+          selectedTaskId={selectedTaskId}
         />
       )}
 

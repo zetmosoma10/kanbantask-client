@@ -8,14 +8,18 @@ import PopupBtn from "../popups/PopupBtn";
 type Props = {
   column: ColumnResponseType;
   onOpenDeleteColumnModal: () => void;
+  onOpenViewTaskModal: () => void;
   onOpenAddTaskModal: () => void;
+  onSelectedTask: (_id: string) => void;
   onSelectedColumn: (_id: string) => void;
 };
 
 const Column = ({
   column,
   onSelectedColumn,
+  onSelectedTask,
   onOpenAddTaskModal,
+  onOpenViewTaskModal,
   onOpenDeleteColumnModal,
 }: Props) => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -29,7 +33,7 @@ const Column = ({
   };
 
   return (
-    <div className="w-72">
+    <div onClick={() => onSelectedColumn(column._id)} className="w-72">
       <header className="flex items-center justify-between">
         <div className="flex items-center space-x-3">
           <span className="w-4 h-4 bg-pink-600 rounded-full"></span>
@@ -48,7 +52,7 @@ const Column = ({
                 <PopupBtn
                   className="text-MEDIUM_GREY"
                   onClick={() => {
-                    onSelectedColumn(column._id);
+                    // onSelectedColumn(column._id);
                     onOpenAddTaskModal();
                   }}
                 >
@@ -57,7 +61,7 @@ const Column = ({
                 <PopupBtn
                   className="text-RED"
                   onClick={() => {
-                    onSelectedColumn(column._id);
+                    // onSelectedColumn(column._id);
                     onOpenDeleteColumnModal();
                   }}
                 >
@@ -70,7 +74,13 @@ const Column = ({
       </header>
       <div className="mt-6 space-y-4 ">
         {column.tasks?.map((task) => (
-          <Task key={task._id}>
+          <Task
+            onClick={() => {
+              onSelectedTask(task._id);
+              onOpenViewTaskModal();
+            }}
+            key={task._id}
+          >
             <h3 className="text-base font-bold text-BLACK dark:text-WHITE">
               {task.title}
             </h3>
