@@ -51,10 +51,10 @@ const Navbar = () => {
         </div>
         <div className="flex items-center space-x-4">
           <div className="flex items-center cursor-pointer md:space-x-2">
-            <FaUserCircle className="w-7 h-7 text-MEDIUM_GREY" />
             <p className="hidden text-sm font-semibold md:block text-BLACK dark:text-WHITE">
               {data?.results?.firstName} {data?.results?.lastName}
             </p>
+            <FaUserCircle className="w-7 h-7 text-MEDIUM_GREY" />
           </div>
           <div className="relative">
             <SlOptionsVertical

@@ -26,6 +26,7 @@ const Login = () => {
   } = useForm<FormData>({ resolver: zodResolver(loginSchema) });
 
   const setUser = useStore((s) => s.setUser);
+  const setToken = useStore((s) => s.setToken);
   const { mutate, isPending, error } = useLogin();
 
   const onSubmit = (data: LoginRequestType) => {
@@ -33,11 +34,16 @@ const Login = () => {
 
     mutate(data, {
       onSuccess: (data) => {
-        //* SAVE USER TO GLOBAL STATE
+        //* SAVE USER & TOKEN TO GLOBAL STATE
         setUser(data.results);
+        if (data.token) {
+          setToken(data.token);
+        }
 
         // * REDIRECT TO HOME
         navigate("/", { replace: true });
+
+        // * INVALIDATE ALL QUERIES
       },
       onError: (error) => {
         if (!axios.isAxiosError(error)) {

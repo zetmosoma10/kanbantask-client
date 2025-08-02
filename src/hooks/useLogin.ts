@@ -5,7 +5,11 @@ import type { LoginRequestType } from "../types/authTypes";
 const useLogin = () => {
   return useMutation({
     mutationFn: (data: LoginRequestType) => login(data),
-    onSuccess: (data) => localStorage.setItem("kanban_token", data.token),
+    onSuccess: (data) => {
+      if (data.token) {
+        localStorage.setItem("kanban_token", data.token);
+      }
+    },
   });
 };
 
