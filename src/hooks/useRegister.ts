@@ -5,7 +5,11 @@ import type { RegisterRequestType } from "../types/authTypes";
 const useRegister = () => {
   return useMutation({
     mutationFn: (data: RegisterRequestType) => register(data),
-    onSuccess: (data) => localStorage.setItem("kanban_token", data.token),
+    onSuccess: (data) => {
+      if (data.token) {
+        localStorage.setItem("kanban_token", data.token);
+      }
+    },
   });
 };
 

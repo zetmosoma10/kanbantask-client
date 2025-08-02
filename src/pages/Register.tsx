@@ -25,6 +25,7 @@ const Register = () => {
   });
 
   const setUser = useStore((s) => s.setUser);
+  const setToken = useStore((s) => s.setToken);
   const { mutate, isPending, error } = useRegister();
 
   const onSubmit = (data: RegisterRequestType) => {
@@ -32,6 +33,9 @@ const Register = () => {
       onSuccess: (data) => {
         // * SAVE USER TO GLOBAL STATE
         setUser(data.results);
+        if(data.token) {
+          setToken(data.token)
+        }
 
         // * REDIRECT USER TO HOME
         navigate("/", { replace: true });
