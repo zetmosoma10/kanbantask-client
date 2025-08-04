@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { SlOptionsVertical } from "react-icons/sl";
@@ -6,6 +7,8 @@ import { ImCheckboxUnchecked } from "react-icons/im";
 import type { Response } from "../../types/response";
 import type { ColumnResponseType } from "../../types/ColumnTypes";
 import Modal from "../Modals/Modal";
+import Popups from "../popups/Popups";
+import PopupBtn from "../popups/PopupBtn";
 
 type Props = {
   isOpen: boolean;
@@ -20,8 +23,18 @@ const ViewTaskModal = ({
   selectedColumn,
   onClose,
 }: Props) => {
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
   const { id } = useParams();
   const queryClient = useQueryClient();
+
+  // * POPUPS HANDLERS
+  const onOpenPopup = () => {
+    setIsPopupOpen(true);
+  };
+
+  const onClosePopus = () => {
+    setIsPopupOpen(false);
+  };
 
   // * GET SELECTED TASK
   const columns = queryClient.getQueryData<Response<ColumnResponseType[]>>([
@@ -44,7 +57,34 @@ const ViewTaskModal = ({
         <h2 className="font-bold text-lg text-BLACK dark:text-WHITE">
           {task.title}
         </h2>
-        <SlOptionsVertical className="text-MEDIUM_GREY cursor-pointer" />
+        <div className="relative">
+          <button
+            onClick={onOpenPopup}
+            className="text-MEDIUM_GREY hover:text-MAIN_PURPLE focus:outline-none focus:text-MAIN_PURPLE"
+          >
+            <SlOptionsVertical />
+          </button>
+
+          {/* POPUP MODAL */}
+          {isPopupOpen && (
+            <div className="absolute z-20 right-0">
+              <Popups onClose={onClosePopus}>
+                <PopupBtn
+                  className="text-MEDIUM_GREY"
+                  onClick={() => console.log("edit")}
+                >
+                  Edit Task
+                </PopupBtn>
+                <PopupBtn
+                  className="text-RED"
+                  onClick={() => console.log("delete")}
+                >
+                  Delete Task
+                </PopupBtn>
+              </Popups>
+            </div>
+          )}
+        </div>
       </div>
       <p className="text-sm font-medium text-MEDIUM_GREY mt-5">
         {task.description}
