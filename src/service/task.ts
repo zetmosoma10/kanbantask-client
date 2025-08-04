@@ -9,3 +9,8 @@ export const createTask = async (payload: TaskRequestType) => {
   );
   return data;
 };
+
+export const deleteTask = async (taskId: string) => {
+  const { data } = await api.delete(`/tasks/${taskId}`);
+  return data;
+};

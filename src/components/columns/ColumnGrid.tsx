@@ -9,19 +9,21 @@ import useGetAllColumns from "../../hooks/useGetAllColumns";
 import DeleteColumnModal from "./DeleteColumnModal";
 import AddTaskModal from "../Tasks/AddTaskModal";
 import ViewTaskModal from "../Tasks/ViewTaskModal";
+import DeleteTaskModal from "../Tasks/DeleteTaskModal";
 
 const ColumnGrid = () => {
   const { id } = useParams();
   const { data } = useGetAllColumns(id);
-  const [selectedColumn, setSelectedColumn] = useState("");
+  const [selectedColumnId, setSelectedColumnId] = useState("");
   const [selectedTaskId, setSelectedTaskId] = useState("");
   const [isViewTaskModalOpen, setIsViewTaskModalOpen] = useState(false);
   const [isAddTaskModalOpen, setIsAddTaskModalOpen] = useState(false);
   const [isAddColumnModelOpen, setIsAddColumnModelOpen] = useState(false);
   const [isDeleteColumnModalOpen, setIsDeleteColumnModalOpen] = useState(false);
+  const [isDeleteTaskModalOpen, setIsDeleteTaskModalOpen] = useState(false);
 
   const onSelectedColumn = (id: string) => {
-    setSelectedColumn(id);
+    setSelectedColumnId(id);
   };
 
   const onSelectedTask = (id: string) => {
@@ -37,6 +39,7 @@ const ColumnGrid = () => {
     setIsViewTaskModalOpen(false);
   };
 
+  // ****
   const onOpenAddTaskModal = () => {
     setIsAddTaskModalOpen(true);
   };
@@ -45,6 +48,7 @@ const ColumnGrid = () => {
     setIsAddTaskModalOpen(false);
   };
 
+  // ****
   const onOpenAddColumnModal = () => {
     setIsAddColumnModelOpen(true);
   };
@@ -53,12 +57,21 @@ const ColumnGrid = () => {
     setIsAddColumnModelOpen(false);
   };
 
+  // ****
   const onOpenDeleteColumnModal = () => {
     setIsDeleteColumnModalOpen(true);
   };
 
   const onCloseDeleteColumnModal = () => {
     setIsDeleteColumnModalOpen(false);
+  };
+  // ****
+  const onOpenDeleteTaskModal = () => {
+    setIsDeleteTaskModalOpen(true);
+  };
+
+  const onCloseDeleteTaskModal = () => {
+    setIsDeleteTaskModalOpen(false);
   };
   // * END OF MODALS HANDLERS
 
@@ -85,7 +98,7 @@ const ColumnGrid = () => {
       {/* ADD TASK MODAL  */}
       {isAddTaskModalOpen && (
         <AddTaskModal
-          selectedColumn={selectedColumn}
+          selectedColumn={selectedColumnId}
           isOpen={isAddTaskModalOpen}
           onClose={onCloseAddTaskModal}
         />
@@ -96,7 +109,8 @@ const ColumnGrid = () => {
         <ViewTaskModal
           isOpen={isViewTaskModalOpen}
           onClose={onCloseViewTaskModal}
-          selectedColumn={selectedColumn}
+          onOpenDeleteTaskModal={onOpenDeleteTaskModal}
+          selectedColumn={selectedColumnId}
           selectedTaskId={selectedTaskId}
         />
       )}
@@ -112,9 +126,19 @@ const ColumnGrid = () => {
       {/* DELETE COLUMN MODAL */}
       {isDeleteColumnModalOpen && (
         <DeleteColumnModal
-          selectedColumn={selectedColumn}
+          selectedColumn={selectedColumnId}
           isOpen={isDeleteColumnModalOpen}
           onClose={onCloseDeleteColumnModal}
+        />
+      )}
+
+      {/* DELETE TASK MODAL */}
+      {isDeleteTaskModalOpen && (
+        <DeleteTaskModal
+          selectedTaskId={selectedTaskId}
+          selectedColumnId={selectedColumnId}
+          isOpen={isDeleteTaskModalOpen}
+          onClose={onCloseDeleteTaskModal}
         />
       )}
     </>

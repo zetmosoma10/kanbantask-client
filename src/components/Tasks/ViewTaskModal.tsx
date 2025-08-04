@@ -15,12 +15,14 @@ type Props = {
   selectedTaskId: string;
   selectedColumn: string;
   onClose: () => void;
+  onOpenDeleteTaskModal: () => void;
 };
 
 const ViewTaskModal = ({
   isOpen,
   selectedTaskId,
   selectedColumn,
+  onOpenDeleteTaskModal,
   onClose,
 }: Props) => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -32,7 +34,7 @@ const ViewTaskModal = ({
     setIsPopupOpen(true);
   };
 
-  const onClosePopus = () => {
+  const onClosePopup = () => {
     setIsPopupOpen(false);
   };
 
@@ -68,16 +70,21 @@ const ViewTaskModal = ({
           {/* POPUP MODAL */}
           {isPopupOpen && (
             <div className="absolute z-20 right-0">
-              <Popups onClose={onClosePopus}>
+              <Popups onClose={onClosePopup}>
                 <PopupBtn
                   className="text-MEDIUM_GREY"
-                  onClick={() => console.log("edit")}
+                  onClick={() => {
+                    console.log("edit");
+                  }}
                 >
                   Edit Task
                 </PopupBtn>
                 <PopupBtn
                   className="text-RED"
-                  onClick={() => console.log("delete")}
+                  onClick={() => {
+                    onClose();
+                    onOpenDeleteTaskModal();
+                  }}
                 >
                   Delete Task
                 </PopupBtn>
