@@ -1,13 +1,67 @@
+import { z } from "zod";
+import { useForm, useFieldArray } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { IoClose } from "react-icons/io5";
 import Button from "../Button";
 import Input from "../Input";
 import Modal from "../Modals/Modal";
+import editTaskSchema from "../../schemas/editTaskSchema";
+import { useQueryClient } from "@tanstack/react-query";
+import { useParams } from "react-router-dom";
+import type { Response } from "../../types/response";
+import type { ColumnResponseType } from "../../types/ColumnTypes";
 
 type Props = {
   isOpen: boolean;
+  selectedTaskId: string;
+  selectedColumnId: string;
   onClose: () => void;
 };
 
-const EditTaskModal = ({ isOpen, onClose }: Props) => {
+type FormData = z.infer<ReturnType<typeof editTaskSchema>>;
+
+const EditTaskModal = ({
+  selectedColumnId,
+  selectedTaskId,
+  isOpen,
+  onClose,
+}: Props) => {
+  // * GET COLUMN AND TASK FROM CACHE DATA
+  const { id } = useParams();
+  const queryClient = useQueryClient();
+  const columns = queryClient.getQueryData<Response<ColumnResponseType[]>>([
+    "columns",
+    id,
+  ]);
+  const status = columns?.results.map((c) => c.name);
+
+  const column = columns?.results.find((c) => c._id === selectedColumnId);
+  const task = column?.tasks.find((t) => t._id === selectedTaskId);
+
+  const {
+    register,
+    handleSubmit,
+    control,
+    formState: { errors },
+  } = useForm<FormData>({
+    resolver: zodResolver(editTaskSchema(status)),
+    defaultValues: {
+      title: task?.title,
+      description: task?.description,
+      status: task?.column,
+      subtasks: task?.subtasks,
+    },
+  });
+
+  const { append, fields, remove } = useFieldArray({
+    control,
+    name: "subtasks",
+  });
+
+  const onSubmit = (data: FormData) => {
+    console.log(data);
+  };
+
   return (
     <Modal
       isOpen={isOpen}
@@ -17,11 +71,19 @@ const EditTaskModal = ({ isOpen, onClose }: Props) => {
       <h2 className="font-bold text-lg text-BLACK dark:text-WHITE mb-5">
         Edit Task
       </h2>
-      <form className="space-y-3">
-        <Input name="title" label="Title" placeholder="e.g Take coffee break" />
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
         <Input
+          register={register("title")}
+          id="title"
+          error={errors.title?.message}
+          label="Title"
+          placeholder="e.g Take coffee break"
+        />
+        <Input
+          register={register("description")}
+          error={errors.description?.message}
+          id="description"
           inputType="textarea"
-          name="description"
           label="Description"
           placeholder="e.g. It’s always good to take a break. This 15 minute break will 
                             recharge the batteries a little."
@@ -31,17 +93,34 @@ const EditTaskModal = ({ isOpen, onClose }: Props) => {
             Subtasks
           </label>
           <div className="space-y-2 mb-3">
-            <div>
-              <Input name="subtasks" placeholder="e.g Make coffee" />
-            </div>
-            <div>
-              <Input name="subtasks" placeholder="e.g Make coffee" />
-            </div>
+            {fields.map((field, index) => (
+              <div key={field.id} className="flex items-center space-x-2">
+                <Input
+                  register={register(`subtasks.${index}.title`)}
+                  error={errors.subtasks?.[index]?.title?.message}
+                  id={`subtasks.${index}.title`}
+                  placeholder="e.g Make coffee"
+                />
+                <div className="flex-1">
+                  <Input
+                    type="checkbox"
+                    register={register(`subtasks.${index}.isCompleted`)}
+                  />
+                </div>
+                <button
+                  onClick={() => remove(index)}
+                  className="text-RED font-bold text-2xl"
+                >
+                  <IoClose />
+                </button>
+              </div>
+            ))}
           </div>
           <Button
             size="large"
+            type="button"
             variant="secondary"
-            onClick={() => console.log("subtask added")}
+            onClick={() => append({ title: "" })}
           >
             + Add New Subtask
           </Button>
@@ -53,18 +132,20 @@ const EditTaskModal = ({ isOpen, onClose }: Props) => {
           >
             Status
           </label>
-          <select className="select-input" name="" id="status">
-            <option value="1">Todo</option>
-            <option value="1">Doing</option>
-            <option value="1">Done</option>
+          <select
+            {...register("status")}
+            className="select-input"
+            name=""
+            id="status"
+          >
+            {status?.map((s) => (
+              <option key={s} selected={task?.column === s} value={s}>
+                {s}
+              </option>
+            ))}
           </select>
         </div>
-        <Button
-          size="large"
-          className=""
-          variant="primary"
-          onClick={() => console.log("Save task")}
-        >
+        <Button size="large" type="submit" variant="primary">
           Save Changes
         </Button>
       </form>

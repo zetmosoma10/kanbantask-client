@@ -1,11 +1,11 @@
 import type { UseFormRegisterReturn } from "react-hook-form";
 
 type Props = {
-  id: string;
+  id?: string;
   type?: string;
   label?: string;
   error?: string;
-  placeholder: string;
+  placeholder?: string;
   inputType?: "input" | "textarea";
   register: UseFormRegisterReturn;
 };

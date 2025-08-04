@@ -15,6 +15,7 @@ type Props = {
   selectedTaskId: string;
   selectedColumn: string;
   onClose: () => void;
+  onOpenEditTaskModal: () => void;
   onOpenDeleteTaskModal: () => void;
 };
 
@@ -23,6 +24,7 @@ const ViewTaskModal = ({
   selectedTaskId,
   selectedColumn,
   onOpenDeleteTaskModal,
+  onOpenEditTaskModal,
   onClose,
 }: Props) => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -50,88 +52,91 @@ const ViewTaskModal = ({
   if (!task) return null;
 
   return (
-    <Modal
-      isOpen={isOpen}
-      onClose={onClose}
-      className="max-h-[450px] overflow-y-auto "
-    >
-      <div className="flex items-center justify-between">
-        <h2 className="font-bold text-lg text-BLACK dark:text-WHITE">
-          {task.title}
-        </h2>
-        <div className="relative">
-          <button
-            onClick={onOpenPopup}
-            className="text-MEDIUM_GREY hover:text-MAIN_PURPLE focus:outline-none focus:text-MAIN_PURPLE"
-          >
-            <SlOptionsVertical />
-          </button>
-
-          {/* POPUP MODAL */}
-          {isPopupOpen && (
-            <div className="absolute z-20 right-0">
-              <Popups onClose={onClosePopup}>
-                <PopupBtn
-                  className="text-MEDIUM_GREY"
-                  onClick={() => {
-                    console.log("edit");
-                  }}
-                >
-                  Edit Task
-                </PopupBtn>
-                <PopupBtn
-                  className="text-RED"
-                  onClick={() => {
-                    onClose();
-                    onOpenDeleteTaskModal();
-                  }}
-                >
-                  Delete Task
-                </PopupBtn>
-              </Popups>
-            </div>
-          )}
-        </div>
-      </div>
-      <p className="text-sm font-medium text-MEDIUM_GREY mt-5">
-        {task.description}
-      </p>
-      <div className="my-5">
-        <p className="text-xs font-bold text-MEDIUM_GREY">
-          Subtasks ({task.subtasks.filter((t) => t.isCompleted).length} of{" "}
-          {task.subtasks.length})
-        </p>
-        <div className="mt-4 space-y-3">
-          {task.subtasks.map((t) => (
-            <div
-              key={t._id}
-              className="flex items-center space-x-3 bg-BG_LIGHT dark:bg-BG_DARK px-3 pt-3 pb-4 rounded-[4px]"
+    <div>
+      <Modal
+        isOpen={isOpen}
+        onClose={onClose}
+        className="max-h-[450px] overflow-y-auto "
+      >
+        <div className="flex items-center justify-between">
+          <h2 className="font-bold text-lg text-BLACK dark:text-WHITE">
+            {task.title}
+          </h2>
+          <div className="relative">
+            <button
+              onClick={onOpenPopup}
+              className="text-MEDIUM_GREY hover:text-MAIN_PURPLE focus:outline-none focus:text-MAIN_PURPLE"
             >
-              {t.isCompleted ? (
-                <IoIosCheckbox className="text-MAIN_PURPLE w-5 h-5" />
-              ) : (
-                <ImCheckboxUnchecked className="text-BLACK dark:text-WHITE w-4 h-4" />
-              )}
-              <span
-                className={`text-xs font-bold ${
-                  t.isCompleted
-                    ? "line-through text-MEDIUM_GREY"
-                    : "text-BLACK dark:text-WHITE"
-                } `}
-              >
-                {t.title}
-              </span>
-            </div>
-          ))}
+              <SlOptionsVertical />
+            </button>
+
+            {/* POPUP MODAL */}
+            {isPopupOpen && (
+              <div className="absolute z-20 right-0">
+                <Popups onClose={onClosePopup}>
+                  <PopupBtn
+                    className="text-MEDIUM_GREY"
+                    onClick={() => {
+                      onClose();
+                      onOpenEditTaskModal();
+                    }}
+                  >
+                    Edit Task
+                  </PopupBtn>
+                  <PopupBtn
+                    className="text-RED"
+                    onClick={() => {
+                      onClose();
+                      onOpenDeleteTaskModal();
+                    }}
+                  >
+                    Delete Task
+                  </PopupBtn>
+                </Popups>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-      <div>
-        <p className="font-bold text-xs text-MEDIUM_GREY">Current Status</p>
-        <p className="text-base text-BLACK dark:text-WHITE font-semibold mt-2 border border-MAIN_PURPLE px-3 py-2 rounded-md bg-transparent">
-          {column?.name}
+        <p className="text-sm font-medium text-MEDIUM_GREY mt-5">
+          {task.description}
         </p>
-      </div>
-    </Modal>
+        <div className="my-5">
+          <p className="text-xs font-bold text-MEDIUM_GREY">
+            Subtasks ({task.subtasks.filter((t) => t.isCompleted).length} of{" "}
+            {task.subtasks.length})
+          </p>
+          <div className="mt-4 space-y-3">
+            {task.subtasks.map((t) => (
+              <div
+                key={t._id}
+                className="flex items-center space-x-3 bg-BG_LIGHT dark:bg-BG_DARK px-3 pt-3 pb-4 rounded-[4px]"
+              >
+                {t.isCompleted ? (
+                  <IoIosCheckbox className="text-MAIN_PURPLE w-5 h-5" />
+                ) : (
+                  <ImCheckboxUnchecked className="text-BLACK dark:text-WHITE w-4 h-4" />
+                )}
+                <span
+                  className={`text-xs font-bold ${
+                    t.isCompleted
+                      ? "line-through text-MEDIUM_GREY"
+                      : "text-BLACK dark:text-WHITE"
+                  } `}
+                >
+                  {t.title}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div>
+          <p className="font-bold text-xs text-MEDIUM_GREY">Current Status</p>
+          <p className="text-base text-BLACK dark:text-WHITE font-semibold mt-2 border border-MAIN_PURPLE px-3 py-2 rounded-md bg-transparent">
+            {column?.name}
+          </p>
+        </div>
+      </Modal>
+    </div>
   );
 };
 

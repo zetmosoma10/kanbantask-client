@@ -10,6 +10,7 @@ import DeleteColumnModal from "./DeleteColumnModal";
 import AddTaskModal from "../Tasks/AddTaskModal";
 import ViewTaskModal from "../Tasks/ViewTaskModal";
 import DeleteTaskModal from "../Tasks/DeleteTaskModal";
+import EditTaskModal from "../Tasks/EditTaskModal";
 
 const ColumnGrid = () => {
   const { id } = useParams();
@@ -21,6 +22,7 @@ const ColumnGrid = () => {
   const [isAddColumnModelOpen, setIsAddColumnModelOpen] = useState(false);
   const [isDeleteColumnModalOpen, setIsDeleteColumnModalOpen] = useState(false);
   const [isDeleteTaskModalOpen, setIsDeleteTaskModalOpen] = useState(false);
+  const [isEditTaskModalOpen, setIsEditTaskModalOpen] = useState(false);
 
   const onSelectedColumn = (id: string) => {
     setSelectedColumnId(id);
@@ -73,6 +75,14 @@ const ColumnGrid = () => {
   const onCloseDeleteTaskModal = () => {
     setIsDeleteTaskModalOpen(false);
   };
+  // ****
+  const onOpenEditTaskModal = () => {
+    setIsEditTaskModalOpen(true);
+  };
+
+  const onCloseEditTaskModal = () => {
+    setIsEditTaskModalOpen(false);
+  };
   // * END OF MODALS HANDLERS
 
   return (
@@ -109,9 +119,10 @@ const ColumnGrid = () => {
         <ViewTaskModal
           isOpen={isViewTaskModalOpen}
           onClose={onCloseViewTaskModal}
-          onOpenDeleteTaskModal={onOpenDeleteTaskModal}
           selectedColumn={selectedColumnId}
           selectedTaskId={selectedTaskId}
+          onOpenEditTaskModal={onOpenEditTaskModal}
+          onOpenDeleteTaskModal={onOpenDeleteTaskModal}
         />
       )}
 
@@ -139,6 +150,16 @@ const ColumnGrid = () => {
           selectedColumnId={selectedColumnId}
           isOpen={isDeleteTaskModalOpen}
           onClose={onCloseDeleteTaskModal}
+        />
+      )}
+
+      {/* EDIT TASK MODAL*/}
+      {isEditTaskModalOpen && (
+        <EditTaskModal
+          selectedTaskId={selectedTaskId}
+          selectedColumnId={selectedColumnId}
+          isOpen={isEditTaskModalOpen}
+          onClose={onCloseEditTaskModal}
         />
       )}
     </>
