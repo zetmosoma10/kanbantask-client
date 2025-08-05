@@ -37,7 +37,6 @@ const EditTaskModal = ({
   const columnIds = columns?.results.map((c) => ({ _id: c._id, name: c.name }));
   const column = columns?.results.find((c) => c._id === selectedColumnId);
   const task = column?.tasks.find((t) => t._id === selectedTaskId);
-  console.log(column);
 
   const {
     register,
@@ -106,21 +105,28 @@ const EditTaskModal = ({
           <div className="mb-3 space-y-2">
             {fields.map((field, index) => (
               <div key={field.id} className="flex items-center space-x-2">
-                <Input
-                  register={register(`subtasks.${index}.title`)}
-                  error={errors.subtasks?.[index]?.title?.message}
-                  id={`subtasks.${index}.title`}
-                  placeholder="e.g Make coffee"
-                />
-                <div className="flex-1">
+                <div className="w-full">
                   <Input
-                    type="checkbox"
-                    register={register(`subtasks.${index}.isCompleted`)}
+                    register={register(`subtasks.${index}.title`)}
+                    error={errors.subtasks?.[index]?.title?.message}
+                    id={`subtasks.${index}.title`}
+                    placeholder="e.g Make coffee"
                   />
+                  <div className="flex items-center space-x-2 mt-1">
+                    <div>
+                      <Input
+                        type="checkbox"
+                        register={register(`subtasks.${index}.isCompleted`)}
+                      />
+                    </div>
+                    <p className="text-BLACK dark:text-WHITE font-semibold text-xs">
+                      isCompleted
+                    </p>
+                  </div>
                 </div>
                 <button
                   onClick={() => remove(index)}
-                  className="text-2xl font-bold text-RED"
+                  className=" text-2xl font-bold text-RED "
                 >
                   <IoClose />
                 </button>
