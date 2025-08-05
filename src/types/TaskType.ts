@@ -1,3 +1,6 @@
+import { z } from "zod";
+import type editTaskSchema from "../schemas/editTaskSchema";
+
 export type TaskRequestType = {
   title: string;
   description: string;
@@ -17,3 +20,5 @@ export type TaskResponseType = {
     isCompleted: boolean;
   }[];
 };
+
+export type TaskUpdateType = z.infer<ReturnType<typeof editTaskSchema>>;

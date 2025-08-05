@@ -1,5 +1,9 @@
 import type { Response } from "../types/response";
-import type { TaskRequestType, TaskResponseType } from "../types/TaskType";
+import type {
+  TaskRequestType,
+  TaskResponseType,
+  TaskUpdateType,
+} from "../types/TaskType";
 import api from "./axios";
 
 export const createTask = async (payload: TaskRequestType) => {
@@ -7,6 +11,16 @@ export const createTask = async (payload: TaskRequestType) => {
     "/tasks",
     payload
   );
+  return data;
+};
+
+type Payload = {
+  _id?: string;
+  task: TaskUpdateType;
+};
+
+export const updateTask = async (payload: Payload) => {
+  const { data } = await api.patch(`/tasks/${payload._id}`, payload.task);
   return data;
 };
 

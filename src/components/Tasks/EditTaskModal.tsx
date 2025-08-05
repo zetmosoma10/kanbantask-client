@@ -10,6 +10,7 @@ import Button from "../Button";
 import Input from "../Input";
 import Modal from "../Modals/Modal";
 import editTaskSchema from "../../schemas/editTaskSchema";
+import useUpdateTask from "../../hooks/useUpdateTask";
 
 type Props = {
   isOpen: boolean;
@@ -34,7 +35,6 @@ const EditTaskModal = ({
     id,
   ]);
   const status = columns?.results.map((c) => c.name);
-
   const column = columns?.results.find((c) => c._id === selectedColumnId);
   const task = column?.tasks.find((t) => t._id === selectedTaskId);
 
@@ -58,13 +58,16 @@ const EditTaskModal = ({
     name: "subtasks",
   });
 
+  const { mutate } = useUpdateTask(id);
+
   const onSubmit = (data: FormData) => {
-    console.log(data);
+    mutate({ _id: task?._id, task: data });
+    onClose();
   };
 
   if (!task)
     return (
-      <p className="text-MEDIUM_GREY text-2xl font-semibold">Task not found</p>
+      <p className="text-2xl font-semibold text-MEDIUM_GREY">Task not found</p>
     );
 
   return (
@@ -73,7 +76,7 @@ const EditTaskModal = ({
       onClose={onClose}
       className="max-h-[450px] overflow-y-auto "
     >
-      <h2 className="font-bold text-lg text-BLACK dark:text-WHITE mb-5">
+      <h2 className="mb-5 text-lg font-bold text-BLACK dark:text-WHITE">
         Edit Task
       </h2>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
@@ -99,7 +102,7 @@ const EditTaskModal = ({
           <label className="mb-2 text-sm font-bold text-MEDIUM_GREY dark:text-WHITE">
             Subtasks
           </label>
-          <div className="space-y-2 mb-3">
+          <div className="mb-3 space-y-2">
             {fields.map((field, index) => (
               <div key={field.id} className="flex items-center space-x-2">
                 <Input
@@ -116,7 +119,7 @@ const EditTaskModal = ({
                 </div>
                 <button
                   onClick={() => remove(index)}
-                  className="text-RED font-bold text-2xl"
+                  className="text-2xl font-bold text-RED"
                 >
                   <IoClose />
                 </button>
