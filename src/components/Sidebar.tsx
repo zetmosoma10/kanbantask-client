@@ -23,7 +23,7 @@ const Sidebar = ({
 }: Props) => {
   // ***************
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { data } = useGetAllBoards();
+  const { data, isLoading } = useGetAllBoards();
 
   const openModal = () => {
     setIsModalOpen(true);
@@ -53,6 +53,7 @@ const Sidebar = ({
             <img src={logoDarkIcon} />
           )}
         </div>
+
         <h4 className="text-xs text-MEDIUM_GREY font-bold uppercase tracking-[2.4px] ml-6">
           All Boards ({data?.count})
         </h4>

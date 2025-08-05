@@ -18,3 +18,8 @@ export const register = async (payload: RegisterRequestType) => {
   );
   return data;
 };
+
+export const forgotPassword = async (email: string) => {
+  const { data } = await api.post("/auth/forgot-password", { email });
+  return data;
+};

@@ -1,10 +1,13 @@
+import { Link } from "react-router-dom";
 import { z } from "zod";
-import { useForm, type FieldValues } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 import Button from "../components/Button";
 import Input from "../components/Input";
 import forgotPasswordSchema from "../schemas/forgotPasswordSchema";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Link } from "react-router-dom";
+import useForgotPassword from "../hooks/useForgotPassword";
+import axios from "axios";
+import ErrorMessage from "../components/ErrorMessage";
 
 type FormData = z.infer<typeof forgotPasswordSchema>;
 
@@ -15,8 +18,13 @@ const ForgotPassword = () => {
     formState: { errors },
   } = useForm<FormData>({ resolver: zodResolver(forgotPasswordSchema) });
 
-  const onSubmit = (data: FieldValues) => {
-    console.log(data);
+  const { mutate, error } = useForgotPassword();
+
+  const onSubmit = (data: FormData) => {
+    mutate(data.email, {
+      onSuccess: (data) => console.log(data),
+      onError: (error) => console.log(error),
+    });
   };
 
   return (
@@ -36,6 +44,11 @@ const ForgotPassword = () => {
             </Link>
           </p>
         </div>
+
+        {axios.isAxiosError(error) && (
+          <ErrorMessage message={error.response?.data.message} />
+        )}
+
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="mb-5">
             <Input
