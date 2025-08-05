@@ -20,6 +20,6 @@ body {
   }
 
   .select-input {
-    @apply w-full text-sm text-BLACK dark:text-WHITE bg-WHITE dark:bg-transparent font-medium border border-MEDIUM_GREY border-opacity-25 pt-2 pb-[9px] pl-4 focus:outline-none focus:border-MAIN_PURPLE  rounded-[4px];
+    @apply w-full text-sm text-BLACK dark:text-WHITE  bg-WHITE dark:bg-BG_DARK font-medium border border-MEDIUM_GREY border-opacity-25 pt-2 pb-[9px] pl-4 focus:outline-none focus:border-MAIN_PURPLE  rounded-[4px];
   }
 }

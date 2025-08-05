@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const editTaskSchema = (status?: string[]) =>
+const editTaskSchema = (columnIds?: string[]) =>
   z.object({
     title: z
       .string()
@@ -14,10 +14,10 @@ const editTaskSchema = (status?: string[]) =>
       .min(5, "Description too short")
       .max(300, "Description too long")
       .optional(),
-    status: z
+    column: z
       .string()
-      .refine((val) => !status || status.includes(val), {
-        message: "Invalid status",
+      .refine((val) => !columnIds || columnIds.includes(val), {
+        message: "Invalid column",
       })
       .optional(),
     subtasks: z

@@ -34,9 +34,10 @@ const EditTaskModal = ({
     "columns",
     id,
   ]);
-  const status = columns?.results.map((c) => c.name);
+  const columnIds = columns?.results.map((c) => ({ _id: c._id, name: c.name }));
   const column = columns?.results.find((c) => c._id === selectedColumnId);
   const task = column?.tasks.find((t) => t._id === selectedTaskId);
+  console.log(column);
 
   const {
     register,
@@ -44,11 +45,11 @@ const EditTaskModal = ({
     control,
     formState: { errors },
   } = useForm<FormData>({
-    resolver: zodResolver(editTaskSchema(status)),
+    resolver: zodResolver(editTaskSchema(columnIds?.map((c) => c._id))),
     defaultValues: {
       title: task?.title,
       description: task?.description,
-      status: column?.name,
+      column: column?._id,
       subtasks: task?.subtasks,
     },
   });
@@ -139,15 +140,15 @@ const EditTaskModal = ({
         {/* SELECT ELEMENT */}
         <div>
           <label
-            htmlFor="status"
+            htmlFor="column"
             className="block mb-2 text-sm font-bold text-MEDIUM_GREY dark:text-WHITE"
           >
             Status
           </label>
-          <select {...register("status")} className="select-input" id="status">
-            {status?.map((s) => (
-              <option key={s} value={s}>
-                {s}
+          <select {...register("column")} className="select-input" id="column">
+            {columnIds?.map((s) => (
+              <option key={s._id} value={s._id}>
+                {s.name}
               </option>
             ))}
           </select>
