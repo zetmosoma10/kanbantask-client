@@ -1,15 +1,15 @@
+import { useParams } from "react-router-dom";
 import { z } from "zod";
-import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm, useFieldArray } from "react-hook-form";
+import { useQueryClient } from "@tanstack/react-query";
+import type { Response } from "../../types/response";
+import type { ColumnResponseType } from "../../types/ColumnTypes";
 import { IoClose } from "react-icons/io5";
 import Button from "../Button";
 import Input from "../Input";
 import Modal from "../Modals/Modal";
 import editTaskSchema from "../../schemas/editTaskSchema";
-import { useQueryClient } from "@tanstack/react-query";
-import { useParams } from "react-router-dom";
-import type { Response } from "../../types/response";
-import type { ColumnResponseType } from "../../types/ColumnTypes";
 
 type Props = {
   isOpen: boolean;
@@ -48,7 +48,7 @@ const EditTaskModal = ({
     defaultValues: {
       title: task?.title,
       description: task?.description,
-      status: task?.column,
+      status: column?.name,
       subtasks: task?.subtasks,
     },
   });
@@ -61,6 +61,11 @@ const EditTaskModal = ({
   const onSubmit = (data: FormData) => {
     console.log(data);
   };
+
+  if (!task)
+    return (
+      <p className="text-MEDIUM_GREY text-2xl font-semibold">Task not found</p>
+    );
 
   return (
     <Modal
@@ -88,6 +93,8 @@ const EditTaskModal = ({
           placeholder="e.g. It’s always good to take a break. This 15 minute break will 
                             recharge the batteries a little."
         />
+
+        {/* SUBTASKS */}
         <div>
           <label className="mb-2 text-sm font-bold text-MEDIUM_GREY dark:text-WHITE">
             Subtasks
@@ -120,11 +127,13 @@ const EditTaskModal = ({
             size="large"
             type="button"
             variant="secondary"
-            onClick={() => append({ title: "" })}
+            onClick={() => append({ title: "", isCompleted: false })}
           >
             + Add New Subtask
           </Button>
         </div>
+
+        {/* SELECT ELEMENT */}
         <div>
           <label
             htmlFor="status"
@@ -132,14 +141,9 @@ const EditTaskModal = ({
           >
             Status
           </label>
-          <select
-            {...register("status")}
-            className="select-input"
-            name=""
-            id="status"
-          >
+          <select {...register("status")} className="select-input" id="status">
             {status?.map((s) => (
-              <option key={s} selected={task?.column === s} value={s}>
+              <option key={s} value={s}>
                 {s}
               </option>
             ))}

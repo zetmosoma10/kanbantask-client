@@ -16,7 +16,9 @@ const editTaskSchema = (status?: string[]) =>
       .optional(),
     status: z
       .string()
-      .refine((val) => status!.includes(val), { error: "Invalid status" })
+      .refine((val) => !status || status.includes(val), {
+        message: "Invalid status",
+      })
       .optional(),
     subtasks: z
       .array(
