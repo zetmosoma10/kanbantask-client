@@ -1,4 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
+import type { Response } from "../types/response";
+import type { BoardResponseType } from "../types/boardType";
 import { MdOutlineSpaceDashboard } from "react-icons/md";
 import { BiSolidHide } from "react-icons/bi";
 import Board from "./Boards/Board";
@@ -22,8 +26,21 @@ const Sidebar = ({
   isDarkMode,
 }: Props) => {
   // ***************
+  const { id: boardId } = useParams();
+  const navigate = useNavigate();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { data } = useGetAllBoards();
+
+  const queryClient = useQueryClient();
+  const cachedBoards = queryClient.getQueryData<Response<BoardResponseType[]>>([
+    "boards",
+  ]);
+
+  useEffect(() => {
+    if (cachedBoards && cachedBoards.results.length > 0 && !boardId) {
+      navigate(`/board/${cachedBoards.results[0]._id}`, { replace: true });
+    }
+  }, [cachedBoards, boardId, navigate]);
 
   const openModal = () => {
     setIsModalOpen(true);

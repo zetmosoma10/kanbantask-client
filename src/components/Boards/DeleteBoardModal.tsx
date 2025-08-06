@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import type { BoardResponseType } from "../../types/boardType";
 import type { Response } from "../../types/response";
@@ -15,16 +15,32 @@ type Props = {
 const DeleteBoardModal = ({ closeModal, isOpen }: Props) => {
   const { id: boardId } = useParams();
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const boards = queryClient.getQueryData<Response<BoardResponseType[]>>([
     "boards",
   ]);
   const board = boards?.results.find((b) => b._id === boardId);
+  const filteredBoards = boards?.results.filter((b) => b._id !== boardId);
 
   const { mutate } = useDeleteBoard();
 
   const onDelete = () => {
     mutate(board?._id);
     closeModal();
+
+    // * REDIRECT USER
+    if (filteredBoards && filteredBoards?.length > 0) {
+      const deletedBoardIndex = boards?.results.findIndex(
+        (b) => b._id === boardId
+      );
+
+      const fallBackBoard =
+        filteredBoards[deletedBoardIndex!] ||
+        filteredBoards[deletedBoardIndex! - 1] ||
+        filteredBoards[0];
+
+      navigate(`/board/${fallBackBoard._id}`, { replace: true });
+    }
   };
 
   return (
