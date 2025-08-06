@@ -1,5 +1,6 @@
 import axios from "axios";
 import { toast } from "react-toastify";
+import useStore from "../store/store";
 
 const baseUrl = import.meta.env.VITE_BASE_URL;
 
@@ -22,7 +23,7 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// * TOAST 401 ERROR AND UNEXPECTED ERRORS
+// * REDIRECT 401 ERRORS AND TOAST UNEXPECTED ERRORS
 api.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -33,6 +34,9 @@ api.interceptors.response.use(
         toast.error("Network error. Please check your internet connection");
       } else if (error.response.status === 401) {
         toast.error("Unauthorized. Please log in again.");
+        localStorage.removeItem("kanban_token");
+        useStore().setToken(null);
+        window.location.href = "/login";
       }
     }
 
