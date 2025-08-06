@@ -2,6 +2,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteBoard } from "../service/board";
 import type { Response } from "../types/response";
 import type { BoardResponseType } from "../types/boardType";
+import { toast } from "react-toastify";
+import axios from "axios";
 
 const useDeleteBoard = () => {
   const queryClient = useQueryClient();
@@ -27,9 +29,17 @@ const useDeleteBoard = () => {
       return { prevBoards };
     },
     // * HANDLE ERROR
-    onError: (_error, _id, context) => {
+    onError: (error, _id, context) => {
       if (context?.prevBoards) {
         queryClient.setQueryData(["boards"], context.prevBoards);
+      }
+
+      if (axios.isAxiosError(error)) {
+        if (error.response?.status === 404) {
+          toast.error("Board already deleted");
+        } else if (error.response?.status === 400) {
+          toast.error("Invalid board id or path provided");
+        }
       }
     },
     // * SYNC CLIENT AND SERVER STATE

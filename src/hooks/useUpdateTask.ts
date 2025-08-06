@@ -3,6 +3,8 @@ import { updateTask } from "../service/task";
 import type { TaskUpdateType } from "../types/TaskType";
 import type { Response } from "../types/response";
 import type { ColumnResponseType } from "../types/ColumnTypes";
+import { toast } from "react-toastify";
+import axios from "axios";
 
 type Payload = {
   _id?: string;
@@ -54,13 +56,21 @@ const useUpdateTask = (boardId?: string) => {
       return { prevColumns };
     },
     // * HANDLE ERRORS
-    onError: (_error, _payload, context) => {
+    onError: (error, _payload, context) => {
       if (context?.prevColumns) {
         queryClient.setQueryData(["columns", boardId], context?.prevColumns);
       }
+
+      if (axios.isAxiosError(error)) {
+        if (error.response?.status === 404) {
+          toast.error("Task already Deleted");
+        } else if (error.response?.status === 400) {
+          toast.error("Invalid Task id or path provided");
+        }
+      }
     },
     // * SYNC CLIENT AND SERVER STATE
-    onSettled: (_data) => {
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["columns", boardId] });
     },
   });

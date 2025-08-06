@@ -2,6 +2,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteColumn } from "../service/column";
 import type { Response } from "../types/response";
 import type { ColumnResponseType } from "../types/ColumnTypes";
+import { toast } from "react-toastify";
+import axios from "axios";
 
 const useDeleteColumn = (boardId?: string) => {
   const queryClient = useQueryClient();
@@ -27,9 +29,17 @@ const useDeleteColumn = (boardId?: string) => {
       return { prevColumns };
     },
     // * HANDLE ERROR
-    onError: (_error, _id, context) => {
+    onError: (error, _id, context) => {
       if (context?.prevColumns) {
         queryClient.setQueryData(["columns", boardId], context.prevColumns);
+      }
+
+      if (axios.isAxiosError(error)) {
+        if (error.response?.status === 404) {
+          toast.error("Column already deleted");
+        } else if (error.response?.status === 400) {
+          toast.error("Invalid Column id or path provided");
+        }
       }
     },
     // * SYNC SERVER AMD CLIENT STATE

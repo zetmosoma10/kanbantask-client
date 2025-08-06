@@ -2,6 +2,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteTask } from "../service/task";
 import type { ColumnResponseType } from "../types/ColumnTypes";
 import type { Response } from "../types/response";
+import { toast } from "react-toastify";
+import axios from "axios";
 
 const useDeleteTask = (boardId?: string) => {
   const queryClient = useQueryClient();
@@ -36,13 +38,21 @@ const useDeleteTask = (boardId?: string) => {
       return { prevColumns };
     },
     // * HANDLE ERRORS
-    onError: (_error, _id, context) => {
+    onError: (error, _id, context) => {
       if (context?.prevColumns) {
         queryClient.setQueryData(["columns", boardId], context.prevColumns);
       }
+
+      if (axios.isAxiosError(error)) {
+        if (error.response?.status === 404) {
+          toast.error("Task not found");
+        } else if (error.response?.status === 400) {
+          toast.error("Invalid Task id or path provided");
+        }
+      }
     },
     // * SYNC CLIENT AND SERVER STATE
-    onSettled: (_data) => {
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["columns", boardId] });
     },
   });

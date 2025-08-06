@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import type { BoardResponseType } from "../../types/boardType";
 import type { Response } from "../../types/response";
 import Button from "../Button";
 import Modal from "../Modals/Modal";
 import useDeleteBoard from "../../hooks/useDeleteBoard";
-import { useParams } from "react-router-dom";
 
 type Props = {
   isOpen: boolean;

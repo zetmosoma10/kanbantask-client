@@ -20,7 +20,7 @@ type Payload = {
 };
 
 export const updateTask = async (payload: Payload) => {
-  const { data } = await api.patch(`/tasks/${payload._id}`, payload.task);
+  const { data } = await api.patch(`/taskss/${payload._id}`, payload.task);
   return data;
 };
 

@@ -2,6 +2,8 @@ import { Outlet } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const Layout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
@@ -9,6 +11,8 @@ const Layout = () => {
     const theme = localStorage.getItem("kanban_theme");
     return theme ? JSON.parse(theme) : false;
   });
+
+  toast.error("Error here");
 
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);
@@ -31,6 +35,8 @@ const Layout = () => {
   return (
     <div className="flex min-h-screen">
       {/* Sidebar only shown on lg+ screens */}
+      <ToastContainer hideProgressBar={true} theme="colored" pauseOnHover />
+
       <div className="hidden min-h-screen md:block bg-WHITE dark:bg-DARK_GREY">
         <Sidebar
           isDarkMode={isDarkMode}

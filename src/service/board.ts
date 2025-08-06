@@ -16,6 +16,6 @@ export const createBoard = async (payload: { name: string }) => {
 };
 
 export const deleteBoard = async (id?: string) => {
-  const { data } = await api.delete(`/boards/${id}`);
+  const { data } = await api.delete(`/boards/${id}2`);
   return data;
 };

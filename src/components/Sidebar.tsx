@@ -23,7 +23,7 @@ const Sidebar = ({
 }: Props) => {
   // ***************
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { data, isLoading } = useGetAllBoards();
+  const { data } = useGetAllBoards();
 
   const openModal = () => {
     setIsModalOpen(true);
