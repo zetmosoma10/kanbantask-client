@@ -11,6 +11,7 @@ import logoDarkIcon from "../assets/logo-dark.svg";
 import logoLightIcon from "../assets/logo-light.svg";
 import useGetAllBoards from "../hooks/useGetAllBoards";
 import AddBoardModal from "./Boards/AddBoardModal";
+import axios from "axios";
 
 type Props = {
   isSidebarOpen: boolean;
@@ -29,7 +30,7 @@ const Sidebar = ({
   const { id: boardId } = useParams();
   const navigate = useNavigate();
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { data } = useGetAllBoards();
+  const { data, error } = useGetAllBoards();
 
   const queryClient = useQueryClient();
   const cachedBoards = queryClient.getQueryData<Response<BoardResponseType[]>>([
@@ -49,6 +50,13 @@ const Sidebar = ({
   const closeModal = () => {
     setIsModalOpen(false);
   };
+
+  if (axios.isAxiosError(error)) {
+    if (error.response?.status === 401) {
+      queryClient.clear();
+      navigate("/login", { replace: true });
+    }
+  }
 
   return (
     <aside

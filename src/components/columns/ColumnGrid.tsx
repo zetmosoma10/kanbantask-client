@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import Column from "./Column";
@@ -11,10 +11,14 @@ import AddTaskModal from "../Tasks/AddTaskModal";
 import ViewTaskModal from "../Tasks/ViewTaskModal";
 import DeleteTaskModal from "../Tasks/DeleteTaskModal";
 import EditTaskModal from "../Tasks/EditTaskModal";
+import axios from "axios";
+import { useQueryClient } from "@tanstack/react-query";
 
 const ColumnGrid = () => {
   const { id } = useParams();
-  const { data } = useGetAllColumns(id);
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { data, error } = useGetAllColumns(id);
   const [selectedColumnId, setSelectedColumnId] = useState("");
   const [selectedTaskId, setSelectedTaskId] = useState("");
   const [isViewTaskModalOpen, setIsViewTaskModalOpen] = useState(false);
@@ -23,6 +27,13 @@ const ColumnGrid = () => {
   const [isDeleteColumnModalOpen, setIsDeleteColumnModalOpen] = useState(false);
   const [isDeleteTaskModalOpen, setIsDeleteTaskModalOpen] = useState(false);
   const [isEditTaskModalOpen, setIsEditTaskModalOpen] = useState(false);
+
+  if (axios.isAxiosError(error)) {
+    if (error.response?.status === 401) {
+      queryClient.clear();
+      navigate("/login", { replace: true });
+    }
+  }
 
   const onSelectedColumn = (id: string) => {
     setSelectedColumnId(id);

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { IoClose } from "react-icons/io5";
@@ -9,6 +9,8 @@ import Modal from "../Modals/Modal";
 import taskSchema from "../../schemas/taskSchema";
 import useCreateTask from "../../hooks/useCreateTask";
 import LoadingSpinner from "../LoadingSpinner";
+import axios from "axios";
+import { useQueryClient } from "@tanstack/react-query";
 
 type FormData = z.infer<typeof taskSchema>;
 
@@ -34,6 +36,8 @@ const AddTaskModal = ({ isOpen, selectedColumn, onClose }: Props) => {
   });
 
   const { id } = useParams();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { mutate, isPending } = useCreateTask(id);
   const { fields, append, remove } = useFieldArray({
     control,
@@ -51,7 +55,14 @@ const AddTaskModal = ({ isOpen, selectedColumn, onClose }: Props) => {
         onSuccess: (_data) => {
           onClose();
         },
-        onError: (error) => console.log(error),
+        onError: (error) => {
+          if (axios.isAxiosError(error)) {
+            if (error.response?.status === 401) {
+              queryClient.clear();
+              navigate("/login", { replace: true });
+            }
+          }
+        },
       }
     );
   };

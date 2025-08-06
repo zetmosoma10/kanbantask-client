@@ -23,7 +23,7 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// * REDIRECT 401 ERRORS AND TOAST UNEXPECTED ERRORS
+// * TOAST 401 ERRORS AND  UNEXPECTED ERRORS
 api.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -36,7 +36,6 @@ api.interceptors.response.use(
         toast.error("Unauthorized. Please log in again.");
         localStorage.removeItem("kanban_token");
         useStore().setToken(null);
-        window.location.href = "/login";
       }
     }
 

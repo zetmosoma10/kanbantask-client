@@ -1,5 +1,7 @@
 import { z } from "zod";
+import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
+import { useQueryClient } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
 import useCreateBoard from "../../hooks/useCreateBoard";
 import Button from "../Button";
@@ -24,9 +26,20 @@ const AddBoardModal = ({ isOpen, onClose }: Props) => {
   } = useForm<FormData>({ resolver: zodResolver(boardSchema) });
 
   const { mutate, error } = useCreateBoard();
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
 
   const onSubmit = (data: FormData) => {
-    mutate(data);
+    mutate(data, {
+      onError: (error) => {
+        if (axios.isAxiosError(error)) {
+          if (error.response?.status === 401) {
+            queryClient.clear();
+            navigate("/login", { replace: true });
+          }
+        }
+      },
+    });
     onClose();
   };
 

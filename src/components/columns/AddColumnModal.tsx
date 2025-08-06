@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { useForm } from "react-hook-form";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
 import Modal from "../Modals/Modal";
@@ -26,7 +27,9 @@ const AddColumnModal = ({ isOpen, onClose }: Props) => {
   } = useForm<FormData>({ resolver: zodResolver(columnSchema) });
 
   const { id } = useParams();
+  const navigate = useNavigate();
   const { mutate, isPending, error } = useCreateColumn(id);
+  const queryClient = useQueryClient();
 
   const onSubmit = (data: FormData) => {
     mutate(
@@ -34,6 +37,14 @@ const AddColumnModal = ({ isOpen, onClose }: Props) => {
       {
         onSuccess: (data) => {
           onClose();
+        },
+        onError: (error) => {
+          if (axios.isAxiosError(error)) {
+            if (error.response?.status === 401) {
+              queryClient.clear();
+              navigate("/login", { replace: true });
+            }
+          }
         },
       }
     );

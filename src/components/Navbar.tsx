@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 import { SlOptionsVertical } from "react-icons/sl";
 import { FaUserCircle } from "react-icons/fa";
 import logo from "../assets/logo-mobile.svg";
@@ -8,16 +9,19 @@ import useGetCurrentUser from "../hooks/useGetCurrentUser";
 import Popups from "./popups/Popups";
 import PopupBtn from "./popups/PopupBtn";
 import DeleteBoardModal from "./Boards/DeleteBoardModal";
+import axios from "axios";
 
 const Navbar = () => {
   const navigate = useNavigate();
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   // * FETCH CURRENT USER -> SAVE TO GLOBAL STATE
-  const { data } = useGetCurrentUser();
+  const { data, error } = useGetCurrentUser();
   const setUser = useStore((s) => s.setUser);
   const setToken = useStore((s) => s.setToken);
   setUser(data?.results);
+
+  const queryClient = useQueryClient();
 
   // * MODAL HANDLERS
   const openDeleteModal = () => {
@@ -41,8 +45,16 @@ const Navbar = () => {
   const logout = () => {
     setToken(null);
     localStorage.removeItem("kanban_token");
+    queryClient.clear();
     navigate("/login", { replace: true });
   };
+
+  if (axios.isAxiosError(error)) {
+    if (error.response?.status === 401) {
+      queryClient.clear();
+      navigate("/login", { replace: true });
+    }
+  }
 
   return (
     <header className="bg-WHITE dark:bg-DARK_GREY">
