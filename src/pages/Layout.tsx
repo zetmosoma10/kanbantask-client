@@ -2,7 +2,7 @@ import { Outlet } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
-import { toast, ToastContainer } from "react-toastify";
+import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 const Layout = () => {
@@ -11,8 +11,6 @@ const Layout = () => {
     const theme = localStorage.getItem("kanban_theme");
     return theme ? JSON.parse(theme) : false;
   });
-
-  toast.error("Error here");
 
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);

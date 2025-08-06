@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { SlOptionsVertical } from "react-icons/sl";
 import { FaUserCircle } from "react-icons/fa";
 import logo from "../assets/logo-mobile.svg";
@@ -60,12 +60,15 @@ const Navbar = () => {
           </h1>
         </div>
         <div className="flex items-center space-x-4">
-          <div className="flex items-center cursor-pointer md:space-x-2">
+          <Link
+            to="/profile"
+            className="flex items-center cursor-pointer md:space-x-2"
+          >
             <FaUserCircle className="w-7 h-7 text-MEDIUM_GREY" />
             <p className="hidden text-sm font-semibold md:block text-BLACK dark:text-WHITE">
               {data?.results?.firstName} {data?.results?.lastName}
             </p>
-          </div>
+          </Link>
           <div className="relative">
             <SlOptionsVertical
               onClick={openPopup}
