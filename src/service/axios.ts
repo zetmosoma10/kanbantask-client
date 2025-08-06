@@ -1,4 +1,5 @@
 import axios from "axios";
+import { toast } from "react-toastify";
 
 const baseUrl = import.meta.env.VITE_BASE_URL;
 
@@ -19,6 +20,24 @@ api.interceptors.request.use(
     return config;
   },
   (error) => Promise.reject(error)
+);
+
+// * TOAST 401 ERROR AND UNEXPECTED ERRORS
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (axios.isAxiosError(error)) {
+      if (error.code === "ECONNABORTED") {
+        toast.error("Request timed out. Please try again later");
+      } else if (!error.response) {
+        toast.error("Network error. Please check your internet connection");
+      } else if (error.response.status === 401) {
+        toast.error("Unauthorized. Please log in again.");
+      }
+    }
+
+    return Promise.reject(error);
+  }
 );
 
 export default api;
