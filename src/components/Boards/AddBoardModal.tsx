@@ -10,6 +10,7 @@ import Modal from "../Modals/Modal";
 import boardSchema from "../../schemas/boardSchema";
 import axios from "axios";
 import ErrorMessage from "../ErrorMessage";
+import LoadingSpinner from "../LoadingSpinner";
 
 type FormData = z.infer<typeof boardSchema>;
 
@@ -25,12 +26,15 @@ const AddBoardModal = ({ isOpen, onClose }: Props) => {
     formState: { errors },
   } = useForm<FormData>({ resolver: zodResolver(boardSchema) });
 
-  const { mutate, error } = useCreateBoard();
+  const { mutate, isPending, error } = useCreateBoard();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
   const onSubmit = (data: FormData) => {
     mutate(data, {
+      onSuccess: (data) => {
+        onClose();
+      },
       onError: (error) => {
         if (axios.isAxiosError(error)) {
           if (error.response?.status === 401) {
@@ -40,7 +44,6 @@ const AddBoardModal = ({ isOpen, onClose }: Props) => {
         }
       },
     });
-    onClose();
   };
 
   return (
@@ -59,8 +62,13 @@ const AddBoardModal = ({ isOpen, onClose }: Props) => {
           label="Board Name"
           placeholder="e.g Web Design"
         />
-        <Button size="large" variant="primary" className="mt-4">
-          Create New Board
+        <Button
+          disabled={isPending}
+          size="large"
+          variant="primary"
+          className="mt-4"
+        >
+          {isPending ? <LoadingSpinner /> : "Create New Board"}
         </Button>
       </form>
     </Modal>
