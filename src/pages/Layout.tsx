@@ -31,7 +31,7 @@ const Layout = () => {
   }, [isDarkMode]);
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen bg-BG_LIGHT dark:bg-BG_DARK">
       {/* Sidebar only shown on lg+ screens */}
       <ToastContainer hideProgressBar={true} theme="colored" pauseOnHover />
 
