@@ -12,6 +12,7 @@ import logoLightIcon from "../assets/logo-light.svg";
 import useGetAllBoards from "../hooks/useGetAllBoards";
 import AddBoardModal from "./Boards/AddBoardModal";
 import axios from "axios";
+import LoadingSpinner from "./LoadingSpinner";
 
 type Props = {
   isSidebarOpen: boolean;
@@ -30,8 +31,8 @@ const Sidebar = ({
   const { id: boardId } = useParams();
   const navigate = useNavigate();
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { data, error } = useGetAllBoards();
 
+  const { data, isLoading, error } = useGetAllBoards();
   const queryClient = useQueryClient();
   const cachedBoards = queryClient.getQueryData<Response<BoardResponseType[]>>([
     "boards",
@@ -79,23 +80,30 @@ const Sidebar = ({
           )}
         </div>
 
-        <h4 className="text-xs text-MEDIUM_GREY font-bold uppercase tracking-[2.4px] ml-6">
-          All Boards ({data?.count})
-        </h4>
-        <div className="mt-5">
-          {data?.results.map((board) => (
-            <Board type="link" id={board._id} key={board._id}>
-              {board.name}
-            </Board>
-          ))}
-          <Board onClick={openModal} type="button">
-            <MdOutlineSpaceDashboard className="text-2xl text-MAIN_PURPLE" />{" "}
-            <span className="text-base font-bold text-MAIN_PURPLE">
-              + Create New Board
-            </span>
-          </Board>
-        </div>
+        {isLoading ? (
+          <LoadingSpinner className="ml-20 text-indigo-700 dark:text-white" />
+        ) : (
+          <>
+            <h4 className="text-xs text-MEDIUM_GREY font-bold uppercase tracking-[2.4px] ml-6">
+              All Boards ({data?.count})
+            </h4>
+            <div className="mt-5">
+              {data?.results.map((board) => (
+                <Board type="link" id={board._id} key={board._id}>
+                  {board.name}
+                </Board>
+              ))}
+              <Board onClick={openModal} type="button">
+                <MdOutlineSpaceDashboard className="text-2xl text-MAIN_PURPLE" />{" "}
+                <span className="text-base font-bold text-MAIN_PURPLE">
+                  + Create New Board
+                </span>
+              </Board>
+            </div>
+          </>
+        )}
       </div>
+
       <div className="mt-5 ml-6">
         {isSidebarOpen && (
           <ToggleTheme isDarkMode={isDarkMode} toggleTheme={toggleTheme} />

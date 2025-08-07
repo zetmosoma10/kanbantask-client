@@ -13,12 +13,13 @@ import DeleteTaskModal from "../Tasks/DeleteTaskModal";
 import EditTaskModal from "../Tasks/EditTaskModal";
 import axios from "axios";
 import { useQueryClient } from "@tanstack/react-query";
+import LoadingSkeleton from "../LoadingSkeleton";
 
 const ColumnGrid = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { data, error } = useGetAllColumns(id);
+  const { data, isLoading, error } = useGetAllColumns(id);
   const [selectedColumnId, setSelectedColumnId] = useState("");
   const [selectedTaskId, setSelectedTaskId] = useState("");
   const [isViewTaskModalOpen, setIsViewTaskModalOpen] = useState(false);
@@ -95,6 +96,11 @@ const ColumnGrid = () => {
     setIsEditTaskModalOpen(false);
   };
   // * END OF MODALS HANDLERS
+
+  // * LOADING SKELETON
+  if (isLoading) {
+    return <LoadingSkeleton />;
+  }
 
   return (
     <>
