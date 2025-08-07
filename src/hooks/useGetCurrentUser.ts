@@ -8,6 +8,7 @@ const useGetCurrentUser = () => {
     queryFn: fetchCurrentUser,
     refetchOnWindowFocus: false,
     staleTime: ms("1h"),
+    gcTime: ms("1h"),
   });
 };
 

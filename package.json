@@ -2,6 +2,7 @@
   "name": "kanbantask-client",
   "private": true,
   "version": "0.0.0",
+  "author": "Zet Mosoma",
   "type": "module",
   "scripts": {
     "dev": "vite",

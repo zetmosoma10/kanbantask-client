@@ -8,6 +8,7 @@ const useGetAllBoards = () => {
     queryFn: fetchAllBoards,
     refetchOnWindowFocus: false,
     staleTime: ms("1h"),
+    gcTime: ms("1h"),
   });
 };
 

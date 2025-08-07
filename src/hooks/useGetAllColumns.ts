@@ -8,6 +8,7 @@ const useGetAllColumns = (boardId?: string) => {
     queryFn: () => getAllColumns(boardId),
     refetchOnWindowFocus: false,
     staleTime: ms("1h"),
+    gcTime: ms("1h"),
   });
 };
 
