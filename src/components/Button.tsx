@@ -27,7 +27,7 @@ const Button = ({
   // * Variant classes
   const variantClasses = {
     primary:
-      "bg-MAIN_PURPLE text-WHITE hover:bg-MAIN_PURPLE_HOVER focus:ring-MAIN_PURPLE_HOVER",
+      "bg-MAIN_PURPLE text-WHITE hover:bg-opacity-70 focus:ring-MAIN_PURPLE_HOVER",
     secondary:
       "bg-MAIN_PURPLE dark:bg-WHITE bg-opacity-10  text-MAIN_PURPLE hover:bg-opacity-45 dark:hover:bg-WHITE focus:ring-gray-500",
     danger: "bg-RED text-WHITE hover:bg-RED_HOVER focus:ring-RED_HOVER",

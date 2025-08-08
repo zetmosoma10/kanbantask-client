@@ -12,7 +12,6 @@ const api = axios.create({
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("kanban_token") || "";
-    console.log();
 
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
