@@ -5,6 +5,7 @@ import { FaUserCircle } from "react-icons/fa";
 import { IoChevronBack } from "react-icons/io5";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "react-toastify";
 import useStore from "../store/store";
 import dayjs from "dayjs";
 import Button from "../components/Button";
@@ -14,7 +15,6 @@ import deleteAccountSchema from "../schemas/deleteAccountSchema";
 import axios from "axios";
 import Input from "../components/Input";
 import ErrorMessage from "../components/ErrorMessage";
-import { toast } from "react-toastify";
 
 type FormData = z.infer<typeof deleteAccountSchema>;
 
