@@ -52,6 +52,7 @@ const Sidebar = ({
     setIsModalOpen(false);
   };
 
+  // * UNAUTHORIZE ERROR
   if (axios.isAxiosError(error)) {
     if (error.response?.status === 401) {
       queryClient.clear();
@@ -61,10 +62,9 @@ const Sidebar = ({
 
   return (
     <aside
-      className={`hidden md:flex md:flex-col pr-6 justify-between transition-all duration-300 h-full bg-WHITE dark:bg-DARK_GREY border-r border-r-LINE_GREY  pt-8 ${
-        isSidebarOpen ? "md:min-w-[280px] lg:min-w-[300px]" : "w-0 pr-0 pt-0"
+      className={`hidden md:flex md:flex-col pr-6 justify-between md:min-w-[280px] lg:min-w-[300px] h-full bg-WHITE dark:bg-DARK_GREY border-r border-r-LINE_GREY  pt-8 ${
+        isDarkMode ? "border-r-LINE_GREY" : "border-r-LINE_LIGHT"
       }
-      ${isDarkMode ? "border-r-LINE_GREY" : "border-r-LINE_LIGHT"}
       `}
     >
       {/* MODAL */}

@@ -1,13 +1,23 @@
+import { useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm, type FieldValues } from "react-hook-form";
+import { useForm } from "react-hook-form";
+import { toast } from "react-toastify";
 import Button from "../components/Button";
 import Input from "../components/Input";
 import resetPasswordSchema from "../schemas/resetPasswordSchema";
+import useResetPassword from "../hooks/useResetPassword";
+import LoadingSpinner from "../components/LoadingSpinner";
+import axios from "axios";
+import ErrorMessage from "../components/ErrorMessage";
+import useStore from "../store/store";
 
 type FormData = z.infer<typeof resetPasswordSchema>;
 
 const ResetPassword = () => {
+  const [expectedError, setExpectedError] = useState("");
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -16,8 +26,44 @@ const ResetPassword = () => {
     resolver: zodResolver(resetPasswordSchema),
   });
 
-  const onSubmit = (data: FieldValues) => {
-    console.log(data);
+  const { mutate, isPending } = useResetPassword();
+  const [searchParams] = useSearchParams();
+  const setUser = useStore((s) => s.setUser);
+  const setToken = useStore((s) => s.setToken);
+  const id = searchParams.get("id");
+  const token = searchParams.get("token");
+
+  const onSubmit = (data: FormData) => {
+    setExpectedError("");
+
+    const payload = {
+      id,
+      token,
+      password: data.password,
+    };
+
+    mutate(payload, {
+      onSuccess: (data) => {
+        toast.success("Password changed successfully");
+        if (data.token) {
+          localStorage.setItem("kanban_token", data.token);
+          setToken(data.token);
+        }
+        setUser(data.results);
+        navigate("/", { replace: true });
+      },
+      onError: (error) => {
+        if (axios.isAxiosError(error)) {
+          if (
+            error.response &&
+            error.response.status >= 400 &&
+            error.response.status < 500
+          ) {
+            setExpectedError(error.response.data.message);
+          }
+        }
+      },
+    });
   };
 
   return (
@@ -31,6 +77,9 @@ const ResetPassword = () => {
             Please enter your new password
           </p>
         </div>
+
+        {expectedError && <ErrorMessage message={expectedError} />}
+
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="mb-5 space-y-4">
             <Input
@@ -51,8 +100,8 @@ const ResetPassword = () => {
             />
           </div>
 
-          <Button variant="primary" size="large">
-            Submit
+          <Button disabled={isPending} variant="primary" size="large">
+            {isPending ? <LoadingSpinner /> : "Submit"}
           </Button>
         </form>
       </div>

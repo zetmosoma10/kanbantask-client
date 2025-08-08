@@ -1,13 +1,16 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { toast } from "react-toastify";
 import Button from "../components/Button";
 import Input from "../components/Input";
 import forgotPasswordSchema from "../schemas/forgotPasswordSchema";
 import useForgotPassword from "../hooks/useForgotPassword";
 import axios from "axios";
 import ErrorMessage from "../components/ErrorMessage";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 type FormData = z.infer<typeof forgotPasswordSchema>;
 
@@ -18,12 +21,26 @@ const ForgotPassword = () => {
     formState: { errors },
   } = useForm<FormData>({ resolver: zodResolver(forgotPasswordSchema) });
 
-  const { mutate, error } = useForgotPassword();
+  const [expectedError, setExpectedError] = useState("");
+  const { mutate, isPending } = useForgotPassword();
 
+  toast.success("success");
   const onSubmit = (data: FormData) => {
+    setExpectedError("");
+
     mutate(data.email, {
-      onSuccess: (data) => console.log(data),
-      onError: (error) => console.log(error),
+      onSuccess: (data) => toast.success(data.message),
+      onError: (error) => {
+        if (axios.isAxiosError(error)) {
+          if (
+            error.response &&
+            error.response.status >= 400 &&
+            error.response.status < 500
+          ) {
+            setExpectedError(error.response.data.message);
+          }
+        }
+      },
     });
   };
 
@@ -45,9 +62,7 @@ const ForgotPassword = () => {
           </p>
         </div>
 
-        {axios.isAxiosError(error) && (
-          <ErrorMessage message={error.response?.data.message} />
-        )}
+        {expectedError && <ErrorMessage message={expectedError} />}
 
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="mb-5">
@@ -61,8 +76,8 @@ const ForgotPassword = () => {
             />
           </div>
 
-          <Button variant="primary" size="large">
-            Reset Password
+          <Button disabled={isPending} variant="primary" size="large">
+            {isPending ? <LoadingSpinner /> : "Reset Password"}
           </Button>
         </form>
       </div>

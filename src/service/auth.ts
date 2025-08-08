@@ -20,6 +20,24 @@ export const register = async (payload: RegisterRequestType) => {
 };
 
 export const forgotPassword = async (email: string) => {
-  const { data } = await api.post("/auth/forgot-password", { email });
+  const { data } = await api.post<{ success: true; message: string }>(
+    "/auth/forgot-password",
+    { email }
+  );
+  return data;
+};
+
+type ResetPasswordPayload = {
+  id: string | null;
+  token: string | null;
+  password: string;
+};
+
+export const resetPassword = async (payload: ResetPasswordPayload) => {
+  const { data } = await api.patch<Response<UserResponseType>>(
+    "/auth/reset-password",
+    { password: payload.password },
+    { params: { token: payload.token, id: payload.id } }
+  );
   return data;
 };
