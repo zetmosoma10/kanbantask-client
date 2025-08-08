@@ -86,7 +86,7 @@ const Profile = () => {
             onClick={onOpenModal}
             size="small"
             variant="danger"
-            className="px-[20px]"
+            className="w-auto px-5"
           >
             Delete Account
           </Button>

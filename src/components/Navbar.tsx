@@ -49,6 +49,7 @@ const Navbar = () => {
     navigate("/login", { replace: true });
   };
 
+  // * UNAUTHORIZE ERROR
   if (axios.isAxiosError(error)) {
     if (error.response?.status === 401) {
       queryClient.clear();
@@ -64,7 +65,7 @@ const Navbar = () => {
           closeModal={closeDeleteModal}
         />
       )}
-      <nav className="flex items-center justify-between px-4 py-5 lg:pt-8 lg:pb-9">
+      <nav className="flex items-center justify-between px-4 py-5  h-[100%]">
         <div className="flex items-center space-x-4 md:space-x-0">
           <img className="md:hidden" src={logo} />
           <h1 className="text-lg md:text-[20px] lg:text-2xl font-bold text-BLACK dark:text-WHITE">

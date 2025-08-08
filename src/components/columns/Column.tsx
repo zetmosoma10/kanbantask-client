@@ -41,6 +41,8 @@ const Column = ({
             {column.name} ({column.count})
           </p>
         </div>
+
+        {/* POPUP */}
         <div className="relative">
           <SlOptionsVertical
             onClick={openPopup}
@@ -72,6 +74,7 @@ const Column = ({
           )}
         </div>
       </header>
+
       <div className="mt-6 space-y-4 ">
         {column.tasks?.map((task) => (
           <Task

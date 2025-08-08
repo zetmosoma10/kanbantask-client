@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
+import { BiSolidShow } from "react-icons/bi";
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
 import "react-toastify/dist/ReactToastify.css";
@@ -16,8 +17,8 @@ const Layout = () => {
     setIsDarkMode(!isDarkMode);
   };
 
-  const toggleSidebar = () => {
-    setIsSidebarOpen(!isSidebarOpen);
+  const onCloseSidebar = () => {
+    setIsSidebarOpen(false);
   };
 
   useEffect(() => {
@@ -35,20 +36,32 @@ const Layout = () => {
       {/* Sidebar only shown on lg+ screens */}
       <ToastContainer hideProgressBar={true} theme="colored" pauseOnHover />
 
-      <div className="hidden min-h-screen md:block bg-WHITE dark:bg-DARK_GREY">
-        <Sidebar
-          isDarkMode={isDarkMode}
-          toggleTheme={toggleTheme}
-          toggleSidebar={toggleSidebar}
-          isSidebarOpen={isSidebarOpen}
-        />
-      </div>
+      {isSidebarOpen && (
+        <div className="hidden min-h-screen md:block bg-WHITE dark:bg-DARK_GREY">
+          <Sidebar
+            isDarkMode={isDarkMode}
+            toggleTheme={toggleTheme}
+            onCloseSidebar={onCloseSidebar}
+            isSidebarOpen={isSidebarOpen}
+          />
+        </div>
+      )}
 
       <div className="grid w-full">
         <Navbar />
         <main
-          className={`min-h-screen overflow-hidden bg-BG_LIGHT dark:bg-BG_DARK scrollbar-thin scrollbar-thumb-gray-300`}
+          className={`relative min-h-screen overflow-hidden bg-BG_LIGHT dark:bg-BG_DARK scrollbar-thin scrollbar-thumb-gray-300`}
         >
+          {/* SHOW SIDEBAR */}
+          {!isSidebarOpen && (
+            <button
+              onClick={() => setIsSidebarOpen(true)}
+              className="hidden md:block bg-MAIN_PURPLE p-2 rounded-r-lg "
+            >
+              <BiSolidShow className="text-WHITE h-[24px] w-[24px]" />
+            </button>
+          )}
+
           <div className="w-full h-full px-4 py-6 overflow-x-auto overflow-y-hidden scrollbar-thin scrollbar-thumb-gray-300">
             <Outlet />
           </div>

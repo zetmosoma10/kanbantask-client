@@ -35,7 +35,7 @@ const Button = ({
 
   // * Size classes
   const sizeClasses = {
-    small: "px-[70px] pt-[8px] pb-[9px] text-sm",
+    small: "w-full pt-[8px] pb-[9px] text-sm",
     large: "w-full pt-[9px] pb-[10px] text-base",
   };
 

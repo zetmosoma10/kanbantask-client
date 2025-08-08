@@ -18,12 +18,12 @@ type Props = {
   isSidebarOpen: boolean;
   isDarkMode: boolean;
   toggleTheme: () => void;
-  toggleSidebar: () => void;
+  onCloseSidebar: () => void;
 };
 
 const Sidebar = ({
   isSidebarOpen,
-  toggleSidebar,
+  onCloseSidebar,
   toggleTheme,
   isDarkMode,
 }: Props) => {
@@ -109,7 +109,7 @@ const Sidebar = ({
           <ToggleTheme isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
         )}
         <div>
-          <Board onClick={toggleSidebar} type="button">
+          <Board onClick={onCloseSidebar} type="button">
             <BiSolidHide className="text-2xl text-MEDIUM_GREY" />
             <span className="text-base font-bold text-MEDIUM_GREY">
               Hide Sidebar
