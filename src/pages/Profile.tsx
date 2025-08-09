@@ -25,7 +25,7 @@ const Profile = () => {
   const [imageFile, setImageFile] = useState<File | null>(null);
   const navigate = useNavigate();
   const user = useStore((s) => s.user);
-  const userUser = useStore((s) => s.setUser);
+
   const logout = useStore((s) => s.logout);
   const [expectedErrorOnDeleteAccount, setExpectedErrorOnDeleteAccount] =
     useState("");
@@ -88,7 +88,7 @@ const Profile = () => {
       }
 
       // ! VALIDATE IMAGE SIZE (e.g 4MB limit)
-      const MAX_SIZE_MB = 4;
+      const MAX_SIZE_MB = 10;
       if (file.size > MAX_SIZE_MB * 1024 * 1024) {
         toast.error(`File size should be less than ${MAX_SIZE_MB}MB.`);
         return;
@@ -123,18 +123,7 @@ const Profile = () => {
     }
 
     try {
-      mutate(imageFile, {
-        onSuccess: (data) => {
-          toast.success("Image uploaded successfully");
-          if (data?.results) {
-            userUser(data.results);
-          }
-        },
-        onError: (error) => {
-          console.error(error);
-          toast.error("Error uploading image");
-        },
-      });
+      mutate(imageFile);
     } catch (err) {
       console.error(err);
       toast.error("Something went wrong while uploading");
