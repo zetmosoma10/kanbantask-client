@@ -77,7 +77,15 @@ const Navbar = () => {
             to="/profile"
             className="flex items-center cursor-pointer md:space-x-2"
           >
-            <FaUserCircle className="w-7 h-7 text-MEDIUM_GREY" />
+            {data?.results.imageUrl ? (
+              <img
+                className="w-7 h-7 rounded-full object-cover"
+                src={data.results.imageUrl}
+                alt="avatar"
+              />
+            ) : (
+              <FaUserCircle className="w-7 h-7 text-MEDIUM_GREY" />
+            )}
             <p className="hidden text-sm font-semibold md:block text-BLACK dark:text-WHITE">
               {data?.results?.firstName} {data?.results?.lastName}
             </p>

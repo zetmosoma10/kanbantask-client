@@ -1,4 +1,4 @@
-import { useEffect, useState, type ChangeEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { FaUserCircle } from "react-icons/fa";
@@ -15,6 +15,7 @@ import deleteAccountSchema from "../schemas/deleteAccountSchema";
 import axios from "axios";
 import Input from "../components/Input";
 import ErrorMessage from "../components/ErrorMessage";
+import useUpdateProfileImage from "../hooks/useUpdateProfileImage";
 
 type FormData = z.infer<typeof deleteAccountSchema>;
 
@@ -24,6 +25,7 @@ const Profile = () => {
   const [imageFile, setImageFile] = useState<File | null>(null);
   const navigate = useNavigate();
   const user = useStore((s) => s.user);
+  const userUser = useStore((s) => s.setUser);
   const logout = useStore((s) => s.logout);
   const [expectedErrorOnDeleteAccount, setExpectedErrorOnDeleteAccount] =
     useState("");
@@ -73,6 +75,7 @@ const Profile = () => {
     });
   };
 
+  // * LOAD IMAGE FILE
   const onFileSelect = (event: ChangeEvent<HTMLInputElement>) => {
     if (event.target.files) {
       const file = event.target.files?.[0];
@@ -110,6 +113,34 @@ const Profile = () => {
     };
   }, [imagePreview]);
 
+  // * UPLOAD IMAGE TO SERVER
+  const { mutate } = useUpdateProfileImage();
+
+  const onSubmitImage = () => {
+    if (!imageFile) {
+      toast.error("Please select an image first");
+      return;
+    }
+
+    try {
+      mutate(imageFile, {
+        onSuccess: (data) => {
+          toast.success("Image uploaded successfully");
+          if (data?.results) {
+            userUser(data.results);
+          }
+        },
+        onError: (error) => {
+          console.error(error);
+          toast.error("Error uploading image");
+        },
+      });
+    } catch (err) {
+      console.error(err);
+      toast.error("Something went wrong while uploading");
+    }
+  };
+
   return (
     <div className=" bg-BG_LIGHT dark:bg-BG_DARK  min-h-screen ">
       <div className="w-[95%] mx-auto ">
@@ -144,6 +175,7 @@ const Profile = () => {
                 <FaUserCircle className=" inline-block w-full text-MEDIUM_GREY size-[140px] sm:size-[140px]" />
               )}
             </div>
+
             <div>
               <div className="mt-5 border-b md:mt-0 border-b-LINE_LIGHT dark:border-b-LINE_GREY">
                 <h3 className="text-xl font-semibold sm:text-2xl text-BLACK dark:text-WHITE">
@@ -167,7 +199,8 @@ const Profile = () => {
                   </span>
                 </p>
               </div>
-              <form className="mt-3 ">
+
+              <div className="mt-3 ">
                 <input
                   type="file"
                   accept="image/*"
@@ -175,20 +208,17 @@ const Profile = () => {
                   onChange={onFileSelect}
                 />
                 <button
-                  type="submit"
+                  onClick={onSubmitImage}
                   className="px-4 w-[130px] py-2 mt-3 text-sm capitalize bg-MAIN_PURPLE text-WHITE disabled:bg-opacity-50 disabled:cursor-wait rounded-3xl hover:bg-opacity-80 active:scale-105"
                 >
                   upload image
                 </button>
                 {user?.imageUrl && (
-                  <button
-                    type="button"
-                    className="px-4 py-2 w-[130px] mt-2 ml-2 text-sm capitalize bg-gray-700 text-gray-50 disabled:bg-gray-400 disabled:cursor-wait rounded-3xl hover:bg-gray-500 active:scale-105"
-                  >
+                  <button className="px-4 py-2 w-[130px] mt-2 ml-2 text-sm capitalize bg-gray-700 text-gray-50 disabled:bg-gray-400 disabled:cursor-wait rounded-3xl hover:bg-gray-500 active:scale-105">
                     delete image
                   </button>
                 )}
-              </form>
+              </div>
             </div>
           </div>
         </div>
