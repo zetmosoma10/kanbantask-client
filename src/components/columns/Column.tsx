@@ -76,23 +76,29 @@ const Column = ({
       </header>
 
       <div className="mt-6 space-y-4 ">
-        {column.tasks?.map((task) => (
-          <Task
-            onClick={() => {
-              onSelectedTask(task._id);
-              onOpenViewTaskModal();
-            }}
-            key={task._id}
-          >
-            <h3 className="text-base font-bold text-BLACK dark:text-WHITE">
-              {task.title}
-            </h3>
-            <span className="text-xs font-bold text-MEDIUM_GREY ">
-              {task.subtasks.filter((s) => s.isCompleted).length} of{" "}
-              {task.subtasks.length} subtasks
-            </span>
-          </Task>
-        ))}
+        {column.tasks.length > 0 ? (
+          column.tasks?.map((task) => (
+            <Task
+              onClick={() => {
+                onSelectedTask(task._id);
+                onOpenViewTaskModal();
+              }}
+              key={task._id}
+            >
+              <h3 className="text-base font-bold text-BLACK dark:text-WHITE">
+                {task.title}
+              </h3>
+              <span className="text-xs font-bold text-MEDIUM_GREY ">
+                {task.subtasks.filter((s) => s.isCompleted).length} of{" "}
+                {task.subtasks.length} subtasks
+              </span>
+            </Task>
+          ))
+        ) : (
+          <p className="text-center font-medium text-sm text-BLACK dark:text-WHITE">
+            Empty column
+          </p>
+        )}
       </div>
     </div>
   );
