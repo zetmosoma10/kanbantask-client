@@ -84,15 +84,15 @@ const Profile = () => {
         return;
       }
 
-      // ! VALIDATE IMAGE SIZE (e.g 2MB limit)
-      const MAX_SIZE_MB = 2;
+      // ! VALIDATE IMAGE SIZE (e.g 4MB limit)
+      const MAX_SIZE_MB = 4;
       if (file.size > MAX_SIZE_MB * 1024 * 1024) {
         toast.error(`File size should be less than ${MAX_SIZE_MB}MB.`);
         return;
       }
 
-      setImagePreview(URL.createObjectURL(file));
       setImageFile(file);
+      setImagePreview(URL.createObjectURL(file));
     }
   };
 
@@ -102,7 +102,6 @@ const Profile = () => {
     }
   }, [user]);
 
-  // * CLEANUP
   useEffect(() => {
     return () => {
       if (imagePreview) {
