@@ -24,7 +24,6 @@ const ForgotPassword = () => {
   const [expectedError, setExpectedError] = useState("");
   const { mutate, isPending } = useForgotPassword();
 
-  toast.success("success");
   const onSubmit = (data: FormData) => {
     setExpectedError("");
 

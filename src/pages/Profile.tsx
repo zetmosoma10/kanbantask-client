@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState, type ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { FaUserCircle } from "react-icons/fa";
@@ -19,12 +19,14 @@ import ErrorMessage from "../components/ErrorMessage";
 type FormData = z.infer<typeof deleteAccountSchema>;
 
 const Profile = () => {
-  const [expectedErrorOnDeleteAccount, setExpectedErrorOnDeleteAccount] =
-    useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [imagePreview, setImagePreview] = useState("");
+  const [imageFile, setImageFile] = useState<File | null>(null);
   const navigate = useNavigate();
   const user = useStore((s) => s.user);
   const logout = useStore((s) => s.logout);
+  const [expectedErrorOnDeleteAccount, setExpectedErrorOnDeleteAccount] =
+    useState("");
 
   const {
     register,
@@ -71,6 +73,44 @@ const Profile = () => {
     });
   };
 
+  const onFileSelect = (event: ChangeEvent<HTMLInputElement>) => {
+    if (event.target.files) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      // ! VALIDATE TYPE FILE
+      if (!file.type.startsWith("image/")) {
+        toast.error("Please select valid image file.");
+        return;
+      }
+
+      // ! VALIDATE IMAGE SIZE (e.g 2MB limit)
+      const MAX_SIZE_MB = 2;
+      if (file.size > MAX_SIZE_MB * 1024 * 1024) {
+        toast.error(`File size should be less than ${MAX_SIZE_MB}MB.`);
+        return;
+      }
+
+      setImagePreview(URL.createObjectURL(file));
+      setImageFile(file);
+    }
+  };
+
+  useEffect(() => {
+    if (user?.imageUrl) {
+      setImagePreview(user.imageUrl);
+    }
+  }, [user]);
+
+  // * CLEANUP
+  useEffect(() => {
+    return () => {
+      if (imagePreview) {
+        URL.revokeObjectURL(imagePreview);
+      }
+    };
+  }, [imagePreview]);
+
   return (
     <div className=" bg-BG_LIGHT dark:bg-BG_DARK  min-h-screen ">
       <div className="w-[95%] mx-auto ">
@@ -86,7 +126,7 @@ const Profile = () => {
             onClick={onOpenModal}
             size="small"
             variant="danger"
-            className="w-auto px-5"
+            className="px-5 w-[180px]"
           >
             Delete Account
           </Button>
@@ -95,10 +135,10 @@ const Profile = () => {
         <div className="mt-10 bg-WHITE rounded-lg shadow-lg dark:bg-DARK_GREY border border-LINE_LIGHT dark:border-LINE_GREY">
           <div className="p-6 text-center md:text-left md:flex md:items-start md:gap-x-6 ">
             <div className="overflow-hidden rounded-full size-[140px] sm:size-[140px] mx-auto md:mx-0">
-              {user?.imageUrl ? (
+              {imagePreview ? (
                 <img
                   className="inline-block object-cover w-full rounded-full"
-                  src={user?.imageUrl}
+                  src={imagePreview}
                   alt="Avatar"
                 ></img>
               ) : (
@@ -133,6 +173,7 @@ const Profile = () => {
                   type="file"
                   accept="image/*"
                   className="inline-block w-full "
+                  onChange={onFileSelect}
                 />
                 <button
                   type="submit"
