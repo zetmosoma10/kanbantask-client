@@ -11,7 +11,6 @@ import useResetPassword from "../hooks/useResetPassword";
 import LoadingSpinner from "../components/LoadingSpinner";
 import axios from "axios";
 import ErrorMessage from "../components/ErrorMessage";
-import useStore from "../store/store";
 
 type FormData = z.infer<typeof resetPasswordSchema>;
 
@@ -28,8 +27,6 @@ const ResetPassword = () => {
 
   const { mutate, isPending } = useResetPassword();
   const [searchParams] = useSearchParams();
-  const setUser = useStore((s) => s.setUser);
-  const setToken = useStore((s) => s.setToken);
   const id = searchParams.get("id");
   const token = searchParams.get("token");
 
@@ -45,11 +42,8 @@ const ResetPassword = () => {
     mutate(payload, {
       onSuccess: (data) => {
         toast.success("Password changed successfully");
-        if (data.token) {
-          localStorage.setItem("kanban_token", data.token);
-          setToken(data.token);
-        }
-        setUser(data.results);
+
+        // * REDIRECT TO HOME
         navigate("/", { replace: true });
       },
       onError: (error) => {
