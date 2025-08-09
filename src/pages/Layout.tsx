@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
-import { ToastContainer } from "react-toastify";
 import { BiSolidShow } from "react-icons/bi";
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
@@ -34,7 +33,6 @@ const Layout = () => {
   return (
     <div className="flex min-h-screen bg-BG_LIGHT dark:bg-BG_DARK">
       {/* Sidebar only shown on lg+ screens */}
-      <ToastContainer hideProgressBar={true} theme="colored" pauseOnHover />
 
       {isSidebarOpen && (
         <div className="hidden min-h-screen md:block bg-WHITE dark:bg-DARK_GREY">

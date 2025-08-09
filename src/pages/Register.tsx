@@ -1,20 +1,22 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import type { RegisterRequestType } from "../types/authTypes";
+import { toast } from "react-toastify";
 import Button from "../components/Button";
 import Input from "../components/Input";
 import registerSchema from "../schemas/registerSchema";
 import useRegister from "../hooks/useRegister";
 import axios from "axios";
 import ErrorMessage from "../components/ErrorMessage";
-import type { RegisterRequestType } from "../types/authTypes";
 import LoadingSpinner from "../components/LoadingSpinner";
-import { Link, useNavigate } from "react-router-dom";
-import useStore from "../store/store";
 
 type FormData = z.infer<typeof registerSchema>;
 
 const Register = () => {
+  const [expectedError, setExpectedError] = useState("");
   const navigate = useNavigate();
   const {
     register,
@@ -24,25 +26,25 @@ const Register = () => {
     resolver: zodResolver(registerSchema),
   });
 
-  const setUser = useStore((s) => s.setUser);
-  const setToken = useStore((s) => s.setToken);
-  const { mutate, isPending, error } = useRegister();
+  const { mutate, isPending } = useRegister();
 
   const onSubmit = (data: RegisterRequestType) => {
     mutate(data, {
       onSuccess: (data) => {
-        // * SAVE USER TO GLOBAL STATE
-        setUser(data.results);
-        if(data.token) {
-          setToken(data.token)
-        }
-
         // * REDIRECT USER TO HOME
         navigate("/", { replace: true });
       },
       onError: (error) => {
-        if (!axios.isAxiosError(error)) {
-          console.log(error);
+        if (axios.isAxiosError(error)) {
+          if (
+            error.response &&
+            error.response.status >= 400 &&
+            error.response.status < 500
+          ) {
+            setExpectedError(error.response.data.message);
+          } else if (error.response && error.response.status >= 500) {
+            toast.error(error.response.data.message);
+          }
         }
       },
     });
@@ -67,9 +69,7 @@ const Register = () => {
         </div>
 
         {/* Error Message */}
-        {axios.isAxiosError(error) && (
-          <ErrorMessage message={error.response?.data.message} />
-        )}
+        {expectedError && <ErrorMessage message={expectedError} />}
 
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="flex flex-col items-start w-full mb-3 space-y-3 sm:space-y-0 sm:space-x-2 sm:flex-row">

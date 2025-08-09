@@ -54,6 +54,8 @@ const ResetPassword = () => {
             error.response.status < 500
           ) {
             setExpectedError(error.response.data.message);
+          } else if (error.response && error.response.status >= 500) {
+            toast.error(error.response.data.message);
           }
         }
       },

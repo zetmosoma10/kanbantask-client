@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import type { LoginRequestType } from "../types/authTypes";
+import { toast } from "react-toastify";
 import Input from "../components/Input";
 import Button from "./../components/Button";
 import loginSchema from "../schemas/loginSchema";
@@ -15,6 +16,7 @@ import axios from "axios";
 type FormData = z.infer<typeof loginSchema>;
 
 const Login = () => {
+  const [expectedError, setExpectedError] = useState("");
   const [searchParams] = useSearchParams();
   const [errorMsg, setErrorMsg] = useState(() => searchParams.get("message"));
   const navigate = useNavigate();
@@ -24,7 +26,7 @@ const Login = () => {
     formState: { errors },
   } = useForm<FormData>({ resolver: zodResolver(loginSchema) });
 
-  const { mutate, isPending, error } = useLogin();
+  const { mutate, isPending } = useLogin();
 
   const onSubmit = (data: LoginRequestType) => {
     setErrorMsg("");
@@ -35,8 +37,16 @@ const Login = () => {
         navigate("/", { replace: true });
       },
       onError: (error) => {
-        if (!axios.isAxiosError(error)) {
-          console.log(error);
+        if (axios.isAxiosError(error)) {
+          if (
+            error.response &&
+            error.response.status >= 400 &&
+            error.response.status < 500
+          ) {
+            setExpectedError(error.response.data.message);
+          } else if (error.response && error.response.status >= 500) {
+            toast.error(error.response.data.message);
+          }
         }
       },
     });
@@ -61,9 +71,7 @@ const Login = () => {
         </div>
 
         {/* Error Message */}
-        {axios.isAxiosError(error) && (
-          <ErrorMessage message={error.response?.data?.message} />
-        )}
+        {expectedError && <ErrorMessage message={expectedError} />}
 
         {/* REDIRECT ERROR MESSAGE */}
         {errorMsg && <ErrorMessage message={errorMsg} />}
