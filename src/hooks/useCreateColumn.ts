@@ -10,7 +10,6 @@ const useCreateColumn = (boardId?: string) => {
     onSuccess: (_data) => {
       queryClient.invalidateQueries({ queryKey: ["columns", boardId] });
     },
-    onError: (error) => console.log(error),
   });
 };
 
