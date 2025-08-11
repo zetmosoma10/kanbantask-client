@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { FaUserCircle } from "react-icons/fa";
 import { IoChevronBack } from "react-icons/io5";
 import { z } from "zod";
+import { useQueryClient } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "react-toastify";
 import useStore from "../store/store";
@@ -17,6 +18,7 @@ import Input from "../components/Input";
 import ErrorMessage from "../components/ErrorMessage";
 import useUpdateProfileImage from "../hooks/useUpdateProfileImage";
 import useDeleteProfileImage from "../hooks/useDeleteProfileImage";
+import useGetCurrentUser from "../hooks/useGetCurrentUser";
 
 type FormData = z.infer<typeof deleteAccountSchema>;
 
@@ -25,8 +27,10 @@ const Profile = () => {
   const [imagePreview, setImagePreview] = useState("");
   const [imageFile, setImageFile] = useState<File | null>(null);
   const navigate = useNavigate();
-  const user = useStore((s) => s.user);
+  const setUser = useStore((s) => s.setUser);
   const logout = useStore((s) => s.logout);
+  const queryClient = useQueryClient();
+  const { data, error } = useGetCurrentUser();
   const [expectedErrorOnDeleteAccount, setExpectedErrorOnDeleteAccount] =
     useState("");
 
@@ -35,6 +39,18 @@ const Profile = () => {
     handleSubmit,
     formState: { errors },
   } = useForm<FormData>({ resolver: zodResolver(deleteAccountSchema) });
+
+  // * UPDATE GLOBAL STATE USER
+  setUser(data?.results);
+
+  // * UNAUTHORIZE ERROR
+  if (axios.isAxiosError(error)) {
+    if (error.response?.status === 401) {
+      localStorage.removeItem("kanban_token");
+      queryClient.clear();
+      navigate("/login", { replace: true });
+    }
+  }
 
   // * MODAL HANDLERS
   const onOpenModal = () => {
@@ -100,10 +116,10 @@ const Profile = () => {
   };
 
   useEffect(() => {
-    if (user?.imageUrl) {
-      setImagePreview(user.imageUrl);
+    if (data?.results?.imageUrl) {
+      setImagePreview(data.results.imageUrl);
     }
-  }, [user]);
+  }, [data?.results]);
 
   useEffect(() => {
     return () => {
@@ -133,7 +149,7 @@ const Profile = () => {
   const { mutate: deleteMutation } = useDeleteProfileImage();
 
   return (
-    <div className="min-h-screen  bg-BG_LIGHT dark:bg-BG_DARK">
+    <div className="min-h-screen bg-BG_LIGHT dark:bg-BG_DARK">
       <div className="w-[95%] mx-auto ">
         <div className="flex items-center justify-between">
           <button
@@ -172,23 +188,23 @@ const Profile = () => {
             <div>
               <div className="mt-5 border-b md:mt-0 border-b-LINE_LIGHT dark:border-b-LINE_GREY">
                 <h3 className="text-xl font-semibold sm:text-2xl text-BLACK dark:text-WHITE">
-                  {user?.firstName} {user?.lastName}
+                  {data?.results?.firstName} {data?.results?.lastName}
                 </h3>
               </div>
               <div className="mt-2">
                 <p className="text-sm text-BLACK dark:text-WHITE sm:text-base ">
                   Email:{" "}
                   <a
-                    href={`mailto:${user?.email}`}
+                    href={`mailto:${data?.results?.email}`}
                     className="font-medium text-MAIN_PURPLE decoration-2 hover:underline focus:outline-none focus:underline"
                   >
-                    {user?.email}
+                    {data?.results?.email}
                   </a>
                 </p>
                 <p className="text-sm text-BLACK dark:text-WHITE sm:text-base ">
                   Account Created:{" "}
                   <span className="font-medium">
-                    {dayjs(user?.createdAt).format("DD MMM, YYYY")}
+                    {dayjs(data?.results?.createdAt).format("DD MMM, YYYY")}
                   </span>
                 </p>
               </div>
@@ -206,7 +222,7 @@ const Profile = () => {
                 >
                   upload image
                 </button>
-                {user?.imageUrl && (
+                {data?.results?.imageUrl && (
                   <button
                     onClick={() => deleteMutation()}
                     className="px-4 py-2 w-[130px] mt-2 ml-2 text-sm capitalize  rounded-3xl active:scale-105 bg-MAIN_PURPLE dark:bg-WHITE bg-opacity-10  text-MAIN_PURPLE hover:bg-opacity-45 dark:hover:bg-WHITE focus:ring-gray-500"
