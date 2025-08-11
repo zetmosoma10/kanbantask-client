@@ -17,7 +17,7 @@ const useCreateTask = (boardId?: string) => {
 
           const updatedColumns = oldData.results.map((col) =>
             col._id === newTask.results.column
-              ? { ...col, tasks: [...col.tasks, newTask.results] }
+              ? { ...col, tasks: [newTask.results, ...col.tasks] }
               : col
           );
 
