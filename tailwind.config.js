@@ -18,6 +18,14 @@ export default {
         MAIN_PURPLE: "#635FC7",
         MAIN_PURPLE_HOVER: "#A8A4FF",
       },
+      keyframes: {
+        shimmer: {
+          "100%": { transform: "translateX(100%)" },
+        },
+      },
+      animation: {
+        shimmer: "shimmer 1.5s infinite",
+      },
     },
   },
   plugins: [],
