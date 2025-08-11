@@ -5,21 +5,16 @@ import { SlOptionsVertical } from "react-icons/sl";
 import { FaUserCircle } from "react-icons/fa";
 import logo from "../assets/logo-mobile.svg";
 import useStore from "../store/store";
-import useGetCurrentUser from "../hooks/useGetCurrentUser";
 import Popups from "./popups/Popups";
 import PopupBtn from "./popups/PopupBtn";
 import DeleteBoardModal from "./Boards/DeleteBoardModal";
-import axios from "axios";
 
 const Navbar = () => {
   const navigate = useNavigate();
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  // * FETCH CURRENT USER -> SAVE TO GLOBAL STATE
-  const { data, error } = useGetCurrentUser();
-  const setUser = useStore((s) => s.setUser);
   const setToken = useStore((s) => s.setToken);
-  setUser(data?.results);
+  const user = useStore((s) => s.user);
 
   const queryClient = useQueryClient();
 
@@ -49,14 +44,6 @@ const Navbar = () => {
     navigate("/login", { replace: true });
   };
 
-  // * UNAUTHORIZE ERROR
-  if (axios.isAxiosError(error)) {
-    if (error.response?.status === 401) {
-      queryClient.clear();
-      navigate("/login", { replace: true });
-    }
-  }
-
   return (
     <header className="bg-WHITE dark:bg-DARK_GREY">
       {isDeleteModalOpen && (
@@ -77,17 +64,17 @@ const Navbar = () => {
             to="/profile"
             className="flex items-center cursor-pointer md:space-x-2"
           >
-            {data?.results.imageUrl ? (
+            {user?.imageUrl ? (
               <img
                 className="object-cover rounded-full w-7 h-7"
-                src={data.results.imageUrl}
+                src={user?.imageUrl}
                 alt="avatar"
               />
             ) : (
               <FaUserCircle className="w-7 h-7 text-MEDIUM_GREY" />
             )}
             <p className="hidden text-sm font-semibold md:block text-BLACK dark:text-WHITE">
-              {data?.results?.firstName} {data?.results?.lastName}
+              {user?.firstName} {user?.lastName}
             </p>
           </Link>
           <div className="relative">

@@ -133,7 +133,7 @@ const Profile = () => {
   const { mutate: deleteMutation } = useDeleteProfileImage();
 
   return (
-    <div className=" bg-BG_LIGHT dark:bg-BG_DARK  min-h-screen ">
+    <div className="min-h-screen  bg-BG_LIGHT dark:bg-BG_DARK">
       <div className="w-[95%] mx-auto ">
         <div className="flex items-center justify-between">
           <button
@@ -143,17 +143,19 @@ const Profile = () => {
             <IoChevronBack className="text-MAIN_PURPLE" />
             <span>Go back</span>
           </button>
-          <Button
-            onClick={onOpenModal}
-            size="small"
-            variant="danger"
-            className="px-5 w-auto"
-          >
-            Delete Account
-          </Button>
+          <div>
+            <Button
+              onClick={onOpenModal}
+              size="small"
+              variant="danger"
+              className="w-auto px-5"
+            >
+              Delete Account
+            </Button>
+          </div>
         </div>
 
-        <div className="mt-10 bg-WHITE rounded-lg shadow-lg dark:bg-DARK_GREY border border-LINE_LIGHT dark:border-LINE_GREY">
+        <div className="mt-10 border rounded-lg shadow-lg bg-WHITE dark:bg-DARK_GREY border-LINE_LIGHT dark:border-LINE_GREY">
           <div className="p-6 text-center md:text-left md:flex md:items-start md:gap-x-6 ">
             <div className="overflow-hidden rounded-full size-[140px] sm:size-[140px] mx-auto md:mx-0">
               {imagePreview ? (

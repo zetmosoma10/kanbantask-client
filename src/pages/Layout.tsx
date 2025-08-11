@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, useNavigate } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 import { BiSolidShow } from "react-icons/bi";
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
 import "react-toastify/dist/ReactToastify.css";
+import useGetCurrentUser from "../hooks/useGetCurrentUser";
+import useStore from "../store/store";
+import axios from "axios";
 
 const Layout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
@@ -11,6 +15,21 @@ const Layout = () => {
     const theme = localStorage.getItem("kanban_theme");
     return theme ? JSON.parse(theme) : false;
   });
+
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  const { data, error } = useGetCurrentUser();
+  const setUser = useStore((s) => s.setUser);
+  setUser(data?.results);
+
+  // * UNAUTHORIZE ERROR
+  if (axios.isAxiosError(error)) {
+    if (error.response?.status === 401) {
+      localStorage.removeItem("kanban_token");
+      queryClient.clear();
+      navigate("/login", { replace: true });
+    }
+  }
 
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);
@@ -54,7 +73,7 @@ const Layout = () => {
           {!isSidebarOpen && (
             <button
               onClick={() => setIsSidebarOpen(true)}
-              className="hidden md:block bg-MAIN_PURPLE p-2 rounded-r-lg "
+              className="hidden p-2 rounded-r-lg md:block bg-MAIN_PURPLE "
             >
               <BiSolidShow className="text-WHITE h-[24px] w-[24px]" />
             </button>
