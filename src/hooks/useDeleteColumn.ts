@@ -10,6 +10,7 @@ const useDeleteColumn = (boardId?: string) => {
 
   return useMutation({
     mutationFn: (id?: string) => deleteColumn(id),
+
     // * UPDATE CACHED DATA
     onMutate: async (id?: string) => {
       await queryClient.cancelQueries({ queryKey: ["columns", boardId] });
@@ -28,6 +29,10 @@ const useDeleteColumn = (boardId?: string) => {
 
       return { prevColumns };
     },
+
+    // * ON SUCCESS
+    onSuccess: () => toast.success("Column deleted successfully"),
+
     // * HANDLE ERROR
     onError: (error, _id, context) => {
       if (context?.prevColumns) {
@@ -42,6 +47,7 @@ const useDeleteColumn = (boardId?: string) => {
         }
       }
     },
+
     // * SYNC SERVER AMD CLIENT STATE
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["columns", boardId] });

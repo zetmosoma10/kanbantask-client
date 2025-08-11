@@ -10,6 +10,7 @@ const useDeleteBoard = () => {
 
   return useMutation({
     mutationFn: (id?: string) => deleteBoard(id),
+
     // * UPDATE CACHED
     onMutate: async (id?: string) => {
       await queryClient.cancelQueries({ queryKey: ["boards"] });
@@ -28,6 +29,10 @@ const useDeleteBoard = () => {
 
       return { prevBoards };
     },
+
+    // * ON SUCCESS
+    onSuccess: () => toast.success("Board deleted successfully"),
+
     // * HANDLE ERROR
     onError: (error, _id, context) => {
       if (context?.prevBoards) {
@@ -42,6 +47,7 @@ const useDeleteBoard = () => {
         }
       }
     },
+
     // * SYNC CLIENT AND SERVER STATE
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["boards"] });

@@ -10,6 +10,7 @@ const useDeleteTask = (boardId?: string) => {
 
   return useMutation({
     mutationFn: (taskId: string) => deleteTask(taskId),
+
     // * UPDATE THE CACHE
     onMutate: async (taskId) => {
       await queryClient.cancelQueries({ queryKey: ["columns", boardId] });
@@ -37,6 +38,10 @@ const useDeleteTask = (boardId?: string) => {
 
       return { prevColumns };
     },
+
+    // * ON SUCCESS
+    onSuccess: () => toast.success("Task deleted successfully"),
+
     // * HANDLE ERRORS
     onError: (error, _id, context) => {
       if (context?.prevColumns) {
@@ -51,6 +56,7 @@ const useDeleteTask = (boardId?: string) => {
         }
       }
     },
+
     // * SYNC CLIENT AND SERVER STATE
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["columns", boardId] });
