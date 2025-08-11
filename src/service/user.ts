@@ -33,3 +33,10 @@ export const updateProfileImage = async (file: File | null) => {
   );
   return data;
 };
+
+export const deleteProfileImage = async () => {
+  const { data } = await api.delete<Response<UserResponseType>>(
+    "/user/delete-image"
+  );
+  return data;
+};

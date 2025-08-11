@@ -1,4 +1,4 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { FaUserCircle } from "react-icons/fa";
@@ -16,6 +16,7 @@ import axios from "axios";
 import Input from "../components/Input";
 import ErrorMessage from "../components/ErrorMessage";
 import useUpdateProfileImage from "../hooks/useUpdateProfileImage";
+import useDeleteProfileImage from "../hooks/useDeleteProfileImage";
 
 type FormData = z.infer<typeof deleteAccountSchema>;
 
@@ -114,7 +115,7 @@ const Profile = () => {
   }, [imagePreview]);
 
   // * UPLOAD IMAGE TO SERVER
-  const { mutate } = useUpdateProfileImage();
+  const { mutate: uploadMutation } = useUpdateProfileImage();
 
   const onSubmitImage = () => {
     if (!imageFile) {
@@ -123,11 +124,17 @@ const Profile = () => {
     }
 
     try {
-      mutate(imageFile);
+      uploadMutation(imageFile);
     } catch (err) {
-      console.error(err);
       toast.error("Something went wrong while uploading");
     }
+  };
+
+  // * DELETE IMAGE FROM CLOUD
+  const { mutate: deleteMutation } = useDeleteProfileImage();
+
+  const onDeleteImage = () => {
+    deleteMutation();
   };
 
   return (
@@ -145,7 +152,7 @@ const Profile = () => {
             onClick={onOpenModal}
             size="small"
             variant="danger"
-            className="px-5 w-[180px]"
+            className="px-5 w-auto"
           >
             Delete Account
           </Button>
@@ -203,7 +210,10 @@ const Profile = () => {
                   upload image
                 </button>
                 {user?.imageUrl && (
-                  <button className="px-4 py-2 w-[130px] mt-2 ml-2 text-sm capitalize bg-gray-700 text-gray-50 disabled:bg-gray-400 disabled:cursor-wait rounded-3xl hover:bg-gray-500 active:scale-105">
+                  <button
+                    onClick={onDeleteImage}
+                    className="px-4 py-2 w-[130px] mt-2 ml-2 text-sm capitalize  rounded-3xl active:scale-105 bg-MAIN_PURPLE dark:bg-WHITE bg-opacity-10  text-MAIN_PURPLE hover:bg-opacity-45 dark:hover:bg-WHITE focus:ring-gray-500"
+                  >
                     delete image
                   </button>
                 )}
