@@ -79,7 +79,7 @@ const Navbar = () => {
           >
             {data?.results.imageUrl ? (
               <img
-                className="w-7 h-7 rounded-full object-cover"
+                className="object-cover rounded-full w-7 h-7"
                 src={data.results.imageUrl}
                 alt="avatar"
               />
@@ -91,10 +91,12 @@ const Navbar = () => {
             </p>
           </Link>
           <div className="relative">
-            <SlOptionsVertical
+            <button
               onClick={openPopup}
-              className="cursor-pointer text-MEDIUM_GREY hover:text-MAIN_PURPLE"
-            />
+              className="p-2 rounded-lg hover:bg-MAIN_PURPLE hover:bg-opacity-50 focus:outline-none focus:bg-MAIN_PURPLE group"
+            >
+              <SlOptionsVertical className=" text-MEDIUM_GREY group-hover:text-WHITE group-focus:text-WHITE" />
+            </button>
 
             {/* POPUP MODAL */}
             {isPopupOpen && (
@@ -116,7 +118,7 @@ const Navbar = () => {
           <div>
             <button
               onClick={logout}
-              className="text-sm text-BLACK dark:text-WHITE hover:text-RED font-medium hover:underline focus:outline-none focus:underline focus:text-RED"
+              className="text-sm font-medium text-BLACK dark:text-WHITE hover:text-RED hover:underline focus:outline-none focus:underline focus:text-RED"
             >
               Logout
             </button>

@@ -44,10 +44,12 @@ const Column = ({
 
         {/* POPUP */}
         <div className="relative">
-          <SlOptionsVertical
+          <button
             onClick={openPopup}
-            className="h-4 cursor-pointer text-MEDIUM_GREY hover:text-MAIN_PURPLE"
-          />
+            className="p-2 rounded-lg hover:bg-MAIN_PURPLE hover:bg-opacity-50 focus:outline-none focus:bg-MAIN_PURPLE group"
+          >
+            <SlOptionsVertical className=" text-MEDIUM_GREY group-hover:text-WHITE group-focus:text-WHITE" />
+          </button>
           {isPopupOpen && (
             <div className="absolute z-10 right-0 top-[30px]">
               <Popups onClose={closePopup}>
@@ -95,7 +97,7 @@ const Column = ({
             </Task>
           ))
         ) : (
-          <p className="text-center font-medium text-sm text-BLACK dark:text-WHITE">
+          <p className="text-sm font-medium text-center text-BLACK dark:text-WHITE">
             Empty column
           </p>
         )}
