@@ -29,10 +29,13 @@ const ColumnGrid = () => {
   const [isDeleteTaskModalOpen, setIsDeleteTaskModalOpen] = useState(false);
   const [isEditTaskModalOpen, setIsEditTaskModalOpen] = useState(false);
 
+  // * REDIRECT USER IN ERROR
   if (axios.isAxiosError(error)) {
     if (error.response?.status === 401) {
       queryClient.clear();
       navigate("/login", { replace: true });
+    } else if (error.response?.status === 404) {
+      navigate("/Not-found-page", { replace: true });
     }
   }
 

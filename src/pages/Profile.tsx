@@ -26,7 +26,6 @@ const Profile = () => {
   const [imageFile, setImageFile] = useState<File | null>(null);
   const navigate = useNavigate();
   const user = useStore((s) => s.user);
-
   const logout = useStore((s) => s.logout);
   const [expectedErrorOnDeleteAccount, setExpectedErrorOnDeleteAccount] =
     useState("");
@@ -133,10 +132,6 @@ const Profile = () => {
   // * DELETE IMAGE FROM CLOUD
   const { mutate: deleteMutation } = useDeleteProfileImage();
 
-  const onDeleteImage = () => {
-    deleteMutation();
-  };
-
   return (
     <div className=" bg-BG_LIGHT dark:bg-BG_DARK  min-h-screen ">
       <div className="w-[95%] mx-auto ">
@@ -211,7 +206,7 @@ const Profile = () => {
                 </button>
                 {user?.imageUrl && (
                   <button
-                    onClick={onDeleteImage}
+                    onClick={() => deleteMutation()}
                     className="px-4 py-2 w-[130px] mt-2 ml-2 text-sm capitalize  rounded-3xl active:scale-105 bg-MAIN_PURPLE dark:bg-WHITE bg-opacity-10  text-MAIN_PURPLE hover:bg-opacity-45 dark:hover:bg-WHITE focus:ring-gray-500"
                   >
                     delete image

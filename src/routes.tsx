@@ -6,7 +6,8 @@ import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import ColumnGrid from "./components/columns/ColumnGrid";
 import ProtectRoute from "./components/ProtectRoute";
-import Profile from './pages/Profile';
+import Profile from "./pages/Profile";
+import NotFoundPage from "./pages/NotFoundPage";
 
 const router = createBrowserRouter([
   {
@@ -43,6 +44,10 @@ const router = createBrowserRouter([
   {
     path: "/reset-password",
     element: <ResetPassword />,
+  },
+  {
+    path: "*",
+    element: <NotFoundPage />,
   },
 ]);
 
