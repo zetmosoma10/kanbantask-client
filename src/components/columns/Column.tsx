@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { ColumnResponseType } from "../../types/ColumnTypes";
 import { SlOptionsVertical } from "react-icons/sl";
 import Task from "../Tasks/Task";
@@ -32,11 +32,30 @@ const Column = ({
     setIsPopupOpen(false);
   };
 
+  // * RANDOM COLORS
+  const colors = [
+    "bg-red-500",
+    "bg-blue-500",
+    "bg-green-500",
+    "bg-yellow-500",
+    "bg-purple-500",
+    "bg-pink-500",
+    "bg-indigo-500",
+    "bg-orange-500",
+    "bg-teal-500",
+  ];
+
+  // * PICK RANDOM COLOR
+  const color = useMemo(() => {
+    const index = Math.floor(Math.random() * colors.length);
+    return colors[index];
+  }, []);
+
   return (
     <div onClick={() => onSelectedColumn(column._id)} className="w-72">
       <header className="flex items-center justify-between">
         <div className="flex items-center space-x-3">
-          <span className="w-4 h-4 bg-pink-600 rounded-full"></span>
+          <span className={`w-4 h-4 ${color} rounded-full`}></span>
           <p className="text-xs text-MEDIUM_GREY tracking-[2.4px] uppercase font-bold">
             {column.name} ({column.count})
           </p>

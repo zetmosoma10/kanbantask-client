@@ -5,7 +5,7 @@ const LoadingSkeleton = () => {
   return (
     <div>
       <Swiper modules={[Navigation]} spaceBetween={12} slidesPerView="auto">
-        {[...Array(2)].map((_, index) => (
+        {[...Array(3)].map((_, index) => (
           <SwiperSlide key={index} className="!w-auto">
             <div className="w-[288px] space-y-3">
               {[...Array(6)].map((_, idx) => (
