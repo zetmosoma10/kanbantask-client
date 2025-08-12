@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { SlOptionsVertical } from "react-icons/sl";
 import { FaUserCircle, FaChevronDown } from "react-icons/fa";
@@ -13,11 +13,13 @@ import MobileNav from "./Modals/MobileNav";
 
 const Navbar = () => {
   const navigate = useNavigate();
-  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [isBoardPopupOpen, setIsBoardPopupOpen] = useState(false);
+  const [isProfilePopupOpen, setIsProfilePopupOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isEditBoardModalOpen, setIsEditBoardModalOpen] = useState(false);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const setToken = useStore((s) => s.setToken);
+  const token = useStore((s) => s.token);
   const user = useStore((s) => s.user);
 
   const queryClient = useQueryClient();
@@ -50,13 +52,23 @@ const Navbar = () => {
   // * END OF MODAL HANDLERS
 
   // * POPUP HANDLERS
-  const openPopup = () => {
-    setIsPopupOpen(true);
+  const onOpenBoardPopup = () => {
+    setIsBoardPopupOpen(true);
   };
 
-  const closePopup = () => {
-    setIsPopupOpen(false);
+  const onCloseBoardPopup = () => {
+    setIsBoardPopupOpen(false);
   };
+
+  // ****
+  const onOpenProfilePopus = () => {
+    setIsProfilePopupOpen(true);
+  };
+
+  const onCloseProfilePopus = () => {
+    setIsProfilePopupOpen(false);
+  };
+  // * END OF POPUPS MODAL
 
   // * LOGOUT USER
   const logout = () => {
@@ -89,35 +101,64 @@ const Navbar = () => {
         </div>
 
         <div className="flex items-center space-x-4">
-          <Link
-            to="/profile"
-            className="flex items-center cursor-pointer md:space-x-1"
-          >
-            {user?.imageUrl ? (
-              <img
-                className="object-cover rounded-full w-7 h-7"
-                src={user?.imageUrl}
-                alt="avatar"
-              />
-            ) : (
-              <FaUserCircle className="w-7 h-7 text-MEDIUM_GREY" />
-            )}
-            <p className="hidden text-sm font-semibold md:block text-BLACK dark:text-WHITE">
-              {user?.firstName} {user?.lastName}
-            </p>
-          </Link>
           <div className="relative">
             <button
-              onClick={openPopup}
+              onClick={onOpenProfilePopus}
+              className="flex items-center cursor-pointer md:space-x-1 focus:outline-none"
+            >
+              {user?.imageUrl ? (
+                <img
+                  className="object-cover rounded-full w-7 h-7"
+                  src={user?.imageUrl}
+                  alt="avatar"
+                />
+              ) : (
+                <FaUserCircle className="w-7 h-7 text-MEDIUM_GREY" />
+              )}
+              <p className="hidden text-sm font-semibold md:block text-BLACK dark:text-WHITE">
+                {user?.firstName} {user?.lastName}
+              </p>
+            </button>
+
+            {/* PROFILE POPUP */}
+            {isProfilePopupOpen && (
+              <div className="absolute z-20 right-0 top-[30px]">
+                <Popups onClose={onCloseProfilePopus}>
+                  <PopupBtn
+                    className="text-MEDIUM_GREY"
+                    onClick={() => navigate("/profile")}
+                  >
+                    Profile
+                  </PopupBtn>
+                  {token ? (
+                    <PopupBtn className="text-RED" onClick={logout}>
+                      Logout
+                    </PopupBtn>
+                  ) : (
+                    <PopupBtn
+                      className="text-MAIN_PURPLE"
+                      onClick={() => navigate("/login")}
+                    >
+                      Login
+                    </PopupBtn>
+                  )}
+                </Popups>
+              </div>
+            )}
+          </div>
+
+          <div className="relative">
+            <button
+              onClick={onOpenBoardPopup}
               className="p-1 rounded-lg hover:bg-MAIN_PURPLE hover:bg-opacity-50 focus:outline-none focus:bg-MAIN_PURPLE group"
             >
               <SlOptionsVertical className=" text-MEDIUM_GREY group-hover:text-WHITE group-focus:text-WHITE" />
             </button>
 
             {/* POPUP MODAL */}
-            {isPopupOpen && (
+            {isBoardPopupOpen && (
               <div className="absolute z-20 right-0 top-[30px]">
-                <Popups onClose={closePopup}>
+                <Popups onClose={onCloseBoardPopup}>
                   <PopupBtn
                     className="text-MEDIUM_GREY"
                     onClick={onOpenEditBoardModal}
@@ -130,14 +171,6 @@ const Navbar = () => {
                 </Popups>
               </div>
             )}
-          </div>
-          <div>
-            <button
-              onClick={logout}
-              className="text-sm font-medium text-BLACK dark:text-WHITE hover:text-RED hover:underline focus:outline-none focus:underline focus:text-RED"
-            >
-              Logout
-            </button>
           </div>
         </div>
       </nav>
