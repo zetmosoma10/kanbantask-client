@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { register } from "../service/auth";
 import type { RegisterRequestType } from "../types/authTypes";
+import { toast } from "react-toastify";
 import useStore from "../store/store";
 
 const useRegister = () => {
@@ -12,6 +13,8 @@ const useRegister = () => {
   return useMutation({
     mutationFn: (data: RegisterRequestType) => register(data),
     onSuccess: (data) => {
+      toast.success("User successfully registered");
+
       if (data.token) {
         localStorage.setItem("kanban_token", data.token);
         setToken(data.token);

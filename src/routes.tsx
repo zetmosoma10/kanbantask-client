@@ -26,8 +26,13 @@ const router = createBrowserRouter([
     ],
   },
   {
-    path: "/profile",
-    element: <Profile />,
+    element: <ProtectRoute />,
+    children: [
+      {
+        path: "/profile",
+        element: <Profile />,
+      },
+    ],
   },
   {
     path: "/login",
