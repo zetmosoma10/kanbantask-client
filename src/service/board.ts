@@ -15,6 +15,21 @@ export const createBoard = async (payload: { name: string }) => {
   return data;
 };
 
+type Payload = {
+  id?: string;
+  name: string;
+};
+
+export const updateBoard = async (payload: Payload) => {
+  const { data } = await api.patch<Response<BoardResponseType>>(
+    `/boards/${payload.id}`,
+    {
+      name: payload.name,
+    }
+  );
+  return data;
+};
+
 export const deleteBoard = async (id?: string) => {
   const { data } = await api.delete(`/boards/${id}`);
   return data;

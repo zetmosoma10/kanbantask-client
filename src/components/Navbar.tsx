@@ -8,24 +8,36 @@ import useStore from "../store/store";
 import Popups from "./popups/Popups";
 import PopupBtn from "./popups/PopupBtn";
 import DeleteBoardModal from "./Boards/DeleteBoardModal";
+import EditBoardModal from "./Boards/EditBoardModal";
 
 const Navbar = () => {
   const navigate = useNavigate();
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [isEditBoardModalOpen, setIsEditBoardModalOpen] = useState(false);
   const setToken = useStore((s) => s.setToken);
   const user = useStore((s) => s.user);
 
   const queryClient = useQueryClient();
 
   // * MODAL HANDLERS
-  const openDeleteModal = () => {
+  const onOpenDeleteModal = () => {
     setIsDeleteModalOpen(true);
   };
 
-  const closeDeleteModal = () => {
+  const onCloseDeleteModal = () => {
     setIsDeleteModalOpen(false);
   };
+
+  // ****
+  const onOpenEditBoardModal = () => {
+    setIsEditBoardModalOpen(true);
+  };
+
+  const onCloseEditBoardModal = () => {
+    setIsEditBoardModalOpen(false);
+  };
+  // * END OF MODAL HANDLERS
 
   // * POPUP HANDLERS
   const openPopup = () => {
@@ -49,7 +61,7 @@ const Navbar = () => {
       {isDeleteModalOpen && (
         <DeleteBoardModal
           isOpen={isDeleteModalOpen}
-          closeModal={closeDeleteModal}
+          closeModal={onCloseDeleteModal}
         />
       )}
       <nav className="flex items-center justify-between px-4 py-5  h-[100%]">
@@ -91,11 +103,11 @@ const Navbar = () => {
                 <Popups onClose={closePopup}>
                   <PopupBtn
                     className="text-MEDIUM_GREY"
-                    onClick={() => console.log("clicked")}
+                    onClick={onOpenEditBoardModal}
                   >
                     Edit Board
                   </PopupBtn>
-                  <PopupBtn className="text-RED" onClick={openDeleteModal}>
+                  <PopupBtn className="text-RED" onClick={onOpenDeleteModal}>
                     Delete Board
                   </PopupBtn>
                 </Popups>
@@ -112,6 +124,14 @@ const Navbar = () => {
           </div>
         </div>
       </nav>
+
+      {/* MODAL */}
+      {isEditBoardModalOpen && (
+        <EditBoardModal
+          isOpen={isEditBoardModalOpen}
+          onClose={onCloseEditBoardModal}
+        />
+      )}
     </header>
   );
 };

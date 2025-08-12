@@ -30,7 +30,7 @@ const Sidebar = ({
   // ***************
   const { id: boardId } = useParams();
   const navigate = useNavigate();
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isAddBoardModalOpen, setIsAddBoardModalOpen] = useState(false);
 
   const { data, isLoading, error } = useGetAllBoards();
   const queryClient = useQueryClient();
@@ -44,12 +44,13 @@ const Sidebar = ({
     }
   }, [cachedBoards, boardId, navigate]);
 
-  const openModal = () => {
-    setIsModalOpen(true);
+  // * MODAL HANDLERS
+  const onOpenAddBoardModal = () => {
+    setIsAddBoardModalOpen(true);
   };
 
-  const closeModal = () => {
-    setIsModalOpen(false);
+  const onCloseAddBoardModal = () => {
+    setIsAddBoardModalOpen(false);
   };
 
   // * UNAUTHORIZE ERROR
@@ -68,9 +69,13 @@ const Sidebar = ({
       `}
     >
       {/* MODAL */}
-      {isModalOpen && (
-        <AddBoardModal isOpen={isModalOpen} onClose={closeModal} />
+      {isAddBoardModalOpen && (
+        <AddBoardModal
+          isOpen={isAddBoardModalOpen}
+          onClose={onCloseAddBoardModal}
+        />
       )}
+
       <div>
         <div className="mb-10 ml-6">
           {isDarkMode ? (
@@ -93,7 +98,7 @@ const Sidebar = ({
                   {board.name}
                 </Board>
               ))}
-              <Board onClick={openModal} type="button">
+              <Board onClick={onOpenAddBoardModal} type="button">
                 <MdOutlineSpaceDashboard className="text-2xl text-MAIN_PURPLE" />{" "}
                 <span className="text-base font-bold text-MAIN_PURPLE">
                   + Create New Board

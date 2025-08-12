@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type { ColumnResponseType } from "../../types/ColumnTypes";
 import { SlOptionsVertical } from "react-icons/sl";
 import Task from "../Tasks/Task";
