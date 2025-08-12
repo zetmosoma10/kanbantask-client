@@ -104,7 +104,7 @@ const Navbar = () => {
           </h1>
           <button
             onClick={onOpenMobileNav}
-            className="md:hidden focus:bg-MAIN_PURPLE p-1 rounded-md group focus:outline-none"
+            className="md:hidden p-1 rounded-lg hover:bg-MAIN_PURPLE hover:bg-opacity-50 focus:outline-none focus:bg-MAIN_PURPLE group"
           >
             <FaChevronDown className="h-5 w-5 text-MAIN_PURPLE group-focus:text-WHITE" />
           </button>

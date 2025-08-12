@@ -66,9 +66,9 @@ const ViewTaskModal = ({
           <div className="relative">
             <button
               onClick={onOpenPopup}
-              className="text-MEDIUM_GREY hover:text-MAIN_PURPLE focus:outline-none focus:text-MAIN_PURPLE"
+              className="p-1 rounded-lg hover:bg-MAIN_PURPLE hover:bg-opacity-50 focus:outline-none focus:bg-MAIN_PURPLE group group"
             >
-              <SlOptionsVertical />
+              <SlOptionsVertical className="text-MAIN_PURPLE group-hover:text-WHITE" />
             </button>
 
             {/* POPUP MODAL */}
@@ -98,9 +98,11 @@ const ViewTaskModal = ({
             )}
           </div>
         </div>
+
         <p className="mt-5 text-sm font-medium text-MEDIUM_GREY">
           {task.description}
         </p>
+
         <div className="my-5">
           <p className="text-xs font-semibold text-MEDIUM_GREY">
             Subtasks ({task.subtasks.filter((t) => t.isCompleted).length} of{" "}
@@ -118,7 +120,7 @@ const ViewTaskModal = ({
                   <ImCheckboxUnchecked className="w-4 h-4 text-BLACK dark:text-WHITE" />
                 )}
                 <span
-                  className={`text-xs font-semibold ${
+                  className={`text-xs font-medium ${
                     t.isCompleted
                       ? "line-through text-MEDIUM_GREY"
                       : "text-BLACK dark:text-WHITE"
@@ -135,7 +137,7 @@ const ViewTaskModal = ({
           <p className="text-xs font-semibold text-MEDIUM_GREY">
             Current Status
           </p>
-          <p className="px-3 py-2 mt-2 text-base font-medium bg-transparent border rounded-md text-BLACK dark:text-WHITE border-MAIN_PURPLE">
+          <p className="px-3 py-2 mt-2 text-sm font-medium bg-transparent border rounded-md text-BLACK dark:text-WHITE border-MAIN_PURPLE">
             {column?.name}
           </p>
         </div>
