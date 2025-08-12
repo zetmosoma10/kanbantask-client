@@ -12,7 +12,7 @@ type Props = {
 const Board = ({ children, id, onClick, type = "button" }: Props) => {
   if (type === "link") {
     return (
-      <NavLink to={`board/${id}`} end>
+      <NavLink onClick={onClick} to={`board/${id}`} end>
         {({ isActive }) => (
           <div
             className={`flex items-center space-x-3 hover:bg-MAIN_PURPLE dark:hover:text-MAIN_PURPLE dark:hover:bg-WHITE hover:bg-opacity-10 rounded-tr-full rounded-br-full pt-[14px] pb-[15px] pl-[24px] group focus:outline-none  ${
