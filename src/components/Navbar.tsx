@@ -12,6 +12,8 @@ import DeleteBoardModal from "./Boards/DeleteBoardModal";
 import EditBoardModal from "./Boards/EditBoardModal";
 import MobileNav from "./Modals/MobileNav";
 import type { MyJwtPayload } from "../types/jwtPayloadType";
+import axios from "axios";
+import useGetCurrentUser from "../hooks/useGetCurrentUser";
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -23,9 +25,21 @@ const Navbar = () => {
   const [jwtPayload, setJwtPayload] = useState<MyJwtPayload>();
   const setToken = useStore((s) => s.setToken);
   const token = useStore((s) => s.token);
-  const user = useStore((s) => s.user);
 
   const queryClient = useQueryClient();
+  const { data, error } = useGetCurrentUser();
+  const setUser = useStore((s) => s.setUser);
+  // * UPDATE GLOBAL STATE USER
+  setUser(data?.results);
+
+  // * UNAUTHORIZE ERROR
+  if (axios.isAxiosError(error)) {
+    if (error.response?.status === 401 || error.response?.status === 404) {
+      localStorage.removeItem("kanban_token");
+      queryClient.clear();
+      navigate("/login", { replace: true });
+    }
+  }
 
   // * MODAL HANDLERS
   const onOpenDeleteModal = () => {
@@ -116,10 +130,10 @@ const Navbar = () => {
               onClick={onOpenProfilePopup}
               className="flex items-center cursor-pointer md:space-x-1 focus:outline-none"
             >
-              {user?.imageUrl ? (
+              {data?.results?.imageUrl ? (
                 <img
                   className="object-cover rounded-full w-7 h-7"
-                  src={user?.imageUrl}
+                  src={data?.results?.imageUrl}
                   alt="avatar"
                 />
               ) : (
