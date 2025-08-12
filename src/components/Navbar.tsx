@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { SlOptionsVertical } from "react-icons/sl";
 import { FaUserCircle, FaChevronDown } from "react-icons/fa";
+import { jwtDecode } from "jwt-decode";
 import logo from "../assets/logo-mobile.svg";
 import useStore from "../store/store";
 import Popups from "./popups/Popups";
@@ -10,6 +11,7 @@ import PopupBtn from "./popups/PopupBtn";
 import DeleteBoardModal from "./Boards/DeleteBoardModal";
 import EditBoardModal from "./Boards/EditBoardModal";
 import MobileNav from "./Modals/MobileNav";
+import type { MyJwtPayload } from "../types/jwtPayloadType";
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -18,6 +20,7 @@ const Navbar = () => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isEditBoardModalOpen, setIsEditBoardModalOpen] = useState(false);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const [jwtPayload, setJwtPayload] = useState<MyJwtPayload>();
   const setToken = useStore((s) => s.setToken);
   const token = useStore((s) => s.token);
   const user = useStore((s) => s.user);
@@ -61,11 +64,11 @@ const Navbar = () => {
   };
 
   // ****
-  const onOpenProfilePopus = () => {
+  const onOpenProfilePopup = () => {
     setIsProfilePopupOpen(true);
   };
 
-  const onCloseProfilePopus = () => {
+  const onCloseProfilePopup = () => {
     setIsProfilePopupOpen(false);
   };
   // * END OF POPUPS MODAL
@@ -77,6 +80,13 @@ const Navbar = () => {
     queryClient.clear();
     navigate("/login", { replace: true });
   };
+
+  useEffect(() => {
+    if (token) {
+      const payload = jwtDecode<MyJwtPayload>(token);
+      setJwtPayload(payload);
+    }
+  }, [token]);
 
   return (
     <header className="bg-WHITE dark:bg-DARK_GREY">
@@ -103,7 +113,7 @@ const Navbar = () => {
         <div className="flex items-center space-x-4">
           <div className="relative">
             <button
-              onClick={onOpenProfilePopus}
+              onClick={onOpenProfilePopup}
               className="flex items-center cursor-pointer md:space-x-1 focus:outline-none"
             >
               {user?.imageUrl ? (
@@ -116,14 +126,14 @@ const Navbar = () => {
                 <FaUserCircle className="w-7 h-7 text-MEDIUM_GREY" />
               )}
               <p className="hidden text-sm font-semibold md:block text-BLACK dark:text-WHITE">
-                {user?.firstName} {user?.lastName}
+                {jwtPayload?.firstName} {jwtPayload?.lastName}
               </p>
             </button>
 
             {/* PROFILE POPUP */}
             {isProfilePopupOpen && (
               <div className="absolute z-20 right-0 top-[30px]">
-                <Popups onClose={onCloseProfilePopus}>
+                <Popups onClose={onCloseProfilePopup}>
                   <PopupBtn
                     className="text-MEDIUM_GREY"
                     onClick={() => navigate("/profile")}
