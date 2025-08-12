@@ -8,6 +8,7 @@ import ColumnGrid from "./components/columns/ColumnGrid";
 import ProtectRoute from "./components/ProtectRoute";
 import Profile from "./pages/Profile";
 import NotFoundPage from "./pages/NotFoundPage";
+import RedirectIfAuthenticated from "./components/RedirectIfAuthenticated";
 
 const router = createBrowserRouter([
   {
@@ -35,20 +36,25 @@ const router = createBrowserRouter([
     ],
   },
   {
-    path: "/login",
-    element: <Login />,
-  },
-  {
-    path: "/register",
-    element: <Register />,
-  },
-  {
-    path: "/forgot-password",
-    element: <ForgotPassword />,
-  },
-  {
-    path: "/reset-password",
-    element: <ResetPassword />,
+    element: <RedirectIfAuthenticated />,
+    children: [
+      {
+        path: "/login",
+        element: <Login />,
+      },
+      {
+        path: "/register",
+        element: <Register />,
+      },
+      {
+        path: "/forgot-password",
+        element: <ForgotPassword />,
+      },
+      {
+        path: "/reset-password",
+        element: <ResetPassword />,
+      },
+    ],
   },
   {
     path: "*",
