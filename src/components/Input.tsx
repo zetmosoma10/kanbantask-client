@@ -1,4 +1,6 @@
+import { useState } from "react";
 import type { UseFormRegisterReturn } from "react-hook-form";
+import { MdVisibility, MdVisibilityOff } from "react-icons/md";
 
 type Props = {
   id?: string;
@@ -19,6 +21,14 @@ const Input = ({
   placeholder,
   inputType = "input",
 }: Props) => {
+  const [showPassword, setShowPassword] = useState(false);
+
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword);
+  };
+
+  const typeOfTextInput = type === "password" && showPassword ? "text" : type;
+
   return (
     <div className="w-full">
       <div>
@@ -31,13 +41,27 @@ const Input = ({
           </label>
         )}
         {inputType === "input" ? (
-          <input
-            id={id}
-            type={type}
-            {...register}
-            placeholder={placeholder}
-            className={`input ${error && "border-RED focus:border-RED"}`}
-          />
+          <div className="relative">
+            <input
+              id={id}
+              type={typeOfTextInput}
+              {...register}
+              placeholder={placeholder}
+              className={`input ${error && "border-RED focus:border-RED"}`}
+            />
+            {type === "password" && (
+              <div
+                onClick={togglePasswordVisibility}
+                className="absolute cursor-pointer right-3 top-2  text-MEDIUM_GREY"
+              >
+                {showPassword ? (
+                  <MdVisibilityOff size={24} />
+                ) : (
+                  <MdVisibility size={24} />
+                )}
+              </div>
+            )}
+          </div>
         ) : (
           <textarea
             id={id}
