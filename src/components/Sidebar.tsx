@@ -96,11 +96,13 @@ const Sidebar = ({
               All Boards ({data?.count})
             </h4>
             <div className="mt-5">
-              {data?.results.map((board) => (
-                <Board type="link" id={board._id} key={board._id}>
-                  {board.name}
-                </Board>
-              ))}
+              <AnimatePresence>
+                {data?.results.map((board) => (
+                  <Board type="link" id={board._id} key={board._id}>
+                    {board.name}
+                  </Board>
+                ))}
+              </AnimatePresence>
               <Board onClick={onOpenAddBoardModal} type="button">
                 <MdOutlineSpaceDashboard className="text-2xl text-MAIN_PURPLE" />{" "}
                 <span className="text-base font-bold text-MAIN_PURPLE">

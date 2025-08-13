@@ -41,7 +41,7 @@ const Board = ({ children, id, onClick, type = "button" }: Props) => {
     return (
       <button
         onClick={onClick}
-        className="flex items-center space-x-3 pt-[14px] pb-[15px] pl-[24px]"
+        className="flex items-center space-x-3 pt-[14px] pb-[15px] pl-[24px] active:scale-95"
       >
         {children}
       </button>

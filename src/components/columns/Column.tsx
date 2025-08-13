@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { AnimatePresence } from "motion/react";
 import type { ColumnResponseType } from "../../types/ColumnTypes";
 import { SlOptionsVertical } from "react-icons/sl";
 import { RiDeleteBinLine, RiStickyNoteAddLine } from "react-icons/ri";
@@ -94,29 +95,31 @@ const Column = ({
       </header>
 
       <div className="mt-6 space-y-4 ">
-        {column.tasks.length > 0 ? (
-          column.tasks?.map((task) => (
-            <Task
-              onClick={() => {
-                onSelectedTask(task._id);
-                onOpenViewTaskModal();
-              }}
-              key={task._id}
-            >
-              <h3 className="text-base font-bold text-BLACK dark:text-WHITE">
-                {task.title}
-              </h3>
-              <span className="text-xs font-bold text-MEDIUM_GREY ">
-                {task.subtasks.filter((s) => s.isCompleted).length} of{" "}
-                {task.subtasks.length} subtasks
-              </span>
-            </Task>
-          ))
-        ) : (
-          <p className="text-sm font-medium text-center text-BLACK dark:text-WHITE">
-            Empty column
-          </p>
-        )}
+        <AnimatePresence>
+          {column.tasks.length > 0 ? (
+            column.tasks?.map((task) => (
+              <Task
+                onClick={() => {
+                  onSelectedTask(task._id);
+                  onOpenViewTaskModal();
+                }}
+                key={task._id}
+              >
+                <h3 className="text-base font-bold text-BLACK dark:text-WHITE">
+                  {task.title}
+                </h3>
+                <span className="text-xs font-bold text-MEDIUM_GREY ">
+                  {task.subtasks.filter((s) => s.isCompleted).length} of{" "}
+                  {task.subtasks.length} subtasks
+                </span>
+              </Task>
+            ))
+          ) : (
+            <p className="text-sm font-medium text-center text-BLACK dark:text-WHITE">
+              Empty column
+            </p>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );

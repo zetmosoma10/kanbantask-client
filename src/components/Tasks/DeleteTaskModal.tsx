@@ -31,7 +31,7 @@ const DeleteTaskModal = ({
   const task = column?.tasks.find((t) => t._id === selectedTaskId);
 
   const shortTitle = task?.title.slice(0, 12);
-  const ellipses = task!.title.length > 12 ? "..." : "";
+  const ellipses = task && task.title.length > 12 ? "..." : "";
 
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
