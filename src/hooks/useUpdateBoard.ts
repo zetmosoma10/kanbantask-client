@@ -3,6 +3,7 @@ import { updateBoard } from "../service/board";
 import { toast } from "react-toastify";
 import type { Response } from "../types/response";
 import type { BoardResponseType } from "../types/boardType";
+import axios from "axios";
 
 type Payload = {
   id?: string;
@@ -23,7 +24,7 @@ const useUpdateBoard = () => {
         Response<BoardResponseType[]>
       >(["boards"]);
 
-      if (prevBoards) {
+      if (prevBoards && prevBoards.count !== 0) {
         queryClient.setQueryData<Response<BoardResponseType[]>>(["boards"], {
           ...prevBoards,
           results: prevBoards.results.map((b) =>
@@ -39,9 +40,17 @@ const useUpdateBoard = () => {
     onSuccess: () => toast.success("Board updated successfully"),
 
     // * ERROR HANDLING
-    onError: (_error, _reqPayload, context) => {
+    onError: (error, _reqPayload, context) => {
       if (context?.prevBoards) {
         queryClient.setQueryData(["boards"], context.prevBoards);
+      }
+
+      if (axios.isAxiosError(error)) {
+        if (error.response?.status === 404) {
+          toast.error("Board not found");
+        } else if (error.response?.status === 400) {
+          toast.error("Invalid board id or path provided");
+        }
       }
     },
 

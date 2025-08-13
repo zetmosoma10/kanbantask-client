@@ -19,7 +19,7 @@ const useDeleteBoard = () => {
         Response<BoardResponseType[]>
       >(["boards"]);
 
-      if (prevBoards) {
+      if (prevBoards && prevBoards.count !== 0) {
         queryClient.setQueryData<Response<BoardResponseType[]>>(["boards"], {
           ...prevBoards,
           count: prevBoards.count! - 1,

@@ -38,6 +38,8 @@ const Sidebar = ({ isSidebarOpen, onCloseSidebar }: Props) => {
   useEffect(() => {
     if (cachedBoards && cachedBoards.results.length > 0 && !boardId) {
       navigate(`/board/${cachedBoards.results[0]._id}`, { replace: true });
+    } else if (cachedBoards && cachedBoards.results.length === 0) {
+      navigate("/");
     }
   }, [cachedBoards, boardId, navigate]);
 

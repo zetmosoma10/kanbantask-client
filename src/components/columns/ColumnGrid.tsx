@@ -4,6 +4,8 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import { AnimatePresence } from "motion/react";
 import { useQueryClient } from "@tanstack/react-query";
+import type { Response } from "../../types/response";
+import type { BoardResponseType } from "../../types/boardType";
 import Column from "./Column";
 import AddColumn from "./AddColumn";
 import AddColumnModal from "./AddColumnModal";
@@ -29,6 +31,11 @@ const ColumnGrid = () => {
   const [isDeleteColumnModalOpen, setIsDeleteColumnModalOpen] = useState(false);
   const [isDeleteTaskModalOpen, setIsDeleteTaskModalOpen] = useState(false);
   const [isEditTaskModalOpen, setIsEditTaskModalOpen] = useState(false);
+
+  // * BOARD DATA IN CACHE
+  const boards = queryClient.getQueryData<Response<BoardResponseType[]>>([
+    "boards",
+  ]);
 
   // * REDIRECT USER IN ERROR
   if (axios.isAxiosError(error)) {
@@ -108,23 +115,25 @@ const ColumnGrid = () => {
 
   return (
     <>
-      <Swiper modules={[Navigation]} spaceBetween={12} slidesPerView="auto">
-        {data?.results.map((column) => (
-          <SwiperSlide className="!w-auto" key={column._id}>
-            <Column
-              column={column}
-              onSelectedColumn={onSelectedColumn}
-              onSelectedTask={onSelectedTask}
-              onOpenViewTaskModal={onOpenViewTaskModal}
-              onOpenDeleteColumnModal={onOpenDeleteColumnModal}
-              onOpenAddTaskModal={onOpenAddTaskModal}
-            />
+      {boards?.count !== 0 && (
+        <Swiper modules={[Navigation]} spaceBetween={12} slidesPerView="auto">
+          {data?.results.map((column) => (
+            <SwiperSlide className="!w-auto" key={column._id}>
+              <Column
+                column={column}
+                onSelectedColumn={onSelectedColumn}
+                onSelectedTask={onSelectedTask}
+                onOpenViewTaskModal={onOpenViewTaskModal}
+                onOpenDeleteColumnModal={onOpenDeleteColumnModal}
+                onOpenAddTaskModal={onOpenAddTaskModal}
+              />
+            </SwiperSlide>
+          ))}
+          <SwiperSlide className="!w-auto">
+            <AddColumn onOpenModal={onOpenAddColumnModal} />
           </SwiperSlide>
-        ))}
-        <SwiperSlide className="!w-auto">
-          <AddColumn onOpenModal={onOpenAddColumnModal} />
-        </SwiperSlide>
-      </Swiper>
+        </Swiper>
+      )}
 
       {/* ADD TASK MODAL  */}
       <AnimatePresence>

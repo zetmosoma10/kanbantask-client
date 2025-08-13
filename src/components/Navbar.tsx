@@ -22,6 +22,8 @@ import EditBoardModal from "./Boards/EditBoardModal";
 import MobileNav from "./Modals/MobileNav";
 import axios from "axios";
 import useGetCurrentUser from "../hooks/useGetCurrentUser";
+import type { Response } from "../types/response";
+import type { BoardResponseType } from "../types/boardType";
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -40,6 +42,11 @@ const Navbar = () => {
   // * UPDATE GLOBAL STATE USER
   setUser(data?.results);
 
+  // * BOARDS DATA IN CACHE
+  const boards = queryClient.getQueryData<Response<BoardResponseType[]>>([
+    "boards",
+  ]);
+
   // * UNAUTHORIZE ERROR
   if (axios.isAxiosError(error)) {
     if (error.response?.status === 401 || error.response?.status === 404) {
@@ -57,6 +64,8 @@ const Navbar = () => {
       });
     }
 
+    if (boards?.count === 0) return;
+
     setIsDeleteModalOpen(true);
   };
 
@@ -72,6 +81,8 @@ const Navbar = () => {
       });
     }
 
+    if (boards?.count === 0) return;
+
     setIsEditBoardModalOpen(true);
   };
 
@@ -79,6 +90,7 @@ const Navbar = () => {
     setIsEditBoardModalOpen(false);
   };
 
+  // ****
   const onOpenMobileNav = () => {
     setIsMobileNavOpen(true);
   };
