@@ -5,11 +5,11 @@ import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
 import "react-toastify/dist/ReactToastify.css";
 import useStore from "../store/store";
+import { motion, AnimatePresence } from "motion/react";
 
 const Layout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const isDarkMode = useStore((s) => s.isDarkMode);
-  const token = useStore((s) => s.token);
 
   const onCloseSidebar = () => {
     setIsSidebarOpen(false);
@@ -27,14 +27,22 @@ const Layout = () => {
 
   return (
     <div className="flex min-h-screen bg-BG_LIGHT dark:bg-BG_DARK">
-      {isSidebarOpen && (
-        <div className="hidden min-h-screen md:block bg-WHITE dark:bg-DARK_GREY">
-          <Sidebar
-            onCloseSidebar={onCloseSidebar}
-            isSidebarOpen={isSidebarOpen}
-          />
-        </div>
-      )}
+      <AnimatePresence>
+        {isSidebarOpen && (
+          <motion.div
+            initial={{ width: 0 }}
+            animate={{ width: 300 }}
+            exit={{ width: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="hidden min-h-screen md:block bg-WHITE dark:bg-DARK_GREY"
+          >
+            <Sidebar
+              onCloseSidebar={onCloseSidebar}
+              isSidebarOpen={isSidebarOpen}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <div className="grid w-full">
         <Navbar />
