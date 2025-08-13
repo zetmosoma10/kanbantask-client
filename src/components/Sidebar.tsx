@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
+import { AnimatePresence } from "motion/react";
 import type { Response } from "../types/response";
 import type { BoardResponseType } from "../types/boardType";
 import { MdOutlineSpaceDashboard } from "react-icons/md";
@@ -69,12 +70,14 @@ const Sidebar = ({
       `}
     >
       {/* MODAL */}
-      {isAddBoardModalOpen && (
-        <AddBoardModal
-          isOpen={isAddBoardModalOpen}
-          onClose={onCloseAddBoardModal}
-        />
-      )}
+      <AnimatePresence>
+        {isAddBoardModalOpen && (
+          <AddBoardModal
+            isOpen={isAddBoardModalOpen}
+            onClose={onCloseAddBoardModal}
+          />
+        )}
+      </AnimatePresence>
 
       <div>
         <div className="mb-10 ml-6">

@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { SlOptionsVertical } from "react-icons/sl";
 import { FaUserCircle, FaChevronDown } from "react-icons/fa";
+import { jwtDecode } from "jwt-decode";
+import { AnimatePresence } from "motion/react";
 import {
   RiDeleteBinLine,
   RiEdit2Line,
@@ -10,7 +12,6 @@ import {
   RiLogoutBoxLine,
   RiLoginBoxLine,
 } from "react-icons/ri";
-import { jwtDecode } from "jwt-decode";
 import type { MyJwtPayload } from "../types/jwtPayloadType";
 import logo from "../assets/logo-mobile.svg";
 import useStore from "../store/store";
@@ -111,12 +112,16 @@ const Navbar = () => {
 
   return (
     <header className="bg-WHITE dark:bg-DARK_GREY">
-      {isDeleteModalOpen && (
-        <DeleteBoardModal
-          isOpen={isDeleteModalOpen}
-          closeModal={onCloseDeleteModal}
-        />
-      )}
+      <AnimatePresence>
+        {isDeleteModalOpen && (
+          <DeleteBoardModal
+            key="modal"
+            isOpen={isDeleteModalOpen}
+            closeModal={onCloseDeleteModal}
+          />
+        )}
+      </AnimatePresence>
+
       <nav className="flex items-center justify-between px-4 py-5  h-[100%]">
         <div className="flex items-center space-x-2 md:space-x-0">
           <img className="md:hidden" src={logo} />
@@ -152,33 +157,35 @@ const Navbar = () => {
             </button>
 
             {/* PROFILE POPUP */}
-            {isProfilePopupOpen && (
-              <div className="absolute z-20 right-0 top-[30px]">
-                <Popups onClose={onCloseProfilePopup}>
-                  <PopupBtn
-                    className="text-MEDIUM_GREY"
-                    onClick={() => navigate("/profile")}
-                  >
-                    <RiProfileLine />
-                    <span>Profile</span>
-                  </PopupBtn>
-                  {token ? (
-                    <PopupBtn className="text-RED" onClick={logout}>
-                      <RiLogoutBoxLine />
-                      <span>Logout</span>
-                    </PopupBtn>
-                  ) : (
+            <AnimatePresence>
+              {isProfilePopupOpen && (
+                <div className="absolute z-20 right-0 top-[30px]">
+                  <Popups onClose={onCloseProfilePopup}>
                     <PopupBtn
-                      className="flex items-center space-x-2 text-MAIN_PURPLE"
-                      onClick={() => navigate("/login")}
+                      className="text-MEDIUM_GREY"
+                      onClick={() => navigate("/profile")}
                     >
-                      <RiLoginBoxLine />
-                      <span>Login</span>
+                      <RiProfileLine />
+                      <span>Profile</span>
                     </PopupBtn>
-                  )}
-                </Popups>
-              </div>
-            )}
+                    {token ? (
+                      <PopupBtn className="text-RED" onClick={logout}>
+                        <RiLogoutBoxLine />
+                        <span>Logout</span>
+                      </PopupBtn>
+                    ) : (
+                      <PopupBtn
+                        className="flex items-center space-x-2 text-MAIN_PURPLE"
+                        onClick={() => navigate("/login")}
+                      >
+                        <RiLoginBoxLine />
+                        <span>Login</span>
+                      </PopupBtn>
+                    )}
+                  </Popups>
+                </div>
+              )}
+            </AnimatePresence>
           </div>
 
           <div className="relative">
@@ -190,44 +197,53 @@ const Navbar = () => {
             </button>
 
             {/* POPUP MODAL */}
-            {isBoardPopupOpen && (
-              <div className="absolute z-20 right-0 top-[30px]">
-                <Popups onClose={onCloseBoardPopup}>
-                  <PopupBtn
-                    className="text-MEDIUM_GREY"
-                    onClick={onOpenEditBoardModal}
-                  >
-                    <RiEdit2Line />
-                    <span>Edit Board</span>
-                  </PopupBtn>
-                  <PopupBtn className=" text-RED " onClick={onOpenDeleteModal}>
-                    <RiDeleteBinLine />
-                    <span>Delete Board</span>
-                  </PopupBtn>
-                </Popups>
-              </div>
-            )}
+            <AnimatePresence>
+              {isBoardPopupOpen && (
+                <div className="absolute z-20 right-0 top-[30px]">
+                  <Popups onClose={onCloseBoardPopup}>
+                    <PopupBtn
+                      className="text-MEDIUM_GREY"
+                      onClick={onOpenEditBoardModal}
+                    >
+                      <RiEdit2Line />
+                      <span>Edit Board</span>
+                    </PopupBtn>
+                    <PopupBtn
+                      className=" text-RED "
+                      onClick={onOpenDeleteModal}
+                    >
+                      <RiDeleteBinLine />
+                      <span>Delete Board</span>
+                    </PopupBtn>
+                  </Popups>
+                </div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
       </nav>
 
       {/* EDIT BOARD MODAL */}
-      {isEditBoardModalOpen && (
-        <EditBoardModal
-          isOpen={isEditBoardModalOpen}
-          onClose={onCloseEditBoardModal}
-        />
-      )}
+      <AnimatePresence>
+        {isEditBoardModalOpen && (
+          <EditBoardModal
+            isOpen={isEditBoardModalOpen}
+            onClose={onCloseEditBoardModal}
+          />
+        )}
+      </AnimatePresence>
 
       {/* MOBILE NAV MODAL */}
-      {isMobileNavOpen && (
-        <MobileNav
-          isOpen={isMobileNavOpen}
-          onClose={onCloseMobileNav}
-          toggleTheme={() => console.log("")}
-          isDarkMode={true}
-        />
-      )}
+      <AnimatePresence>
+        {isMobileNavOpen && (
+          <MobileNav
+            isOpen={isMobileNavOpen}
+            onClose={onCloseMobileNav}
+            toggleTheme={() => console.log("")}
+            isDarkMode={true}
+          />
+        )}
+      </AnimatePresence>
     </header>
   );
 };

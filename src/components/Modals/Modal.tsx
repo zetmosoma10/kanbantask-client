@@ -1,5 +1,12 @@
+import { motion } from "motion/react";
 import { useEffect, type MouseEvent } from "react";
 
+// Animation Variants
+const modalVariants = {
+  hidden: { opacity: 0, scale: 0.8 },
+  visible: { opacity: 1, scale: 1 },
+  exit: { opacity: 0, scale: 0.8 },
+};
 interface Props {
   isOpen: boolean;
   className?: string;
@@ -30,12 +37,16 @@ const Modal = ({ isOpen, onClose, children, className }: Props) => {
       onClick={handleOverlayClick}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4"
     >
-      <div
+      <motion.div
+        variants={modalVariants}
+        initial="hidden"
+        animate="visible"
+        exit="exit"
         className={`bg-white dark:bg-DARK_GREY rounded-lg shadow-lg max-w-md w-full p-6 relative animate-fadeIn ${className}`}
       >
         {/* Modal Content */}
         <div>{children}</div>
-      </div>
+      </motion.div>
     </div>
   );
 };

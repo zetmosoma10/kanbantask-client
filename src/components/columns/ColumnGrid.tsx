@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
+import { AnimatePresence } from "motion/react";
+import { useQueryClient } from "@tanstack/react-query";
 import Column from "./Column";
 import AddColumn from "./AddColumn";
 import AddColumnModal from "./AddColumnModal";
@@ -12,7 +14,6 @@ import ViewTaskModal from "../Tasks/ViewTaskModal";
 import DeleteTaskModal from "../Tasks/DeleteTaskModal";
 import EditTaskModal from "../Tasks/EditTaskModal";
 import axios from "axios";
-import { useQueryClient } from "@tanstack/react-query";
 import LoadingSkeleton from "../LoadingSkeleton";
 
 const ColumnGrid = () => {
@@ -126,62 +127,74 @@ const ColumnGrid = () => {
       </Swiper>
 
       {/* ADD TASK MODAL  */}
-      {isAddTaskModalOpen && (
-        <AddTaskModal
-          selectedColumn={selectedColumnId}
-          isOpen={isAddTaskModalOpen}
-          onClose={onCloseAddTaskModal}
-        />
-      )}
+      <AnimatePresence>
+        {isAddTaskModalOpen && (
+          <AddTaskModal
+            selectedColumn={selectedColumnId}
+            isOpen={isAddTaskModalOpen}
+            onClose={onCloseAddTaskModal}
+          />
+        )}
+      </AnimatePresence>
 
       {/* ADD VIEW TASK MODAL*/}
-      {isViewTaskModalOpen && (
-        <ViewTaskModal
-          isOpen={isViewTaskModalOpen}
-          onClose={onCloseViewTaskModal}
-          selectedColumn={selectedColumnId}
-          selectedTaskId={selectedTaskId}
-          onOpenEditTaskModal={onOpenEditTaskModal}
-          onOpenDeleteTaskModal={onOpenDeleteTaskModal}
-        />
-      )}
+      <AnimatePresence>
+        {isViewTaskModalOpen && (
+          <ViewTaskModal
+            isOpen={isViewTaskModalOpen}
+            onClose={onCloseViewTaskModal}
+            selectedColumn={selectedColumnId}
+            selectedTaskId={selectedTaskId}
+            onOpenEditTaskModal={onOpenEditTaskModal}
+            onOpenDeleteTaskModal={onOpenDeleteTaskModal}
+          />
+        )}
+      </AnimatePresence>
 
       {/* ADD COLUMN MODAL  */}
-      {isAddColumnModelOpen && (
-        <AddColumnModal
-          isOpen={isAddColumnModelOpen}
-          onClose={onCloseAddColumnModal}
-        />
-      )}
+      <AnimatePresence>
+        {isAddColumnModelOpen && (
+          <AddColumnModal
+            isOpen={isAddColumnModelOpen}
+            onClose={onCloseAddColumnModal}
+          />
+        )}
+      </AnimatePresence>
 
       {/* DELETE COLUMN MODAL */}
-      {isDeleteColumnModalOpen && (
-        <DeleteColumnModal
-          selectedColumn={selectedColumnId}
-          isOpen={isDeleteColumnModalOpen}
-          onClose={onCloseDeleteColumnModal}
-        />
-      )}
+      <AnimatePresence>
+        {isDeleteColumnModalOpen && (
+          <DeleteColumnModal
+            selectedColumn={selectedColumnId}
+            isOpen={isDeleteColumnModalOpen}
+            onClose={onCloseDeleteColumnModal}
+          />
+        )}
+      </AnimatePresence>
 
       {/* DELETE TASK MODAL */}
-      {isDeleteTaskModalOpen && (
-        <DeleteTaskModal
-          selectedTaskId={selectedTaskId}
-          selectedColumnId={selectedColumnId}
-          isOpen={isDeleteTaskModalOpen}
-          onClose={onCloseDeleteTaskModal}
-        />
-      )}
+      <AnimatePresence>
+        {isDeleteTaskModalOpen && (
+          <DeleteTaskModal
+            selectedTaskId={selectedTaskId}
+            selectedColumnId={selectedColumnId}
+            isOpen={isDeleteTaskModalOpen}
+            onClose={onCloseDeleteTaskModal}
+          />
+        )}
+      </AnimatePresence>
 
       {/* EDIT TASK MODAL*/}
-      {isEditTaskModalOpen && (
-        <EditTaskModal
-          selectedTaskId={selectedTaskId}
-          selectedColumnId={selectedColumnId}
-          isOpen={isEditTaskModalOpen}
-          onClose={onCloseEditTaskModal}
-        />
-      )}
+      <AnimatePresence>
+        {isEditTaskModalOpen && (
+          <EditTaskModal
+            selectedTaskId={selectedTaskId}
+            selectedColumnId={selectedColumnId}
+            isOpen={isEditTaskModalOpen}
+            onClose={onCloseEditTaskModal}
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 };
