@@ -4,6 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { SlOptionsVertical } from "react-icons/sl";
 import { IoIosCheckbox } from "react-icons/io";
 import { ImCheckboxUnchecked } from "react-icons/im";
+import { RiDeleteBinLine, RiEdit2Line } from "react-icons/ri";
 import type { Response } from "../../types/response";
 import type { ColumnResponseType } from "../../types/ColumnTypes";
 import Modal from "../Modals/Modal";
@@ -66,9 +67,9 @@ const ViewTaskModal = ({
           <div className="relative">
             <button
               onClick={onOpenPopup}
-              className="p-1 rounded-lg hover:bg-MAIN_PURPLE hover:bg-opacity-50 focus:outline-none focus:bg-MAIN_PURPLE group group"
+              className="p-1 rounded-lg hover:bg-MAIN_PURPLE hover:bg-opacity-50 focus:outline-none focus:bg-MAIN_PURPLE group"
             >
-              <SlOptionsVertical className="text-MAIN_PURPLE group-hover:text-WHITE" />
+              <SlOptionsVertical className=" text-MEDIUM_GREY group-hover:text-WHITE group-focus:text-WHITE" />
             </button>
 
             {/* POPUP MODAL */}
@@ -82,7 +83,8 @@ const ViewTaskModal = ({
                       onOpenEditTaskModal();
                     }}
                   >
-                    Edit Task
+                    <RiEdit2Line />
+                    <span>Edit Task</span>
                   </PopupBtn>
                   <PopupBtn
                     className="text-RED"
@@ -91,7 +93,8 @@ const ViewTaskModal = ({
                       onOpenDeleteTaskModal();
                     }}
                   >
-                    Delete Task
+                    <RiDeleteBinLine />
+                    <span>Delete Task</span>
                   </PopupBtn>
                 </Popups>
               </div>

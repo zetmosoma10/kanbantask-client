@@ -3,7 +3,15 @@ import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { SlOptionsVertical } from "react-icons/sl";
 import { FaUserCircle, FaChevronDown } from "react-icons/fa";
+import {
+  RiDeleteBinLine,
+  RiEdit2Line,
+  RiProfileLine,
+  RiLogoutBoxLine,
+  RiLoginBoxLine,
+} from "react-icons/ri";
 import { jwtDecode } from "jwt-decode";
+import type { MyJwtPayload } from "../types/jwtPayloadType";
 import logo from "../assets/logo-mobile.svg";
 import useStore from "../store/store";
 import Popups from "./popups/Popups";
@@ -11,7 +19,6 @@ import PopupBtn from "./popups/PopupBtn";
 import DeleteBoardModal from "./Boards/DeleteBoardModal";
 import EditBoardModal from "./Boards/EditBoardModal";
 import MobileNav from "./Modals/MobileNav";
-import type { MyJwtPayload } from "../types/jwtPayloadType";
 import axios from "axios";
 import useGetCurrentUser from "../hooks/useGetCurrentUser";
 
@@ -152,18 +159,21 @@ const Navbar = () => {
                     className="text-MEDIUM_GREY"
                     onClick={() => navigate("/profile")}
                   >
-                    Profile
+                    <RiProfileLine />
+                    <span>Profile</span>
                   </PopupBtn>
                   {token ? (
                     <PopupBtn className="text-RED" onClick={logout}>
-                      Logout
+                      <RiLogoutBoxLine />
+                      <span>Logout</span>
                     </PopupBtn>
                   ) : (
                     <PopupBtn
-                      className="text-MAIN_PURPLE"
+                      className="flex items-center space-x-2 text-MAIN_PURPLE"
                       onClick={() => navigate("/login")}
                     >
-                      Login
+                      <RiLoginBoxLine />
+                      <span>Login</span>
                     </PopupBtn>
                   )}
                 </Popups>
@@ -187,10 +197,12 @@ const Navbar = () => {
                     className="text-MEDIUM_GREY"
                     onClick={onOpenEditBoardModal}
                   >
-                    Edit Board
+                    <RiEdit2Line />
+                    <span>Edit Board</span>
                   </PopupBtn>
-                  <PopupBtn className="text-RED" onClick={onOpenDeleteModal}>
-                    Delete Board
+                  <PopupBtn className=" text-RED " onClick={onOpenDeleteModal}>
+                    <RiDeleteBinLine />
+                    <span>Delete Board</span>
                   </PopupBtn>
                 </Popups>
               </div>

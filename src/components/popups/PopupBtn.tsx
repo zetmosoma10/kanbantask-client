@@ -10,7 +10,7 @@ const PopupBtn = ({ children, className, onClick }: Props) => {
   return (
     <button
       onClick={onClick}
-      className={`font-medium text-sm hover:font-semibold focus:outline-none focus:font-semibold ${className}`}
+      className={`flex items-center space-x-2 font-medium text-sm  w-full text-start p-2 rounded-md hover:bg-LINE_LIGHT dark:hover:bg-LINE_GREY dark:hover:bg-opacity-50  focus:outline-none focus:font-semibold ${className}`}
     >
       {children}
     </button>

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { ColumnResponseType } from "../../types/ColumnTypes";
 import { SlOptionsVertical } from "react-icons/sl";
+import { RiDeleteBinLine, RiStickyNoteAddLine } from "react-icons/ri";
 import Task from "../Tasks/Task";
 import Popups from "../popups/Popups";
 import PopupBtn from "../popups/PopupBtn";
@@ -74,21 +75,17 @@ const Column = ({
               <Popups onClose={closePopup}>
                 <PopupBtn
                   className="text-MEDIUM_GREY"
-                  onClick={() => {
-                    // onSelectedColumn(column._id);
-                    onOpenAddTaskModal();
-                  }}
+                  onClick={() => onOpenAddTaskModal()}
                 >
-                  Add Task
+                  <RiStickyNoteAddLine />
+                  <span>Add Task</span>
                 </PopupBtn>
                 <PopupBtn
-                  className="text-RED"
-                  onClick={() => {
-                    // onSelectedColumn(column._id);
-                    onOpenDeleteColumnModal();
-                  }}
+                  className=" text-RED"
+                  onClick={() => onOpenDeleteColumnModal()}
                 >
-                  Delete Column
+                  <RiDeleteBinLine />
+                  <span>Delete Column</span>
                 </PopupBtn>
               </Popups>
             </div>

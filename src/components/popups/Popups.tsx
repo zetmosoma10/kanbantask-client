@@ -25,7 +25,7 @@ const Popups = ({ children, onClose }: Props) => {
   return (
     <div
       ref={modalRef}
-      className="flex flex-col items-start space-y-4 w-48 shadow-md  bg-BG_LIGHT dark:bg-BG_DARK rounded-lg p-4"
+      className="flex flex-col items-start space-y-2 w-48 shadow-md  bg-BG_LIGHT dark:bg-BG_DARK rounded-lg p-2"
     >
       {children}
     </div>
