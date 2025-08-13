@@ -1,12 +1,11 @@
 import { IoSunny } from "react-icons/io5";
 import { IoMoonSharp } from "react-icons/io5";
+import useStore from "../store/store";
 
-type Props = {
-  isDarkMode: boolean;
-  toggleTheme: () => void;
-};
+const ToggleTheme = () => {
+  const isDarkMode = useStore((s) => s.isDarkMode);
+  const toggleTheme = useStore((s) => s.toggleTheme);
 
-const ToggleTheme = ({ toggleTheme, isDarkMode }: Props) => {
   return (
     <div className="flex items-center justify-center py-4 rounded-md bg-BG_LIGHT dark:bg-BG_DARK">
       <div className="flex items-center space-x-5">

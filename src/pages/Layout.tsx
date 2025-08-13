@@ -4,17 +4,11 @@ import { BiSolidShow } from "react-icons/bi";
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
 import "react-toastify/dist/ReactToastify.css";
+import useStore from "../store/store";
 
 const Layout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
-  const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
-    const theme = localStorage.getItem("kanban_theme");
-    return theme ? JSON.parse(theme) : false;
-  });
-
-  const toggleTheme = () => {
-    setIsDarkMode(!isDarkMode);
-  };
+  const isDarkMode = useStore((s) => s.isDarkMode);
 
   const onCloseSidebar = () => {
     setIsSidebarOpen(false);
@@ -35,8 +29,6 @@ const Layout = () => {
       {isSidebarOpen && (
         <div className="hidden min-h-screen md:block bg-WHITE dark:bg-DARK_GREY">
           <Sidebar
-            isDarkMode={isDarkMode}
-            toggleTheme={toggleTheme}
             onCloseSidebar={onCloseSidebar}
             isSidebarOpen={isSidebarOpen}
           />

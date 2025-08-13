@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { MdOutlineSpaceDashboard } from "react-icons/md";
+import { AnimatePresence } from "motion/react";
 import { IoClose } from "react-icons/io5";
 import { useQueryClient } from "@tanstack/react-query";
 import type { BoardResponseType } from "../../types/boardType";
@@ -12,13 +13,14 @@ import AddBoardModal from "../Boards/AddBoardModal";
 
 type Props = {
   isOpen: boolean;
-  isDarkMode: boolean;
-  toggleTheme: () => void;
+  // isDarkMode: boolean;
+  // toggleTheme: () => void;
   onClose: () => void;
 };
 
-const MobileNav = ({ isOpen, onClose, isDarkMode, toggleTheme }: Props) => {
+const MobileNav = ({ isOpen, onClose }: Props) => {
   const [isAddBoardModalOpen, setIsAddBoardModalOpen] = useState(false);
+
   const { id: boardId } = useParams();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -72,15 +74,17 @@ const MobileNav = ({ isOpen, onClose, isDarkMode, toggleTheme }: Props) => {
             </span>
           </Board>
         </div>
-        <ToggleTheme isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
+        <ToggleTheme />
       </Modal>
 
-      {isAddBoardModalOpen && (
-        <AddBoardModal
-          isOpen={isAddBoardModalOpen}
-          onClose={onCloseAddBoardModal}
-        />
-      )}
+      <AnimatePresence>
+        {isAddBoardModalOpen && (
+          <AddBoardModal
+            isOpen={isAddBoardModalOpen}
+            onClose={onCloseAddBoardModal}
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 };

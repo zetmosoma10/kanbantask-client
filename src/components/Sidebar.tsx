@@ -14,23 +14,18 @@ import useGetAllBoards from "../hooks/useGetAllBoards";
 import AddBoardModal from "./Boards/AddBoardModal";
 import axios from "axios";
 import LoadingSpinner from "./LoadingSpinner";
+import useStore from "../store/store";
 
 type Props = {
   isSidebarOpen: boolean;
-  isDarkMode: boolean;
-  toggleTheme: () => void;
   onCloseSidebar: () => void;
 };
 
-const Sidebar = ({
-  isSidebarOpen,
-  onCloseSidebar,
-  toggleTheme,
-  isDarkMode,
-}: Props) => {
+const Sidebar = ({ isSidebarOpen, onCloseSidebar }: Props) => {
   // ***************
   const { id: boardId } = useParams();
   const navigate = useNavigate();
+  const isDarkMode = useStore((s) => s.isDarkMode);
   const [isAddBoardModalOpen, setIsAddBoardModalOpen] = useState(false);
 
   const { data, isLoading, error } = useGetAllBoards();
@@ -115,9 +110,7 @@ const Sidebar = ({
       </div>
 
       <div className="mt-5 ml-6">
-        {isSidebarOpen && (
-          <ToggleTheme isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
-        )}
+        {isSidebarOpen && <ToggleTheme />}
         <div>
           <Board onClick={onCloseSidebar} type="button">
             <BiSolidHide className="text-2xl text-MEDIUM_GREY" />
