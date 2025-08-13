@@ -1,6 +1,10 @@
 import Button from "../Button";
 
-const EmptyBoard = () => {
+type Props = {
+  onClick: () => void;
+};
+
+const EmptyBoard = ({ onClick }: Props) => {
   return (
     <div className="flex flex-col items-center">
       <p className="text-lg text-center font-bold text-MEDIUM_GREY mb-7 ">
@@ -9,8 +13,8 @@ const EmptyBoard = () => {
       <Button
         variant="primary"
         size="small"
-        className="px-[16px]"
-        onClick={() => console.log("Column added")}
+        className="max-w-[15rem]"
+        onClick={onClick}
       >
         + Add New Column
       </Button>

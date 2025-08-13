@@ -9,6 +9,7 @@ import useStore from "../store/store";
 const Layout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const isDarkMode = useStore((s) => s.isDarkMode);
+  const token = useStore((s) => s.token);
 
   const onCloseSidebar = () => {
     setIsSidebarOpen(false);

@@ -51,6 +51,12 @@ const Navbar = () => {
 
   // * MODAL HANDLERS
   const onOpenDeleteModal = () => {
+    if (!token) {
+      return navigate("/login", {
+        state: encodeURIComponent("You should login first"),
+      });
+    }
+
     setIsDeleteModalOpen(true);
   };
 
@@ -60,6 +66,12 @@ const Navbar = () => {
 
   // ****
   const onOpenEditBoardModal = () => {
+    if (!token) {
+      return navigate("/login", {
+        state: encodeURIComponent("You should login first"),
+      });
+    }
+
     setIsEditBoardModalOpen(true);
   };
 
@@ -101,6 +113,15 @@ const Navbar = () => {
     localStorage.removeItem("kanban_token");
     queryClient.clear();
     navigate("/login", { replace: true });
+  };
+
+  const onProfileNavigate = () => {
+    if (!token) {
+      return navigate("/login", {
+        state: encodeURIComponent("You should login first"),
+      });
+    }
+    return navigate("/profile");
   };
 
   useEffect(() => {
@@ -163,7 +184,7 @@ const Navbar = () => {
                   <Popups onClose={onCloseProfilePopup}>
                     <PopupBtn
                       className="text-MEDIUM_GREY"
-                      onClick={() => navigate("/profile")}
+                      onClick={onProfileNavigate}
                     >
                       <RiProfileLine />
                       <span>Profile</span>

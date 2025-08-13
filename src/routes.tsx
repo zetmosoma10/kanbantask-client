@@ -12,17 +12,12 @@ import RedirectIfAuthenticated from "./components/RedirectIfAuthenticated";
 
 const router = createBrowserRouter([
   {
-    element: <ProtectRoute />,
+    path: "/",
+    element: <Layout />,
     children: [
       {
-        path: "/",
-        element: <Layout />,
-        children: [
-          {
-            path: "board/:id",
-            element: <ColumnGrid />,
-          },
-        ],
+        path: "board/:id",
+        element: <ColumnGrid />,
       },
     ],
   },

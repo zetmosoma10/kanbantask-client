@@ -26,6 +26,7 @@ const Sidebar = ({ isSidebarOpen, onCloseSidebar }: Props) => {
   const { id: boardId } = useParams();
   const navigate = useNavigate();
   const isDarkMode = useStore((s) => s.isDarkMode);
+  const token = useStore((s) => s.token);
   const [isAddBoardModalOpen, setIsAddBoardModalOpen] = useState(false);
 
   const { data, isLoading, error } = useGetAllBoards();
@@ -42,6 +43,12 @@ const Sidebar = ({ isSidebarOpen, onCloseSidebar }: Props) => {
 
   // * MODAL HANDLERS
   const onOpenAddBoardModal = () => {
+    if (!token) {
+      return navigate("/login", {
+        state: encodeURIComponent("You should login first"),
+      });
+    }
+
     setIsAddBoardModalOpen(true);
   };
 
@@ -87,9 +94,11 @@ const Sidebar = ({ isSidebarOpen, onCloseSidebar }: Props) => {
           <LoadingSpinner className="ml-20 text-indigo-700 dark:text-white" />
         ) : (
           <>
-            <h4 className="text-xs text-MEDIUM_GREY font-bold uppercase tracking-[2.4px] ml-6">
-              All Boards ({data?.count})
-            </h4>
+            {token && (
+              <h4 className="text-xs text-MEDIUM_GREY font-bold uppercase tracking-[2.4px] ml-6">
+                All Boards ({data?.count})
+              </h4>
+            )}
             <div className="mt-5">
               <AnimatePresence>
                 {data?.results.map((board) => (

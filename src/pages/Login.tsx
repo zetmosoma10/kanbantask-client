@@ -2,7 +2,7 @@ import { useState } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import type { LoginRequestType } from "../types/authTypes";
 import { toast } from "react-toastify";
 import Input from "../components/Input";
@@ -17,8 +17,7 @@ type FormData = z.infer<typeof loginSchema>;
 
 const Login = () => {
   const [expectedError, setExpectedError] = useState("");
-  const [searchParams] = useSearchParams();
-  const [errorMsg, setErrorMsg] = useState(() => searchParams.get("message"));
+  const location = useLocation();
   const navigate = useNavigate();
   const {
     register,
@@ -29,7 +28,9 @@ const Login = () => {
   const { mutate, isPending } = useLogin();
 
   const onSubmit = (data: LoginRequestType) => {
-    setErrorMsg("");
+    if (location.state) {
+      location.state = "";
+    }
 
     mutate(data, {
       onSuccess: (data) => {
@@ -74,7 +75,9 @@ const Login = () => {
         {expectedError && <ErrorMessage message={expectedError} />}
 
         {/* REDIRECT ERROR MESSAGE */}
-        {errorMsg && <ErrorMessage message={errorMsg} />}
+        {location.state && (
+          <ErrorMessage message={decodeURIComponent(location.state)} />
+        )}
 
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="space-y-4">
