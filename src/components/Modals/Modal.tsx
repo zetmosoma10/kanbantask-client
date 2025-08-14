@@ -44,7 +44,6 @@ const Modal = ({ isOpen, onClose, children, className }: Props) => {
         exit="exit"
         className={`bg-white dark:bg-DARK_GREY rounded-lg shadow-lg max-w-md w-full p-6 relative animate-fadeIn ${className}`}
       >
-        {/* Modal Content */}
         <div>{children}</div>
       </motion.div>
     </div>

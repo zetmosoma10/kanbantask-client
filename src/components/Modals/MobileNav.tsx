@@ -10,6 +10,7 @@ import Board from "../Boards/Board";
 import ToggleTheme from "../ToggleTheme";
 import Modal from "./Modal";
 import AddBoardModal from "../Boards/AddBoardModal";
+import useStore from "../../store/store";
 
 type Props = {
   isOpen: boolean;
@@ -22,6 +23,7 @@ const MobileNav = ({ isOpen, onClose }: Props) => {
   const { id: boardId } = useParams();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const token = useStore((s) => s.token);
   const boards = queryClient.getQueryData<Response<BoardType[]>>(["boards"]);
 
   // * MODAL HANDLERS
@@ -47,12 +49,14 @@ const MobileNav = ({ isOpen, onClose }: Props) => {
         className="max-h-[350px] overflow-y-auto"
       >
         <div className="flex items-center justify-between">
-          <h4 className="text-xs text-MEDIUM_GREY font-bold uppercase tracking-[2.4px] ml-6">
-            All Boards ({boards?.results.length})
-          </h4>
+          {token && (
+            <h4 className="text-xs text-MEDIUM_GREY font-bold uppercase tracking-[2.4px] ml-6">
+              All Boards ({boards?.results.length})
+            </h4>
+          )}
           <button
             onClick={onClose}
-            className="text-MEDIUM_GREY font-semibold text-lg hover:text-MAIN_PURPLE active:text-WHITE active:bg-MAIN_PURPLE p-1 focus:outline-none focus:rounded-md"
+            className="text-MEDIUM_GREY font-semibold text-lg hover:text-MAIN_PURPLE active:text-WHITE active:bg-MAIN_PURPLE p-1 focus:outline-none focus:rounded-md place-self-end"
           >
             <IoClose className="h-5 w-5" />
           </button>

@@ -1,7 +1,6 @@
 import { motion } from "motion/react";
 import { useEffect, useRef, type ReactNode } from "react";
 
-// Animation Variants
 const modalVariants = {
   hidden: { opacity: 0, scale: 0.8 },
   visible: { opacity: 1, scale: 1 },
