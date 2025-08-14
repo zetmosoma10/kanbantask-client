@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { ColumnRequestType } from "../types/ColumnTypes";
+import type { ColumnRequestType } from "../types/Column";
 import { createColumn } from "../service/column";
 
 const useCreateColumn = (boardId?: string) => {

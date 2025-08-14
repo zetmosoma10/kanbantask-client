@@ -4,7 +4,7 @@ import { MdOutlineSpaceDashboard } from "react-icons/md";
 import { AnimatePresence } from "motion/react";
 import { IoClose } from "react-icons/io5";
 import { useQueryClient } from "@tanstack/react-query";
-import type { Board } from "../../types/Board";
+import type { BoardType } from "../../types/Board";
 import type { Response } from "../../types/Response";
 import Board from "../Boards/Board";
 import ToggleTheme from "../ToggleTheme";
@@ -13,8 +13,6 @@ import AddBoardModal from "../Boards/AddBoardModal";
 
 type Props = {
   isOpen: boolean;
-  // isDarkMode: boolean;
-  // toggleTheme: () => void;
   onClose: () => void;
 };
 
@@ -24,7 +22,7 @@ const MobileNav = ({ isOpen, onClose }: Props) => {
   const { id: boardId } = useParams();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const boards = queryClient.getQueryData<Response<Board[]>>(["boards"]);
+  const boards = queryClient.getQueryData<Response<BoardType[]>>(["boards"]);
 
   // * MODAL HANDLERS
   const onOpenAddBoardModal = () => {

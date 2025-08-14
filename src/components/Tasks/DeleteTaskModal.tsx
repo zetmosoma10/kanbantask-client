@@ -4,7 +4,7 @@ import Button from "../Button";
 import Modal from "../Modals/Modal";
 import { useQueryClient } from "@tanstack/react-query";
 import type { Response } from "../../types/Response";
-import type { ColumnResponseType } from "../../types/ColumnTypes";
+import type { ColumnResponseType } from "../../types/Column";
 
 type Props = {
   isOpen: boolean;

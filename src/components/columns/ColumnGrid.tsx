@@ -5,7 +5,7 @@ import { Navigation } from "swiper/modules";
 import { AnimatePresence } from "motion/react";
 import { useQueryClient } from "@tanstack/react-query";
 import type { Response } from "../../types/Response";
-import type { Board } from "../../types/Board";
+import type { BoardType } from "../../types/Board";
 import Column from "./Column";
 import AddColumn from "./AddColumn";
 import AddColumnModal from "./AddColumnModal";
@@ -33,7 +33,7 @@ const ColumnGrid = () => {
   const [isEditTaskModalOpen, setIsEditTaskModalOpen] = useState(false);
 
   // * BOARD DATA IN CACHE
-  const boards = queryClient.getQueryData<Response<Board[]>>(["boards"]);
+  const boards = queryClient.getQueryData<Response<BoardType[]>>(["boards"]);
 
   // * REDIRECT USER IN ERROR
   if (axios.isAxiosError(error)) {

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import type { Response } from "../../types/Response";
-import type { ColumnResponseType } from "../../types/ColumnTypes";
+import type { ColumnResponseType } from "../../types/Column";
 import { useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import useDeleteColumn from "../../hooks/useDeleteColumn";

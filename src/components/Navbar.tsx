@@ -12,7 +12,9 @@ import {
   RiLogoutBoxLine,
   RiLoginBoxLine,
 } from "react-icons/ri";
-import type { MyJwtPayload } from "../types/jwtPayloadType";
+import type { MyJwtPayload } from "../types/jwtPayload";
+import type { Response } from "../types/Response";
+import type { BoardType } from "../types/Board";
 import logo from "../assets/logo-mobile.svg";
 import useStore from "../store/store";
 import Popups from "./popups/Popups";
@@ -22,8 +24,6 @@ import EditBoardModal from "./Boards/EditBoardModal";
 import MobileNav from "./Modals/MobileNav";
 import axios from "axios";
 import useGetCurrentUser from "../hooks/useGetCurrentUser";
-import type { Response } from "../types/Response";
-import type { Board } from "../types/Board";
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -43,7 +43,7 @@ const Navbar = () => {
   setUser(data?.results);
 
   // * BOARDS DATA IN CACHE
-  const boards = queryClient.getQueryData<Response<Board[]>>(["boards"]);
+  const boards = queryClient.getQueryData<Response<BoardType[]>>(["boards"]);
 
   // * UNAUTHORIZE ERROR
   if (axios.isAxiosError(error)) {
@@ -267,12 +267,7 @@ const Navbar = () => {
       {/* MOBILE NAV MODAL */}
       <AnimatePresence>
         {isMobileNavOpen && (
-          <MobileNav
-            isOpen={isMobileNavOpen}
-            onClose={onCloseMobileNav}
-            toggleTheme={() => console.log("")}
-            isDarkMode={true}
-          />
+          <MobileNav isOpen={isMobileNavOpen} onClose={onCloseMobileNav} />
         )}
       </AnimatePresence>
     </header>

@@ -1,4 +1,4 @@
-export type Board = {
+export type BoardType = {
   _id: string;
   name: string;
 };

@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useFieldArray } from "react-hook-form";
 import { useQueryClient } from "@tanstack/react-query";
 import type { Response } from "../../types/Response";
-import type { ColumnResponseType } from "../../types/ColumnTypes";
+import type { ColumnResponseType } from "../../types/Column";
 import { IoClose } from "react-icons/io5";
 import Button from "../Button";
 import Input from "../Input";

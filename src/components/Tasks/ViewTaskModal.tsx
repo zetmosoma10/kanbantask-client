@@ -6,7 +6,7 @@ import { IoIosCheckbox } from "react-icons/io";
 import { ImCheckboxUnchecked } from "react-icons/im";
 import { RiDeleteBinLine, RiEdit2Line } from "react-icons/ri";
 import type { Response } from "../../types/Response";
-import type { ColumnResponseType } from "../../types/ColumnTypes";
+import type { ColumnResponseType } from "../../types/Column";
 import Modal from "../Modals/Modal";
 import Popups from "../popups/Popups";
 import PopupBtn from "../popups/PopupBtn";

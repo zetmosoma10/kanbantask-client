@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { useNavigate, useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import type { Board } from "../../types/Board";
+import type { BoardType } from "../../types/Board";
 import type { Response } from "../../types/Response";
 import Button from "../Button";
 import Modal from "../Modals/Modal";
@@ -16,7 +16,7 @@ const DeleteBoardModal = ({ closeModal, isOpen }: Props) => {
   const { id: boardId } = useParams();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
-  const boards = queryClient.getQueryData<Response<Board[]>>(["boards"]);
+  const boards = queryClient.getQueryData<Response<BoardType[]>>(["boards"]);
   const board = boards?.results.find((b) => b._id === boardId);
   const filteredBoards = boards?.results.filter((b) => b._id !== boardId);
 

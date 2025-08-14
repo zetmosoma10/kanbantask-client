@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence } from "motion/react";
-import type { ColumnResponseType } from "../../types/ColumnTypes";
+import type { ColumnResponseType } from "../../types/Column";
 import { SlOptionsVertical } from "react-icons/sl";
 import { RiDeleteBinLine, RiStickyNoteAddLine } from "react-icons/ri";
 import Task from "../Tasks/Task";

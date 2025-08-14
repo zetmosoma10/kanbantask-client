@@ -1,7 +1,4 @@
-import type {
-  ColumnRequestType,
-  ColumnResponseType,
-} from "../types/ColumnTypes";
+import type { ColumnRequestType, ColumnResponseType } from "../types/Column";
 import type { Response } from "../types/Response";
 import api from "./axios";
 
