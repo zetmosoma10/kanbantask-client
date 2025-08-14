@@ -40,7 +40,7 @@ const ResetPassword = () => {
     };
 
     mutate(payload, {
-      onSuccess: (data) => {
+      onSuccess: (_data) => {
         toast.success("Password changed successfully");
 
         // * REDIRECT TO HOME

@@ -33,7 +33,7 @@ const Login = () => {
     }
 
     mutate(data, {
-      onSuccess: (data) => {
+      onSuccess: (_data) => {
         // * REDIRECT TO HOME
         navigate("/", { replace: true });
       },

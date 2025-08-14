@@ -32,7 +32,7 @@ const AddBoardModal = ({ isOpen, onClose }: Props) => {
 
   const onSubmit = (data: FormData) => {
     mutate(data, {
-      onSuccess: (data) => {
+      onSuccess: (_data) => {
         onClose();
       },
       onError: (error) => {

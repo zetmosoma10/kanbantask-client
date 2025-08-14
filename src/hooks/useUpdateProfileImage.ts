@@ -17,7 +17,7 @@ const useUpdateProfileImage = () => {
         setUser(data.results);
       }
     },
-    onError: (error) => {
+    onError: (_error) => {
       toast.error("Error uploading image to the cloud");
     },
   });

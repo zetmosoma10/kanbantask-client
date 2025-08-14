@@ -32,7 +32,7 @@ const Register = () => {
     data: Pick<User, "email" | "firstName" | "lastName" | "password">
   ) => {
     mutate(data, {
-      onSuccess: (data) => {
+      onSuccess: (_data) => {
         // * REDIRECT USER TO HOME
         navigate("/", { replace: true });
       },

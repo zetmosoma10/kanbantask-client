@@ -1,14 +1,13 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import { create } from "zustand";
-import type { UserResponseType } from "../types/User";
+import type { User } from "../types/User";
 
 type Store = {
-  user?: UserResponseType;
+  user?: User;
   token: string | null;
   isDarkMode: boolean | null;
   logout: () => void;
   toggleTheme: () => void;
-  setUser: (_user?: UserResponseType) => void;
+  setUser: (_user?: User) => void;
   setToken: (_token: string | null) => void;
 };
 
@@ -19,10 +18,10 @@ const useStore = create<Store>((set) => ({
   isDarkMode: theme ? JSON.parse(theme) : false,
   token: localStorage.getItem("kanban_token"),
   toggleTheme: () => set((state) => ({ isDarkMode: !state.isDarkMode })),
-  setUser: (user) => set((state) => ({ user })),
-  setToken: (token) => set((state) => ({ token })),
+  setUser: (user) => set((_state) => ({ user })),
+  setToken: (token) => set((_state) => ({ token })),
   logout: () =>
-    set((state) => ({
+    set((_state) => ({
       user: undefined,
       token: null,
     })),

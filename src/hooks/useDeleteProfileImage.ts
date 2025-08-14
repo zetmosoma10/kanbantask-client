@@ -17,7 +17,7 @@ const useDeleteProfileImage = () => {
         setUser(data.results);
       }
     },
-    onError: (error) => {
+    onError: (_error) => {
       toast.error("Error deleting image from the cloud");
     },
   });

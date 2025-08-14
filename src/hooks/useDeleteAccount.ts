@@ -7,7 +7,7 @@ const useDeleteAccount = () => {
 
   return useMutation({
     mutationFn: (password: string) => deleteAccount(password),
-    onSuccess: (data) => {
+    onSuccess: (_data) => {
       toast.success("Account deleted successfully");
       queryClient.clear();
     },

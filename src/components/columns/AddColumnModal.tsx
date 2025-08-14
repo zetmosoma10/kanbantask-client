@@ -35,7 +35,7 @@ const AddColumnModal = ({ isOpen, onClose }: Props) => {
     mutate(
       { name: data.name, boardId: id },
       {
-        onSuccess: (data) => {
+        onSuccess: (_data) => {
           onClose();
         },
         onError: (error) => {
