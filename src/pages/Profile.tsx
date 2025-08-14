@@ -213,7 +213,7 @@ const Profile = () => {
                 <input
                   type="file"
                   accept="image/*"
-                  className="inline-block w-full "
+                  className="inline-block w-full file:border-none file:rounded-md file:cursor-pointer file:active:scale-95 file:bg-MAIN_PURPLE file:dark:bg-WHITE file:bg-opacity-10  file:text-MAIN_PURPLE file:hover:bg-opacity-45 file:dark:hover:bg-WHITE"
                   onChange={onFileSelect}
                 />
                 <button
