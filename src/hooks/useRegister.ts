@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { register } from "../service/auth";
-import type { RegisterRequestType } from "../types/authTypes";
+import type { User } from "../types/User";
 import { toast } from "react-toastify";
 import useStore from "../store/store";
 
@@ -11,7 +11,11 @@ const useRegister = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (data: RegisterRequestType) => register(data),
+    mutationFn: (
+      data: Pick<User, "email" | "firstName" | "lastName" | "password">
+    ) => register(data),
+
+    // * ON SUCCESS
     onSuccess: (data) => {
       toast.success("User successfully registered");
 

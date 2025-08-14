@@ -1,21 +1,16 @@
-import type { LoginRequestType, RegisterRequestType } from "../types/authTypes";
 import type { Response } from "../types/response";
-import type { UserResponseType } from "../types/userType";
+import type { User } from "../types/User";
 import api from "./axios";
 
-export const login = async (payload: LoginRequestType) => {
-  const { data } = await api.post<Response<UserResponseType>>(
-    "/auth/login",
-    payload
-  );
+export const login = async (payload: Pick<User, "email" | "password">) => {
+  const { data } = await api.post<Response<User>>("/auth/login", payload);
   return data;
 };
 
-export const register = async (payload: RegisterRequestType) => {
-  const { data } = await api.post<Response<UserResponseType>>(
-    "/auth/register",
-    payload
-  );
+export const register = async (
+  payload: Pick<User, "email" | "firstName" | "lastName" | "password">
+) => {
+  const { data } = await api.post<Response<User>>("/auth/register", payload);
   return data;
 };
 
@@ -34,7 +29,7 @@ type ResetPasswordPayload = {
 };
 
 export const resetPassword = async (payload: ResetPasswordPayload) => {
-  const { data } = await api.patch<Response<UserResponseType>>(
+  const { data } = await api.patch<Response<User>>(
     "/auth/reset-password",
     { password: payload.password },
     { params: { token: payload.token, id: payload.id } }

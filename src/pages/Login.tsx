@@ -3,7 +3,7 @@ import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import type { LoginRequestType } from "../types/authTypes";
+import type { User } from "../types/User";
 import { toast } from "react-toastify";
 import Input from "../components/Input";
 import Button from "./../components/Button";
@@ -27,7 +27,7 @@ const Login = () => {
 
   const { mutate, isPending } = useLogin();
 
-  const onSubmit = (data: LoginRequestType) => {
+  const onSubmit = (data: Pick<User, "email" | "password">) => {
     if (location.state) {
       location.state = "";
     }

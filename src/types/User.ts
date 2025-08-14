@@ -1,4 +1,4 @@
-export type UserResponseType = {
+export type User = {
   _id: string;
   firstName: string;
   lastName: string;
@@ -6,4 +6,5 @@ export type UserResponseType = {
   createdAt: Date;
   isAdmin: boolean;
   imageUrl: string;
+  password: string;
 };

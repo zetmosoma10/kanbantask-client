@@ -1,10 +1,10 @@
 import { toast } from "react-toastify";
 import type { Response } from "../types/response";
-import type { UserResponseType } from "../types/userType";
+import type { User } from "../types/User";
 import api from "./axios";
 
 export const fetchCurrentUser = async () => {
-  const { data } = await api.get<Response<UserResponseType>>("/user/me");
+  const { data } = await api.get<Response<User>>("/user/me");
   return data;
 };
 
@@ -22,7 +22,7 @@ export const updateProfileImage = async (file: File | null) => {
   const formData = new FormData();
   formData.append("avatar", file);
 
-  const { data } = await api.patch<Response<UserResponseType>>(
+  const { data } = await api.patch<Response<User>>(
     "/user/upload-image",
     formData,
     {
@@ -35,8 +35,6 @@ export const updateProfileImage = async (file: File | null) => {
 };
 
 export const deleteProfileImage = async () => {
-  const { data } = await api.delete<Response<UserResponseType>>(
-    "/user/delete-image"
-  );
+  const { data } = await api.delete<Response<User>>("/user/delete-image");
   return data;
 };

@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import type { RegisterRequestType } from "../types/authTypes";
+import type { User } from "../types/User";
 import { toast } from "react-toastify";
 import Button from "../components/Button";
 import Input from "../components/Input";
@@ -28,7 +28,9 @@ const Register = () => {
 
   const { mutate, isPending } = useRegister();
 
-  const onSubmit = (data: RegisterRequestType) => {
+  const onSubmit = (
+    data: Pick<User, "email" | "firstName" | "lastName" | "password">
+  ) => {
     mutate(data, {
       onSuccess: (data) => {
         // * REDIRECT USER TO HOME
