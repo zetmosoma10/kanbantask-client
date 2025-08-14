@@ -1,9 +1,9 @@
-import type { Response } from "../types/response";
+import type { Response } from "../types/Response";
 import type {
   TaskRequestType,
   TaskResponseType,
   TaskUpdateType,
-} from "../types/TaskType";
+} from "../types/Task";
 import api from "./axios";
 
 export const createTask = async (payload: TaskRequestType) => {

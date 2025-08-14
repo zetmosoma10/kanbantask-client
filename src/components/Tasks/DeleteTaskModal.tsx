@@ -3,7 +3,7 @@ import useDeleteTask from "../../hooks/useDeleteTask";
 import Button from "../Button";
 import Modal from "../Modals/Modal";
 import { useQueryClient } from "@tanstack/react-query";
-import type { Response } from "../../types/response";
+import type { Response } from "../../types/Response";
 import type { ColumnResponseType } from "../../types/ColumnTypes";
 
 type Props = {

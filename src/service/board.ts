@@ -1,17 +1,14 @@
-import type { BoardResponseType } from "../types/boardType";
-import type { Response } from "../types/response";
+import type { Board } from "../types/Board";
+import type { Response } from "../types/Response";
 import api from "./axios";
 
 export const fetchAllBoards = async () => {
-  const { data } = await api.get<Response<BoardResponseType[]>>("/boards");
+  const { data } = await api.get<Response<Board[]>>("/boards");
   return data;
 };
 
-export const createBoard = async (payload: { name: string }) => {
-  const { data } = await api.post<Response<BoardResponseType>>(
-    "/boards",
-    payload
-  );
+export const createBoard = async (payload: Pick<Board, "name">) => {
+  const { data } = await api.post<Response<Board>>("/boards", payload);
   return data;
 };
 
@@ -21,12 +18,9 @@ type Payload = {
 };
 
 export const updateBoard = async (payload: Payload) => {
-  const { data } = await api.patch<Response<BoardResponseType>>(
-    `/boards/${payload.id}`,
-    {
-      name: payload.name,
-    }
-  );
+  const { data } = await api.patch<Response<Board>>(`/boards/${payload.id}`, {
+    name: payload.name,
+  });
   return data;
 };
 

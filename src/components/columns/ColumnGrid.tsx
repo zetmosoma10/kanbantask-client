@@ -4,8 +4,8 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import { AnimatePresence } from "motion/react";
 import { useQueryClient } from "@tanstack/react-query";
-import type { Response } from "../../types/response";
-import type { BoardResponseType } from "../../types/boardType";
+import type { Response } from "../../types/Response";
+import type { Board } from "../../types/Board";
 import Column from "./Column";
 import AddColumn from "./AddColumn";
 import AddColumnModal from "./AddColumnModal";
@@ -33,9 +33,7 @@ const ColumnGrid = () => {
   const [isEditTaskModalOpen, setIsEditTaskModalOpen] = useState(false);
 
   // * BOARD DATA IN CACHE
-  const boards = queryClient.getQueryData<Response<BoardResponseType[]>>([
-    "boards",
-  ]);
+  const boards = queryClient.getQueryData<Response<Board[]>>(["boards"]);
 
   // * REDIRECT USER IN ERROR
   if (axios.isAxiosError(error)) {

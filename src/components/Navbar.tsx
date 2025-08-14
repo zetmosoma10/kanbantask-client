@@ -22,8 +22,8 @@ import EditBoardModal from "./Boards/EditBoardModal";
 import MobileNav from "./Modals/MobileNav";
 import axios from "axios";
 import useGetCurrentUser from "../hooks/useGetCurrentUser";
-import type { Response } from "../types/response";
-import type { BoardResponseType } from "../types/boardType";
+import type { Response } from "../types/Response";
+import type { Board } from "../types/Board";
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -43,9 +43,7 @@ const Navbar = () => {
   setUser(data?.results);
 
   // * BOARDS DATA IN CACHE
-  const boards = queryClient.getQueryData<Response<BoardResponseType[]>>([
-    "boards",
-  ]);
+  const boards = queryClient.getQueryData<Response<Board[]>>(["boards"]);
 
   // * UNAUTHORIZE ERROR
   if (axios.isAxiosError(error)) {

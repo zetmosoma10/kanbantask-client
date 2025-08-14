@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { TaskRequestType } from "../types/TaskType";
+import type { TaskRequestType } from "../types/Task";
 import { createTask } from "../service/task";
-import type { Response } from "../types/response";
+import type { Response } from "../types/Response";
 import type { ColumnResponseType } from "../types/ColumnTypes";
 
 const useCreateTask = (boardId?: string) => {

@@ -5,7 +5,7 @@ import { SlOptionsVertical } from "react-icons/sl";
 import { IoIosCheckbox } from "react-icons/io";
 import { ImCheckboxUnchecked } from "react-icons/im";
 import { RiDeleteBinLine, RiEdit2Line } from "react-icons/ri";
-import type { Response } from "../../types/response";
+import type { Response } from "../../types/Response";
 import type { ColumnResponseType } from "../../types/ColumnTypes";
 import Modal from "../Modals/Modal";
 import Popups from "../popups/Popups";

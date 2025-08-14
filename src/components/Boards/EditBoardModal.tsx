@@ -8,8 +8,8 @@ import editBoardSchema from "../../schemas/editBoardSchema";
 import useUpdateBoard from "../../hooks/useUpdateBoard";
 import { useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import type { Response } from "../../types/response";
-import type { BoardResponseType } from "../../types/boardType";
+import type { Response } from "../../types/Response";
+import type { Board } from "../../types/Board";
 
 type Props = {
   isOpen: boolean;
@@ -22,9 +22,7 @@ const EditBoardModal = ({ isOpen, onClose }: Props) => {
   const { id: boardId } = useParams();
   const { mutate } = useUpdateBoard();
   const queryClient = useQueryClient();
-  const boards = queryClient.getQueryData<Response<BoardResponseType[]>>([
-    "boards",
-  ]);
+  const boards = queryClient.getQueryData<Response<Board[]>>(["boards"]);
   const selectedBoard = boards?.results.find((b) => b._id === boardId);
 
   const {

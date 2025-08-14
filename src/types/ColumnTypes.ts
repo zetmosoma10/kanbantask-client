@@ -1,4 +1,4 @@
-import type { TaskResponseType } from "./TaskType";
+import type { TaskResponseType } from "./Task";
 
 export type ColumnRequestType = {
   name: string;

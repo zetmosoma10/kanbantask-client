@@ -1,5 +1,5 @@
 import { toast } from "react-toastify";
-import type { Response } from "../types/response";
+import type { Response } from "../types/Response";
 import type { User } from "../types/User";
 import api from "./axios";
 

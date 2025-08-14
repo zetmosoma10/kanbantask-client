@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import type { Response } from "../../types/response";
+import type { Response } from "../../types/Response";
 import type { ColumnResponseType } from "../../types/ColumnTypes";
 import { useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";

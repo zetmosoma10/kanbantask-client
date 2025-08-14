@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence } from "motion/react";
-import type { Response } from "../types/response";
-import type { BoardResponseType } from "../types/boardType";
+import type { Response } from "../types/Response";
+import type { Board } from "../types/Board";
 import { MdOutlineSpaceDashboard } from "react-icons/md";
 import { BiSolidHide } from "react-icons/bi";
 import Board from "./Boards/Board";
@@ -31,9 +31,7 @@ const Sidebar = ({ isSidebarOpen, onCloseSidebar }: Props) => {
 
   const { data, isLoading, error } = useGetAllBoards();
   const queryClient = useQueryClient();
-  const cachedBoards = queryClient.getQueryData<Response<BoardResponseType[]>>([
-    "boards",
-  ]);
+  const cachedBoards = queryClient.getQueryData<Response<Board[]>>(["boards"]);
 
   useEffect(() => {
     if (cachedBoards && cachedBoards.results.length > 0 && !boardId) {

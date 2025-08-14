@@ -1,17 +1,17 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createBoard } from "../service/board";
-import type { BoardResponseType } from "../types/boardType";
-import type { Response } from "../types/response";
+import type { Board } from "../types/Board";
+import type { Response } from "../types/Response";
 
 const useCreateBoard = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (payload: { name: string }) => createBoard(payload),
+    mutationFn: (payload: Pick<Board, "name">) => createBoard(payload),
 
     // * ON SUCCESS
     onSuccess: (newBoard) => {
-      queryClient.setQueryData<Response<BoardResponseType[]> | undefined>(
+      queryClient.setQueryData<Response<Board[]> | undefined>(
         ["boards"],
         (oldData) => {
           if (!oldData) {

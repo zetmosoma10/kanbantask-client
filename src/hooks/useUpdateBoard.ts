@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateBoard } from "../service/board";
 import { toast } from "react-toastify";
-import type { Response } from "../types/response";
-import type { BoardResponseType } from "../types/boardType";
+import type { Response } from "../types/Response";
+import type { Board } from "../types/Board";
 import axios from "axios";
 
 type Payload = {
@@ -20,12 +20,12 @@ const useUpdateBoard = () => {
     onMutate: (reqPayload) => {
       queryClient.cancelQueries({ queryKey: ["boards"] });
 
-      const prevBoards = queryClient.getQueryData<
-        Response<BoardResponseType[]>
-      >(["boards"]);
+      const prevBoards = queryClient.getQueryData<Response<Board[]>>([
+        "boards",
+      ]);
 
       if (prevBoards && prevBoards.count !== 0) {
-        queryClient.setQueryData<Response<BoardResponseType[]>>(["boards"], {
+        queryClient.setQueryData<Response<Board[]>>(["boards"], {
           ...prevBoards,
           results: prevBoards.results.map((b) =>
             b._id === reqPayload.id ? { ...b, name: reqPayload.name } : b

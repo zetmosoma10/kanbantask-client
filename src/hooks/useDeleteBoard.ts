@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteBoard } from "../service/board";
-import type { Response } from "../types/response";
-import type { BoardResponseType } from "../types/boardType";
+import type { Response } from "../types/Response";
+import type { Board } from "../types/Board";
 import { toast } from "react-toastify";
 import axios from "axios";
 
@@ -15,12 +15,12 @@ const useDeleteBoard = () => {
     onMutate: async (id?: string) => {
       await queryClient.cancelQueries({ queryKey: ["boards"] });
 
-      const prevBoards = queryClient.getQueryData<
-        Response<BoardResponseType[]>
-      >(["boards"]);
+      const prevBoards = queryClient.getQueryData<Response<Board[]>>([
+        "boards",
+      ]);
 
       if (prevBoards && prevBoards.count !== 0) {
-        queryClient.setQueryData<Response<BoardResponseType[]>>(["boards"], {
+        queryClient.setQueryData<Response<Board[]>>(["boards"], {
           ...prevBoards,
           count: prevBoards.count! - 1,
           results: prevBoards.results.filter((b) => b._id !== id),

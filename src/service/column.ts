@@ -2,7 +2,7 @@ import type {
   ColumnRequestType,
   ColumnResponseType,
 } from "../types/ColumnTypes";
-import type { Response } from "../types/response";
+import type { Response } from "../types/Response";
 import api from "./axios";
 
 export const createColumn = async (payload: ColumnRequestType) => {
