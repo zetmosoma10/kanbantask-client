@@ -1,69 +1,62 @@
-# React + TypeScript + Vite
+# KANBANTASK FRONTEND APP
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Frontend application built with **React**, **Typescript**, **Tailwindcss** for creating and managing Boards and Tasks(with subtasks). This front-end is connected to a **Server** application on this repo: https://github.com/zetmosoma10/kanbantask-api
 
-Currently, two official plugins are available:
+## Table of content
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- [Features]('#features')
+- [Tech Stack]('#tech-stack')
+- [Installation]('#installation')
+- [Environment Variables]('#environment-variables')
+- [API Integration]('#api-integration')
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- User Login and Registration
+- User Forgot and Reset Password
+- User upload profile image (cloudinary)
+- User perform CRUD operations on Boards, Columns, Tasks(with subtasks)
+- Light and Dark Mode
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Tech Stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+- **React + Typescript** - UI & Static typing
+- **React Router** - routing and navigation
+- **Tailwindcss** - styling
+- **Tanstack Query** - data fetching and management
+- **Axios** - api requests
+- **zustand** - global state management
+- **zod** - form validation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Getting started
+
+### Clone the repository
+
+```bash
+git clone https://github.com/zetmosoma10/kanbantask-client.git
+cd kanbantask-client
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Installation
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+# install dependencies
+npm install
 ```
+
+### Environment Variables
+
+VITE*BASE_URL=http://localhost:3000/api \**(change URL to your deployed URL if needed)\_
+
+### Start development server
+
+```bash
+npm run dev
+```
+
+This app will run at: http://localhost:5173 (or whichever port Vite give you)
+
+## API Integration
+
+This Frontend App communicates with Kanbantask API available here: https://github.com/zetmosoma10/kanbantask-api
+Make sure the api server is running and the .env file has the correct VITE_BASE_URL .
