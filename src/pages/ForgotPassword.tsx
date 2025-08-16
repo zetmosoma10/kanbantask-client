@@ -16,6 +16,7 @@ type FormData = z.infer<typeof forgotPasswordSchema>;
 
 const ForgotPassword = () => {
   const {
+    reset,
     register,
     handleSubmit,
     formState: { errors },
@@ -28,7 +29,10 @@ const ForgotPassword = () => {
     setExpectedError("");
 
     mutate(data.email, {
-      onSuccess: (data) => toast.success(data.message),
+      onSuccess: (data) => {
+        reset()
+        toast.success(data.message)
+      },
       onError: (error) => {
         if (axios.isAxiosError(error)) {
           if (

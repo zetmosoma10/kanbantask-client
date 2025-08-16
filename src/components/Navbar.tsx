@@ -122,6 +122,7 @@ const Navbar = () => {
     setToken(null);
     localStorage.removeItem("kanban_token");
     queryClient.clear();
+    navigate("/login", { replace: true });
   };
 
   const onProfileNavigate = () => {
