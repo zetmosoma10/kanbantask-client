@@ -59,7 +59,7 @@ const Column = ({
         <div className="flex items-center space-x-3">
           <span className={`w-4 h-4 ${color} rounded-full`}></span>
           <p className="text-xs text-MEDIUM_GREY tracking-[2.4px] uppercase font-bold">
-            {column.name} ({column.count})
+            {column.name} ({column.tasks.length})
           </p>
         </div>
 

@@ -118,6 +118,8 @@ const Profile = () => {
   useEffect(() => {
     if (data?.results?.imageUrl) {
       setImagePreview(data.results.imageUrl);
+    } else {
+      setImagePreview("");
     }
   }, [data?.results]);
 
@@ -224,7 +226,9 @@ const Profile = () => {
                 </button>
                 {data?.results?.imageUrl && (
                   <button
-                    onClick={() => deleteMutation()}
+                    onClick={() => {
+                      deleteMutation();
+                    }}
                     className="px-4 py-2 w-[130px] mt-2 ml-2 text-sm capitalize  rounded-3xl active:scale-105 bg-MAIN_PURPLE dark:bg-WHITE bg-opacity-10  text-MAIN_PURPLE hover:bg-opacity-45 dark:hover:bg-WHITE focus:ring-gray-500"
                   >
                     delete image

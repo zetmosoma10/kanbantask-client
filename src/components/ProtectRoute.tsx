@@ -1,12 +1,23 @@
-import { Navigate, Outlet } from "react-router-dom";
-import useStore from "../store/store";
+import { Outlet, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 const ProtectRoute = () => {
-  const token = useStore((s) => s.token);
+  const [authState, setAuthState] = useState("");
+  const navigate = useNavigate();
 
-  if (!token) {
+  useEffect(() => {
+    const token = localStorage.getItem("kanban_token");
+
+    if (token) {
+      setAuthState(token);
+    } else {
+      setAuthState("");
+    }
+  }, [authState]);
+
+  if (!authState) {
     const message = encodeURIComponent("You should login first");
-    return <Navigate to={`/login?message=${message}`} replace />;
+    navigate("/login", { state: message });
   }
 
   return <Outlet />;
