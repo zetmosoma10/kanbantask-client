@@ -1,6 +1,6 @@
 # KANBANTASK FRONTEND APP
 
-A Frontend application built with **React**, **Typescript**, **Tailwindcss** for creating and managing Boards and Tasks(with subtasks). This front-end is connected to a **Server** application on this repo: https://github.com/zetmosoma10/kanbantask-api
+A Frontend application built with **React**, **Typescript**, **Tailwindcss** for creating and managing Boards and Tasks(with subtasks). This front-end is connected to a **RESTfull API** application on this repo: https://github.com/zetmosoma10/kanbantask-api
 
 ## Table of content
 
@@ -27,6 +27,7 @@ A Frontend application built with **React**, **Typescript**, **Tailwindcss** for
 - **Axios** - api requests
 - **zustand** - global state management
 - **zod** - form validation
+- **React-hook-form** - handling form data
 
 ## Getting started
 
@@ -46,7 +47,8 @@ npm install
 
 ### Environment Variables
 
-VITE*BASE_URL=http://localhost:3000/api \**(change URL to your deployed URL if needed)\_
+- VITE_BASE_URL=http://localhost:3000/api
+- (change URL to your deployed URL if needed)
 
 ### Start development server
 
@@ -59,4 +61,4 @@ This app will run at: http://localhost:5173 (or whichever port Vite give you)
 ## API Integration
 
 This Frontend App communicates with Kanbantask API available here: https://github.com/zetmosoma10/kanbantask-api
-Make sure the api server is running and the .env file has the correct VITE_BASE_URL .
+Make sure the api server is running and the .env file has the correct VITE_BASE_URL.
