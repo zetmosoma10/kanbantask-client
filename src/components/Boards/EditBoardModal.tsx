@@ -1,15 +1,15 @@
+import { useParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { useQueryClient } from "@tanstack/react-query";
+import type { Response } from "../../types/Response";
+import type { BoardType } from "../../types/Board";
 import Button from "../Button";
 import Input from "../Input";
 import Modal from "../Modals/Modal";
 import editBoardSchema from "../../schemas/editBoardSchema";
 import useUpdateBoard from "../../hooks/useUpdateBoard";
-import { useParams } from "react-router-dom";
-import { useQueryClient } from "@tanstack/react-query";
-import type { Response } from "../../types/Response";
-import type { BoardType } from "../../types/Board";
 
 type Props = {
   isOpen: boolean;

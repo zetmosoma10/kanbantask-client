@@ -1,14 +1,6 @@
-# KANBANTASK FRONTEND APP
+# Kanbantask Frontend App
 
 A Frontend application built with **React**, **Typescript**, **Tailwindcss** for creating and managing Boards and Tasks(with subtasks). This front-end is connected to a **RESTfull API** application on this repo: https://github.com/zetmosoma10/kanbantask-api
-
-## Table of content
-
-- [Features]('#features')
-- [Tech Stack]('#tech-stack')
-- [Installation]('#installation')
-- [Environment Variables]('#environment-variables')
-- [API Integration]('#api-integration')
 
 ## Features
 
@@ -41,7 +33,6 @@ cd kanbantask-client
 ### Installation
 
 ```bash
-# install dependencies
 npm install
 ```
 

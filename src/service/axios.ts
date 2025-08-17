@@ -35,9 +35,7 @@ api.interceptors.response.use(
         toast.error("Unauthorized. Please log in again.");
         localStorage.removeItem("kanban_token");
         const setToken = useStore((s) => s.setToken);
-        const token = useStore((s) => s.token);
         setToken(null);
-        console.log("axios", token);
       }
     }
 
