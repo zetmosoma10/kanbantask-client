@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useQueryClient } from "@tanstack/react-query";
-import type { Response } from "../../types/Response";
+import type { Response } from "../../types/response";
 import type { BoardType } from "../../types/Board";
 import Button from "../Button";
 import Input from "../Input";

@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateBoard } from "../service/board";
 import { toast } from "react-toastify";
-import type { Response } from "../types/Response";
+import type { Response } from "../types/response";
 import type { BoardType } from "../types/Board";
 import axios from "axios";
 

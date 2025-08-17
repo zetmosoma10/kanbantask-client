@@ -13,7 +13,7 @@ import {
   RiLoginBoxLine,
 } from "react-icons/ri";
 import type { MyJwtPayload } from "../types/jwtPayload";
-import type { Response } from "../types/Response";
+import type { Response } from "../types/response";
 import type { BoardType } from "../types/Board";
 import logo from "../assets/logo-mobile.svg";
 import useStore from "../store/store";

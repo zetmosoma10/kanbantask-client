@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence } from "motion/react";
-import type { Response } from "../types/Response";
+import type { Response } from "../types/response";
 import type { BoardType } from "../types/Board";
 import { MdOutlineSpaceDashboard } from "react-icons/md";
 import { BiSolidHide } from "react-icons/bi";

@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import { AnimatePresence } from "motion/react";
 import { useQueryClient } from "@tanstack/react-query";
-import type { Response } from "../../types/Response";
+import type { Response } from "../../types/response";
 import type { BoardType } from "../../types/Board";
 import Column from "./Column";
 import AddColumn from "./AddColumn";

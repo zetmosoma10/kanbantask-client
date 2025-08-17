@@ -1,4 +1,4 @@
-import type { Response } from "../types/Response";
+import type { Response } from "../types/response";
 import type {
   TaskRequestType,
   TaskResponseType,

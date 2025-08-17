@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteTask } from "../service/task";
 import type { ColumnResponseType } from "../types/Column";
-import type { Response } from "../types/Response";
+import type { Response } from "../types/response";
 import { toast } from "react-toastify";
 import axios from "axios";
 

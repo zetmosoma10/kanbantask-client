@@ -1,5 +1,5 @@
 import type { BoardType } from "../types/Board";
-import type { Response } from "../types/Response";
+import type { Response } from "../types/response";
 import api from "./axios";
 
 export const fetchAllBoards = async () => {

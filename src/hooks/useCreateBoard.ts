@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createBoard } from "../service/board";
 import type { BoardType } from "../types/Board";
-import type { Response } from "../types/Response";
+import type { Response } from "../types/response";
 
 const useCreateBoard = () => {
   const queryClient = useQueryClient();

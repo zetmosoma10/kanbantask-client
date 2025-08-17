@@ -3,7 +3,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useFieldArray } from "react-hook-form";
 import { useQueryClient } from "@tanstack/react-query";
-import type { Response } from "../../types/Response";
+import type { Response } from "../../types/response";
 import type { ColumnResponseType } from "../../types/Column";
 import { IoClose } from "react-icons/io5";
 import Button from "../Button";

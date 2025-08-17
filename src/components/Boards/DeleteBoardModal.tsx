@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import type { BoardType } from "../../types/Board";
-import type { Response } from "../../types/Response";
+import type { Response } from "../../types/response";
 import Button from "../Button";
 import Modal from "../Modals/Modal";
 import useDeleteBoard from "../../hooks/useDeleteBoard";

@@ -5,7 +5,7 @@ import { AnimatePresence } from "motion/react";
 import { IoClose } from "react-icons/io5";
 import { useQueryClient } from "@tanstack/react-query";
 import type { BoardType } from "../../types/Board";
-import type { Response } from "../../types/Response";
+import type { Response } from "../../types/response";
 import Board from "../Boards/Board";
 import ToggleTheme from "../ToggleTheme";
 import Modal from "./Modal";
