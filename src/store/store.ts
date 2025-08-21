@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import type { User } from "../types/User";
+import { mountStoreDevtool } from "simple-zustand-devtools";
 
 type Store = {
   user?: User;
@@ -26,5 +27,9 @@ const useStore = create<Store>((set) => ({
       token: null,
     })),
 }));
+
+if (process.env.NODE_ENV === "development") {
+  mountStoreDevtool("global-store", useStore);
+}
 
 export default useStore;

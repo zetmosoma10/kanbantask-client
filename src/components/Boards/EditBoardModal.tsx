@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -10,6 +10,7 @@ import Input from "../Input";
 import Modal from "../Modals/Modal";
 import editBoardSchema from "../../schemas/editBoardSchema";
 import useUpdateBoard from "../../hooks/useUpdateBoard";
+import axios from "axios";
 
 type Props = {
   isOpen: boolean;
@@ -19,6 +20,7 @@ type Props = {
 type FormData = z.infer<typeof editBoardSchema>;
 
 const EditBoardModal = ({ isOpen, onClose }: Props) => {
+  const navigate = useNavigate();
   const { id: boardId } = useParams();
   const { mutate } = useUpdateBoard();
   const queryClient = useQueryClient();
@@ -35,7 +37,21 @@ const EditBoardModal = ({ isOpen, onClose }: Props) => {
   });
 
   const onSubmit = (data: FormData) => {
-    mutate({ id: boardId, name: data.name! });
+    mutate(
+      { id: boardId, name: data.name! },
+      {
+        onError: (error) => {
+          if (axios.isAxiosError(error) && error.response?.status === 401) {
+            queryClient.clear();
+            navigate("/login", {
+              replace: true,
+              state: encodeURIComponent("You should login first"),
+            });
+          }
+        },
+      }
+    );
+
     onClose();
   };
 

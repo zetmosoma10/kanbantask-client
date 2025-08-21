@@ -62,7 +62,10 @@ const Sidebar = ({ isSidebarOpen, onCloseSidebar }: Props) => {
   if (axios.isAxiosError(error)) {
     if (error.response?.status === 401) {
       queryClient.clear();
-      navigate("/login", { replace: true });
+      navigate("/login", {
+        replace: true,
+        state: encodeURIComponent("You should login first"),
+      });
     }
   }
 

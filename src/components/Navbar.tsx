@@ -138,6 +138,8 @@ const Navbar = () => {
     if (token) {
       const payload = jwtDecode<MyJwtPayload>(token);
       setJwtPayload(payload);
+    } else {
+      setJwtPayload(undefined);
     }
   }, [token]);
 
