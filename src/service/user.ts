@@ -1,10 +1,16 @@
-import { toast } from "react-toastify";
 import type { Response } from "../types/response";
 import type { User } from "../types/User";
 import api from "./axios";
 
 export const fetchCurrentUser = async () => {
   const { data } = await api.get<Response<User>>("/user/me");
+  return data;
+};
+
+export const updateMe = async (
+  userData: Pick<User, "firstName" | "lastName" | "email">
+) => {
+  const { data } = await api.patch("/user/me", userData);
   return data;
 };
 

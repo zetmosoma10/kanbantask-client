@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { IoChevronBack } from "react-icons/io5";
 import { useForm } from "react-hook-form";
@@ -11,6 +11,8 @@ import updateUserSchema from "../../schemas/updateUserSchema";
 import dayjs from "dayjs";
 import Button from "../../components/Button";
 import DeleteAccountModal from "./DeleteAccountModal";
+import useUpdateMe from "../../hooks/useUpdateMe";
+import _ from "lodash";
 
 type FormData = z.infer<typeof updateUserSchema>;
 
@@ -20,8 +22,9 @@ const ProfilePage = () => {
   const [editing, setEditing] = useState(false);
 
   // * TANSTACK HOOKS
-  const { data, isLoading } = useGetCurrentUser();
+  const { data } = useGetCurrentUser();
   const user = data?.results;
+  const { mutate: updateUser, isPending: isUpdating } = useUpdateMe();
 
   // * REACT-HOOK-FORM
   const {
@@ -38,6 +41,27 @@ const ProfilePage = () => {
       joined: dayjs(user?.createdAt).format("DD MMM YYYY") || undefined,
     },
   });
+
+  // * Sync form inputs with fetched user data
+  useEffect(() => {
+    if (user) {
+      reset({
+        firstName: user?.firstName,
+        lastName: user?.lastName,
+        email: user?.email,
+        joined: dayjs(user?.createdAt).format("DD MMM YYYY") || undefined,
+      });
+    }
+  }, [user, reset]);
+
+  // * FORM SUBMIT
+  const onSubmit = (data: FormData) => {
+    const userData = _.pick(data, ["lastName", "firstName", "email"]);
+
+    updateUser(userData, {
+      onSuccess: () => setEditing(false),
+    });
+  };
 
   return (
     <div className="min-h-screen px-4 pb-11 max-container bg-BG_LIGHT  dark:bg-BG_DARK ">
@@ -61,7 +85,7 @@ const ProfilePage = () => {
         <Avatar />
 
         {/* Info Section */}
-        <form className="mt-8">
+        <form onSubmit={handleSubmit(onSubmit)} className="mt-8">
           <div className="grid gap-x-5 gap-y-3 sm:grid-cols-2 mb-3">
             <Input
               id="firstName"
@@ -113,14 +137,31 @@ const ProfilePage = () => {
               </Button>
             ) : (
               <>
-                <Button variant="primary" size="small" type="submit">
-                  Save Changes
+                <Button
+                  variant="primary"
+                  size="small"
+                  type="submit"
+                  disabled={isUpdating}
+                >
+                  {isUpdating ? "Saving..." : "Save Changes"}
                 </Button>
                 <Button
                   variant="secondary"
                   size="small"
                   type="button"
-                  onClick={() => setEditing(false)}
+                  disabled={isUpdating}
+                  onClick={() => {
+                    reset({
+                      firstName: user?.firstName,
+                      lastName: user?.lastName,
+                      email: user?.email,
+                      joined:
+                        dayjs(user?.createdAt).format("DD MMM YYYY") ||
+                        undefined,
+                    });
+
+                    setEditing(false);
+                  }}
                 >
                   Cancel
                 </Button>
