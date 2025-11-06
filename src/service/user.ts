@@ -13,23 +13,10 @@ export const deleteAccount = async (password: string) => {
   return data;
 };
 
-export const updateProfileImage = async (file: File | null) => {
-  if (!file) {
-    toast.error("No file selected");
-    return;
-  }
-
-  const formData = new FormData();
-  formData.append("avatar", file);
-
+export const updateProfileImage = async (fileImg: FormData) => {
   const { data } = await api.patch<Response<User>>(
     "/user/upload-image",
-    formData,
-    {
-      headers: {
-        "Content-Type": "multipart/form-data",
-      },
-    }
+    fileImg
   );
   return data;
 };

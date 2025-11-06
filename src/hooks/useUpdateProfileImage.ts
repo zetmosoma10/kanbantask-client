@@ -8,7 +8,7 @@ const useUpdateProfileImage = () => {
   const setUser = useStore((s) => s.setUser);
 
   return useMutation({
-    mutationFn: (data: File | null) => updateProfileImage(data),
+    mutationFn: (data: FormData) => updateProfileImage(data),
     onSuccess: (data) => {
       toast.success("Image uploaded successfully");
       queryClient.setQueryData(["user"], data);
