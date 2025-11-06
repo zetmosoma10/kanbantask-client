@@ -6,9 +6,9 @@ import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import ColumnGrid from "./components/columns/ColumnGrid";
 import ProtectRoute from "./components/ProtectRoute";
-import Profile from "./pages/Profile";
 import NotFoundPage from "./pages/NotFoundPage";
 import RedirectIfAuthenticated from "./components/RedirectIfAuthenticated";
+import ProfilePage from "./pages/profile/ProfilePage";
 
 const router = createBrowserRouter([
   {
@@ -26,7 +26,7 @@ const router = createBrowserRouter([
     children: [
       {
         path: "/profile",
-        element: <Profile />,
+        element: <ProfilePage />,
       },
     ],
   },

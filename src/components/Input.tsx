@@ -8,6 +8,7 @@ type Props = {
   label?: string;
   error?: string;
   placeholder?: string;
+  disabled?: boolean;
   inputType?: "input" | "textarea";
   register: UseFormRegisterReturn;
 };
@@ -19,6 +20,7 @@ const Input = ({
   error,
   register,
   placeholder,
+  disabled = false,
   inputType = "input",
 }: Props) => {
   const [showPassword, setShowPassword] = useState(false);
@@ -44,6 +46,7 @@ const Input = ({
           <div className="relative">
             <input
               id={id}
+              disabled={disabled}
               type={typeOfTextInput}
               {...register}
               placeholder={placeholder}

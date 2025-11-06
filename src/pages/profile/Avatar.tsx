@@ -48,11 +48,11 @@ const Avatar = () => {
         <img
           src={avatarUrl}
           alt="profile"
-          className="object-cover w-full h-full border-4 rounded-full shadow-md border-warning"
+          className="object-cover w-full h-full border-4 rounded-full shadow-md border-MAIN_PURPLE"
         />
         <label
           htmlFor="profileImage"
-          className="absolute p-2 text-white transition rounded-full shadow cursor-pointer bottom-1 right-1 bg-warning"
+          className="absolute p-2 text-white transition rounded-full shadow cursor-pointer bottom-1 right-1 bg-MAIN_PURPLE"
           title="Upload profile picture"
         >
           {isPending ? (
@@ -70,15 +70,17 @@ const Avatar = () => {
         </label>
       </div>
 
-      <h2 className="mt-4 text-2xl font-bold">
+      <h2 className="mt-4 text-2xl font-bold text-BLACK dark:text-WHITE">
         {user?.firstName} {user?.lastName}
       </h2>
-      <p className="text-sm opacity-70">{user?.isAdmin ? "Admin" : "User"}</p>
+      <p className="text-sm  text-MEDIUM_GREY dark:text-WHITE">
+        {user?.isAdmin ? "Admin" : "User"}
+      </p>
 
       {user?.imageUrl && (
         <button
           onClick={() => deleteAvatar()}
-          className="mt-3 text-sm text-error hover:underline"
+          className="mt-3 text-sm text-RED hover:underline"
         >
           Remove Avatar
         </button>
