@@ -15,6 +15,7 @@ import {
 import type { MyJwtPayload } from "../types/jwtPayload";
 import type { Response } from "../types/response";
 import type { BoardType } from "../types/Board";
+import { FaAngleDown } from "react-icons/fa";
 import logo from "../assets/logo-mobile.svg";
 import useStore from "../store/store";
 import Popups from "./popups/Popups";
@@ -32,7 +33,7 @@ const Navbar = () => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isEditBoardModalOpen, setIsEditBoardModalOpen] = useState(false);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
-  const [jwtPayload, setJwtPayload] = useState<MyJwtPayload>();
+  const [_jwtPayload, setJwtPayload] = useState<MyJwtPayload>();
   const setToken = useStore((s) => s.setToken);
   const token = useStore((s) => s.token);
 
@@ -173,20 +174,23 @@ const Navbar = () => {
           <div className="relative">
             <button
               onClick={onOpenProfilePopup}
-              className="flex items-center cursor-pointer md:space-x-1 focus:outline-none"
+              className="flex items-center cursor-pointer shadow-md py-1 px-2 border border-LINE_LIGHT dark:border-LINE_GREY rounded-lg md:space-x-1 focus:outline-none"
             >
               {data?.results?.imageUrl ? (
                 <img
-                  className="object-cover rounded-full w-7 h-7"
+                  className="object-cover rounded-full w-8 h-8"
                   src={data?.results?.imageUrl}
                   alt="avatar"
                 />
               ) : (
-                <FaUserCircle className="w-7 h-7 text-MEDIUM_GREY" />
+                <FaUserCircle className="w-8 h-8 text-MEDIUM_GREY" />
               )}
-              <p className="hidden text-sm font-semibold md:block text-BLACK dark:text-WHITE">
-                {data?.results?.firstName} {data?.results?.lastName}
+              <p className="text-BG_DARK dark:text-BG_LIGHT ">
+                {data?.results.firstName[0]} {data?.results.lastName[0]}
               </p>
+              <div className="text-BLACK dark:text-WHITE">
+                <FaAngleDown />
+              </div>
             </button>
 
             {/* PROFILE POPUP */}
