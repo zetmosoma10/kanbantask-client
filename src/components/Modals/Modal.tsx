@@ -35,7 +35,7 @@ const Modal = ({ isOpen, onClose, children, className }: Props) => {
   return (
     <div
       onClick={handleOverlayClick}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4"
+      className="fixed inset-0 z-50 h-full flex items-center justify-center bg-black/40 px-4"
     >
       <motion.div
         variants={modalVariants}
