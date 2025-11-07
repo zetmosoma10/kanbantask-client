@@ -1,4 +1,4 @@
-import { Outlet, useNavigate, Navigate } from "react-router-dom";
+import { Outlet, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 const ProtectRoute = () => {
@@ -17,7 +17,7 @@ const ProtectRoute = () => {
 
   if (!authState) {
     const message = encodeURIComponent("You should login first");
-    return <Navigate to="/login" state={message} />;
+    navigate("/login", { state: message });
   }
 
   return <Outlet />;

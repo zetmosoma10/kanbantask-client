@@ -13,6 +13,7 @@ import Button from "../../components/Button";
 import DeleteAccountModal from "./DeleteAccountModal";
 import useUpdateMe from "../../hooks/useUpdateMe";
 import _ from "lodash";
+import ProfileLoadingSkeleton from "../../components/ProfileLoadingSkeleton";
 
 type FormData = z.infer<typeof updateUserSchema>;
 
@@ -22,7 +23,7 @@ const ProfilePage = () => {
   const [editing, setEditing] = useState(false);
 
   // * TANSTACK HOOKS
-  const { data } = useGetCurrentUser();
+  const { data, isLoading } = useGetCurrentUser();
   const user = data?.results;
   const { mutate: updateUser, isPending: isUpdating } = useUpdateMe();
 
@@ -63,6 +64,8 @@ const ProfilePage = () => {
     });
   };
 
+  if (isLoading) return <ProfileLoadingSkeleton />;
+
   return (
     <div className="min-h-screen px-4 pb-11 max-container bg-BG_LIGHT  dark:bg-BG_DARK ">
       {/* DELETE MODAL */}
@@ -82,7 +85,7 @@ const ProfilePage = () => {
       </button>
       <div className="max-w-3xl p-8 mx-auto bg-WHITE dark:bg-DARK_GREY shadow-lg rounded-2xl">
         {/* Header */}
-        <Avatar />
+        <Avatar user={user} />
 
         {/* Info Section */}
         <form onSubmit={handleSubmit(onSubmit)} className="mt-8">
@@ -172,6 +175,7 @@ const ProfilePage = () => {
               variant="danger"
               size="small"
               type="button"
+              disabled={isUpdating}
               onClick={() => setIsModalOpen(true)}
             >
               Delete Account

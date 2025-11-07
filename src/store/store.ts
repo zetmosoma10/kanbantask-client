@@ -16,7 +16,7 @@ const theme = localStorage.getItem("kanban_theme");
 
 const useStore = create<Store>((set) => ({
   user: undefined,
-  isDarkMode: theme ? JSON.parse(theme) : false,
+  isDarkMode: theme ? JSON.parse(theme) : true,
   token: localStorage.getItem("kanban_token"),
   toggleTheme: () => set((state) => ({ isDarkMode: !state.isDarkMode })),
   setUser: (user) => set((_state) => ({ user })),

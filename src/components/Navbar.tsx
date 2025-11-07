@@ -185,7 +185,7 @@ const Navbar = () => {
                 <FaUserCircle className="w-7 h-7 text-MEDIUM_GREY" />
               )}
               <p className="hidden text-sm font-semibold md:block text-BLACK dark:text-WHITE">
-                {jwtPayload?.firstName} {jwtPayload?.lastName}
+                {data?.results?.firstName} {data?.results?.lastName}
               </p>
             </button>
 

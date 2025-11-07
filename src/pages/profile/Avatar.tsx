@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { toast } from "react-toastify";
+import type { User } from "../../types/User";
 import useDeleteProfileImage from "../../hooks/useDeleteProfileImage";
 import useUpdateProfileImage from "../../hooks/useUpdateProfileImage";
-import useStore from "../../store/store";
 
-const Avatar = () => {
+const Avatar = ({ user }: { user?: User }) => {
   const [preview, setPreview] = useState<string | null>(null);
   const { mutate, isPending } = useUpdateProfileImage();
-  const { user } = useStore();
 
   // * HANDLE FILES (IMAGE)
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
