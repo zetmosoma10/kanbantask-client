@@ -68,11 +68,6 @@ const Navbar = () => {
     setIsDeleteModalOpen(true);
   };
 
-  const onCloseDeleteModal = () => {
-    setIsDeleteModalOpen(false);
-  };
-
-  // ****
   const onOpenEditBoardModal = () => {
     if (!token) {
       return navigate("/login", {
@@ -84,39 +79,6 @@ const Navbar = () => {
 
     setIsEditBoardModalOpen(true);
   };
-
-  const onCloseEditBoardModal = () => {
-    setIsEditBoardModalOpen(false);
-  };
-
-  // ****
-  const onOpenMobileNav = () => {
-    setIsMobileNavOpen(true);
-  };
-
-  const onCloseMobileNav = () => {
-    setIsMobileNavOpen(false);
-  };
-  // * END OF MODAL HANDLERS
-
-  // * POPUP HANDLERS
-  const onOpenBoardPopup = () => {
-    setIsBoardPopupOpen(true);
-  };
-
-  const onCloseBoardPopup = () => {
-    setIsBoardPopupOpen(false);
-  };
-
-  // ****
-  const onOpenProfilePopup = () => {
-    setIsProfilePopupOpen(true);
-  };
-
-  const onCloseProfilePopup = () => {
-    setIsProfilePopupOpen(false);
-  };
-  // * END OF POPUPS MODAL
 
   // * LOGOUT USER
   const logout = () => {
@@ -151,7 +113,7 @@ const Navbar = () => {
           <DeleteBoardModal
             key="modal"
             isOpen={isDeleteModalOpen}
-            closeModal={onCloseDeleteModal}
+            closeModal={() => setIsDeleteModalOpen(false)}
           />
         )}
       </AnimatePresence>
@@ -163,7 +125,7 @@ const Navbar = () => {
             Platform Launch
           </h1>
           <button
-            onClick={onOpenMobileNav}
+            onClick={() => setIsMobileNavOpen(true)}
             className="md:hidden p-1 rounded-lg hover:bg-MAIN_PURPLE hover:bg-opacity-50 focus:outline-none focus:bg-MAIN_PURPLE group"
           >
             <FaChevronDown className="h-5 w-5 text-MAIN_PURPLE group-focus:text-WHITE" />
@@ -173,7 +135,7 @@ const Navbar = () => {
         <div className="flex items-center space-x-4">
           <div className="relative">
             <button
-              onClick={onOpenProfilePopup}
+              onClick={() => setIsProfilePopupOpen(true)}
               className="flex items-center cursor-pointer shadow-md py-1 px-2 border border-LINE_LIGHT dark:border-LINE_GREY rounded-lg md:space-x-1 focus:outline-none"
             >
               {data?.results?.imageUrl ? (
@@ -197,7 +159,7 @@ const Navbar = () => {
             <AnimatePresence>
               {isProfilePopupOpen && (
                 <div className="absolute z-20 right-0 top-[30px]">
-                  <Popups onClose={onCloseProfilePopup}>
+                  <Popups onClose={() => setIsProfilePopupOpen(false)}>
                     <PopupBtn
                       className="text-MEDIUM_GREY"
                       onClick={onProfileNavigate}
@@ -227,7 +189,7 @@ const Navbar = () => {
 
           <div className="relative">
             <button
-              onClick={onOpenBoardPopup}
+              onClick={() => setIsBoardPopupOpen(true)}
               className="p-1 rounded-lg hover:bg-MAIN_PURPLE hover:bg-opacity-50 focus:outline-none focus:bg-MAIN_PURPLE group"
             >
               <SlOptionsVertical className=" text-MEDIUM_GREY group-hover:text-WHITE group-focus:text-WHITE" />
@@ -237,7 +199,7 @@ const Navbar = () => {
             <AnimatePresence>
               {isBoardPopupOpen && (
                 <div className="absolute z-20 right-0 top-[30px]">
-                  <Popups onClose={onCloseBoardPopup}>
+                  <Popups onClose={() => setIsBoardPopupOpen(false)}>
                     <PopupBtn
                       className="text-MEDIUM_GREY"
                       onClick={onOpenEditBoardModal}
@@ -265,7 +227,7 @@ const Navbar = () => {
         {isEditBoardModalOpen && (
           <EditBoardModal
             isOpen={isEditBoardModalOpen}
-            onClose={onCloseEditBoardModal}
+            onClose={() => setIsEditBoardModalOpen(false)}
           />
         )}
       </AnimatePresence>
@@ -273,7 +235,10 @@ const Navbar = () => {
       {/* MOBILE NAV MODAL */}
       <AnimatePresence>
         {isMobileNavOpen && (
-          <MobileNav isOpen={isMobileNavOpen} onClose={onCloseMobileNav} />
+          <MobileNav
+            isOpen={isMobileNavOpen}
+            onClose={() => setIsMobileNavOpen(false)}
+          />
         )}
       </AnimatePresence>
     </header>
